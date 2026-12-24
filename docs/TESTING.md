@@ -204,14 +204,16 @@ All live runs together cost about $2.75.
 
 After the build, a separate AI session tested commit `9bfd092` with 12 new notes of its own and with a made-up Sully that gives bad replies. It is the same kind of AI that built the kit, so this is not a review by a clinician or by another company.
 
-| What is measured | Mark | Its count, one live run, after reading |
-|---|---|---|
-| Key items, items shown | | 391, 407 |
-| Missed: medicines and allergies | 2 percent | 1.4 percent |
-| Missed: the rest | 6 percent | about 4.9 percent |
-| Shown and not a real item | 5 percent | about 2.9 percent |
-| Wrong label shown as certain | 3 percent | 1.2 percent |
-| Unsure | 12 percent | **14.0 percent, missed** |
+| What is measured | Mark | By the script, one live run | After reading |
+|---|---|---|---|
+| Key items, items shown | | 391, 407 | |
+| Missed: medicines and allergies | 2 percent | 2 of 143 (1.4 percent) | 1.4 percent |
+| Missed: the rest | 6 percent | **15 of 248 (6.05 percent), missed** | about 4.9 percent |
+| Shown and not a real item | 5 percent | **25 of 407 (6.1 percent), missed** | about 2.9 percent |
+| Wrong label shown as certain | 3 percent | 5 of 407 (1.2 percent) | 1.2 percent |
+| Unsure | 12 percent | **57 of 407 (14.0 percent), missed** | **14.0 percent, missed** |
+
+The tables of our own two tests hold the numbers of the script. So compare them with the script's column here: three marks were missed. "After reading" means that the AI session read the cases and took out those where its own key was wrong or too strict.
 
 **What it found, and what the app does now.** No prompt was changed. Each fix has a check in `app/tests/review.ts`. On the old code 35 of the 36 checks of that time fail.
 
