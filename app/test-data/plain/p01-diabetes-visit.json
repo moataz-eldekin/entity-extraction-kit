@@ -1,0 +1,270 @@
+{
+  "items": [
+    {
+      "quote": "type 2 diabetes",
+      "line": 2,
+      "kind": "problem",
+      "label": "present",
+      "from": 64,
+      "to": 79
+    },
+    {
+      "quote": "hypertension",
+      "line": 2,
+      "kind": "problem",
+      "label": "present",
+      "from": 84,
+      "to": 96
+    },
+    {
+      "quote": "numbness in both feet",
+      "line": 3,
+      "kind": "problem",
+      "label": "present",
+      "from": 106,
+      "to": 127
+    },
+    {
+      "quote": "chest pain",
+      "line": 4,
+      "kind": "problem",
+      "label": "denied",
+      "from": 157,
+      "to": 167
+    },
+    {
+      "quote": "shortness of breath",
+      "line": 4,
+      "kind": "problem",
+      "label": "denied",
+      "from": 169,
+      "to": 188
+    },
+    {
+      "quote": "blurry vision",
+      "line": 4,
+      "kind": "problem",
+      "label": "denied",
+      "from": 192,
+      "to": 205
+    },
+    {
+      "quote": "Diabetic eye exam",
+      "line": 5,
+      "kind": "procedure",
+      "label": "past",
+      "from": 207,
+      "to": 224
+    },
+    {
+      "quote": "metformin",
+      "line": 7,
+      "kind": "medicine",
+      "label": "present",
+      "strength": "1000 mg",
+      "from": 263,
+      "to": 272
+    },
+    {
+      "quote": "lisinopril",
+      "line": 8,
+      "kind": "medicine",
+      "label": "present",
+      "strength": "10 mg",
+      "from": 304,
+      "to": 314
+    },
+    {
+      "quote": "atorvastatin",
+      "line": 9,
+      "kind": "medicine",
+      "label": "present",
+      "strength": "40 mg",
+      "from": 338,
+      "to": 350
+    },
+    {
+      "quote": "glipizide",
+      "line": 10,
+      "kind": "medicine",
+      "label": "stopped",
+      "strength": "5 mg",
+      "from": 370,
+      "to": 379
+    },
+    {
+      "quote": "low blood sugar",
+      "line": 10,
+      "kind": "problem",
+      "label": "past",
+      "from": 418,
+      "to": 433
+    },
+    {
+      "quote": "penicillin",
+      "line": 11,
+      "kind": "allergy",
+      "label": "present",
+      "from": 446,
+      "to": 456
+    },
+    {
+      "quote": "hives",
+      "line": 11,
+      "kind": "problem",
+      "label": "present",
+      "from": 458,
+      "to": 463
+    },
+    {
+      "quote": "heart attack",
+      "line": 12,
+      "kind": "problem",
+      "label": "family",
+      "from": 495,
+      "to": 507
+    },
+    {
+      "quote": "type 2 diabetes",
+      "line": 13,
+      "kind": "problem",
+      "label": "family",
+      "from": 526,
+      "to": 541
+    },
+    {
+      "quote": "BP",
+      "line": 14,
+      "kind": "lab",
+      "label": "present",
+      "value": "148/92",
+      "unit": "mmHg",
+      "from": 552,
+      "to": 554
+    },
+    {
+      "quote": "pulse",
+      "line": 14,
+      "kind": "lab",
+      "label": "present",
+      "value": "78",
+      "from": 568,
+      "to": 573
+    },
+    {
+      "quote": "weight",
+      "line": 14,
+      "kind": "lab",
+      "label": "present",
+      "value": "94.2",
+      "unit": "kg",
+      "from": 578,
+      "to": 584
+    },
+    {
+      "quote": "A1c",
+      "line": 15,
+      "kind": "lab",
+      "label": "present",
+      "value": "8.1%",
+      "from": 599,
+      "to": 602
+    },
+    {
+      "quote": "A1c",
+      "line": 15,
+      "kind": "lab",
+      "label": "past",
+      "value": "7.4%",
+      "from": 599,
+      "to": 602
+    },
+    {
+      "quote": "Creatinine",
+      "line": 16,
+      "kind": "lab",
+      "label": "present",
+      "value": "1.1",
+      "unit": "mg/dL",
+      "from": 641,
+      "to": 651
+    },
+    {
+      "quote": "LDL",
+      "line": 17,
+      "kind": "lab",
+      "label": "present",
+      "value": "96",
+      "unit": "mg/dL",
+      "from": 663,
+      "to": 666
+    },
+    {
+      "quote": "monofilament",
+      "line": 18,
+      "kind": "procedure",
+      "label": "present",
+      "from": 713,
+      "to": 725
+    },
+    {
+      "quote": "reduced feeling to monofilament on both sides",
+      "line": 18,
+      "kind": "problem",
+      "label": "present",
+      "from": 694,
+      "to": 739
+    },
+    {
+      "quote": "ulcers",
+      "line": 18,
+      "kind": "problem",
+      "label": "denied",
+      "from": 744,
+      "to": 750
+    },
+    {
+      "quote": "lisinopril",
+      "line": 21,
+      "kind": "medicine",
+      "label": "planned",
+      "strength": "20 mg",
+      "from": 768,
+      "to": 778
+    },
+    {
+      "quote": "A1c",
+      "line": 23,
+      "kind": "lab",
+      "label": "planned",
+      "from": 805,
+      "to": 808
+    },
+    {
+      "quote": "gabapentin",
+      "line": 25,
+      "kind": "medicine",
+      "label": "planned",
+      "strength": "100 mg",
+      "from": 831,
+      "to": 841
+    },
+    {
+      "quote": "diabetic neuropathy",
+      "line": 25,
+      "kind": "problem",
+      "label": "present",
+      "from": 864,
+      "to": 883
+    }
+  ],
+  "dropped": [],
+  "usage": {
+    "prompt_tokens": 615,
+    "completion_tokens": 654,
+    "total_tokens": 1269,
+    "prompt_tokens_details": {
+      "cached_tokens": 64
+    }
+  }
+}

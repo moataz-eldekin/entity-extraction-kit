@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Design tokens from DESIGN.md: warm parchment, two accents used as punctuation. */
+@theme {
+  --color-ink: #28262a;
+  --color-graphite: #4a4a4c;
+  --color-paper: #ffffff;
+  --color-cream: #f3f1eb;
+  --color-fog: #dddcdd;
+  --color-silver: #cbcbcb;
+  --color-sky: #97cde5;
+  --color-sage: #c8dfaa;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-card: 16px;
+  --radius-frame: 24px;
+  --radius-badge: 30px;
+  --radius-small: 4px;
+}
+
+html {
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One keyboard focus style everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}

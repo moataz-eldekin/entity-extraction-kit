@@ -1,0 +1,247 @@
+{
+  "items": [
+    {
+      "quote": "community acquired pneumonia",
+      "line": 3,
+      "kind": "problem",
+      "label": "present",
+      "from": 72,
+      "to": 100
+    },
+    {
+      "quote": "right lower lobe",
+      "line": 3,
+      "kind": "problem",
+      "label": "present",
+      "from": 102,
+      "to": 118
+    },
+    {
+      "quote": "COPD",
+      "line": 4,
+      "kind": "problem",
+      "label": "present",
+      "from": 135,
+      "to": 139
+    },
+    {
+      "quote": "atrial fibrillation",
+      "line": 4,
+      "kind": "problem",
+      "label": "present",
+      "from": 141,
+      "to": 160
+    },
+    {
+      "quote": "chronic kidney disease stage 3",
+      "line": 4,
+      "kind": "problem",
+      "label": "present",
+      "from": 162,
+      "to": 192
+    },
+    {
+      "quote": "fever",
+      "line": 6,
+      "kind": "problem",
+      "label": "present",
+      "from": 241,
+      "to": 246
+    },
+    {
+      "quote": "productive cough",
+      "line": 6,
+      "kind": "problem",
+      "label": "present",
+      "from": 251,
+      "to": 267
+    },
+    {
+      "quote": "right lower lobe infiltrate",
+      "line": 7,
+      "kind": "problem",
+      "label": "present",
+      "from": 290,
+      "to": 317
+    },
+    {
+      "quote": "ceftriaxone",
+      "line": 8,
+      "kind": "medicine",
+      "label": "stopped",
+      "strength": "1 g",
+      "from": 332,
+      "to": 343
+    },
+    {
+      "quote": "azithromycin",
+      "line": 8,
+      "kind": "medicine",
+      "label": "stopped",
+      "from": 361,
+      "to": 373
+    },
+    {
+      "quote": "hemoptysis",
+      "line": 9,
+      "kind": "problem",
+      "label": "present",
+      "from": 420,
+      "to": 430
+    },
+    {
+      "quote": "apixaban",
+      "line": 9,
+      "kind": "medicine",
+      "label": "stopped",
+      "from": 435,
+      "to": 443
+    },
+    {
+      "quote": "apixaban",
+      "line": 9,
+      "kind": "medicine",
+      "label": "present",
+      "from": 435,
+      "to": 443
+    },
+    {
+      "quote": "WBC",
+      "line": 10,
+      "kind": "lab",
+      "label": "present",
+      "value": "17.2",
+      "from": 479,
+      "to": 482
+    },
+    {
+      "quote": "WBC",
+      "line": 10,
+      "kind": "lab",
+      "label": "present",
+      "value": "9.1",
+      "from": 479,
+      "to": 482
+    },
+    {
+      "quote": "Creatinine",
+      "line": 11,
+      "kind": "lab",
+      "label": "present",
+      "value": "1.9",
+      "unit": "mg/dL",
+      "from": 512,
+      "to": 522
+    },
+    {
+      "quote": "Creatinine",
+      "line": 11,
+      "kind": "lab",
+      "label": "present",
+      "value": "1.4",
+      "unit": "mg/dL",
+      "from": 512,
+      "to": 522
+    },
+    {
+      "quote": "CT chest",
+      "line": 12,
+      "kind": "procedure",
+      "label": "present",
+      "from": 564,
+      "to": 572
+    },
+    {
+      "quote": "pulmonary embolism",
+      "line": 12,
+      "kind": "problem",
+      "label": "denied",
+      "from": 583,
+      "to": 601
+    },
+    {
+      "quote": "apixaban",
+      "line": 14,
+      "kind": "medicine",
+      "label": "present",
+      "strength": "5 mg",
+      "from": 636,
+      "to": 644
+    },
+    {
+      "quote": "ibuprofen",
+      "line": 15,
+      "kind": "medicine",
+      "label": "stopped",
+      "strength": "600 mg",
+      "from": 654,
+      "to": 663
+    },
+    {
+      "quote": "tiotropium",
+      "line": 16,
+      "kind": "medicine",
+      "label": "present",
+      "strength": "18 mcg",
+      "from": 679,
+      "to": 689
+    },
+    {
+      "quote": "prednisone",
+      "line": 19,
+      "kind": "medicine",
+      "label": "present",
+      "strength": "40 mg",
+      "from": 771,
+      "to": 781
+    },
+    {
+      "quote": "chest x-ray",
+      "line": 20,
+      "kind": "procedure",
+      "label": "planned",
+      "from": 818,
+      "to": 829
+    },
+    {
+      "quote": "BMP",
+      "line": 21,
+      "kind": "lab",
+      "label": "planned",
+      "from": 842,
+      "to": 845
+    },
+    {
+      "quote": "sulfa",
+      "line": 22,
+      "kind": "allergy",
+      "label": "present",
+      "from": 872,
+      "to": 877
+    },
+    {
+      "quote": "rash",
+      "line": 22,
+      "kind": "problem",
+      "label": "present",
+      "from": 879,
+      "to": 883
+    }
+  ],
+  "dropped": [
+    {
+      "line": 7,
+      "kind": "procedure",
+      "words": "chest x-ray",
+      "label": "present"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 607,
+    "completion_tokens": 581,
+    "total_tokens": 1188,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  }
+}

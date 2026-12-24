@@ -60,3 +60,65 @@ export type Found = {
 export type CodeOption = { system: string; code: string; name: string; version: string; note?: string; similar?: true };
 /** `suggested` is set only when the written words themselves are the name in the list and one code has it. */
 export type CodeAnswer = { state: "one" | "choose" | "similar" | "none" | "failed"; options: CodeOption[]; suggested?: string; why?: string };
+
+// ---------- The app ----------
+
+export type Role = "admin" | "reviewer" | "reader";
+export type User = { id: string; role: Role; email: string; name: string; createdAt: string };
+export type StoredAccount = User & { passwordHash: string };
+export type By = { by: string; byId: string; at: string };
+
+/** One item of a note: what M1 pointed at, or what a person added. Its words are always read from the note. */
+export type Item = {
+  id: string;
+  /** Goes up with every change of this item. A decision names it, so nobody decides on something they have not seen. */
+  rev: number;
+  from: "m1" | "person";
+  kind: Kind;
+  name: Span;
+  fields: Partial<Record<FieldName, Span>>;
+  label: Label;
+  why?: string;
+  check?: Partial<Record<FieldName, string>>;
+  /** A person set the kind, the label or the words. */
+  setBy?: By;
+  code?: CodeAnswer;
+  confirmed?: By & { code: CodeOption | null };
+  removed?: By;
+};
+
+export type NotChecked = { what: string; why: string };
+export type Note = {
+  id: string;
+  clientKey?: string;
+  createdAt: string;
+  updatedAt: string;
+  /** Goes up with every change of anything in the note. */
+  version: number;
+  demo: boolean;
+  title: string;
+  sourceName: string;
+  sample?: string;
+  createdBy: { id: string; name: string };
+  allowed?: { by: string; at: string };
+  text: string;
+  /** Goes up when the words of the note change. */
+  textRev: number;
+  lines: Line[];
+  items: Item[];
+  maybe: { kind: Kind; name: Span }[];
+  orders: number[];
+  lost: number;
+  notChecked: NotChecked[];
+  /** Lines that were changed or added after M1 read the note. */
+  unread: number[];
+  /** Set when M1 has read the note at least once and at least one part of its answers could be used. */
+  readAt?: string;
+  run?: { id: string; startedAt: string; server: string };
+  error?: AppError;
+  log: (By & { what: string })[];
+  calls: ApiCall[];
+};
+/** A note as the browser gets it. */
+export type NoteView = Omit<Note, "run" | "clientKey"> & { running: boolean; canEdit: boolean };
+export type NoteRow = { id: string; title: string; createdAt: string; createdBy: string; sourceName: string; running: boolean; notChecked: boolean; open: number; unsure: number; confirmed: number };

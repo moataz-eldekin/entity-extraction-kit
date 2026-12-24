@@ -1,0 +1,61 @@
+# practice-8: 10 notes of practice, live cost $0.1381
+Words not in the note              0
+Missed, medicines and allergies    0 of 72 (0.0 percent)   mark 2
+Missed, the rest                   0 of 176 (0.0 percent)   mark 6
+Not a real item (before reading)   6 of 260 (2.3 percent)   mark 5
+Wrong label, certain               0 of 260 (0.0 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             22 of 260 (8.5 percent)   mark 12
+Fields to read by hand, no sign    0 of 98 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    1
+items with "please check"          15
+unsure, and the note is unsure     7
+words that are not in the line     2
+not checked                        0
+maybe an item                      4
+code one                           86
+code choose                        28
+code similar                       11
+code none                          3
+code failed                        0
+
+## p01-diabetes-visit: 28 shown
+  NOT REAL  line 18 problem "reduced feeling to monofilament on both sides" [present]
+## p02-chest-pain-ed: 41 shown
+  NOT REAL  line 2 problem "radiates to L arm" [present]
+  unsure    line 6 medicine "ASA" [unsure] strength=81 mg; way=daily <Read with the whole note, this medicine may be over. See line 13.>   key: present
+  NOT REAL  line 9 problem "diaphoretic" [present]
+## p03-pneumonia-discharge: 27 shown
+  NOT REAL  line 3 problem "right lower lobe" [present]
+  unsure    line 8 medicine "ceftriaxone" [unsure] strength=1 g; way=IV daily <One reading says "in the past", the other says "stopped".>   key: past/stopped
+  unsure    line 8 medicine "azithromycin" [unsure] way=for five days <One reading says "in the past", the other says "stopped".>   key: past/stopped
+  unsure    line 9 problem "hemoptysis" [unsure] <One reading says "present", the other says "in the past".>   key: past
+  unsure    line 9 medicine "apixaban" [unsure] <One reading says "stopped", the other says "present".>   key: past/stopped
+  unsure    line 10 lab "WBC" [unsure] value=17.2; when=11/14 <One reading says "present", the other says "in the past".>   key: past
+  unsure    line 11 lab "Creatinine" [unsure] value=1.9; unit=mg/dL; when=on admission <One reading says "present", the other says "in the past".>   key: past
+  unsure    line 14 medicine "apixaban" [unsure] strength=5 mg; way=BID <Line 9 says "stopped" about the same medicine.>   key: present
+## p04-refill-call: 19 shown
+  unsure    line 9 allergy "alergic" [unsure] <One reading says that this is a problem, the other says allergy.>   key: -
+  NOT REAL  line 9 allergy "alergic" [unsure] <One reading says that this is a problem, the other says allergy.>
+## p05-nurse-shift: 20 shown
+  orders    lines 14, key: one order
+  lost      line 15 "Hemoglobin 11.6 before surgery"
+  lost      line 17 "latex allergy"
+## p06-child-fever: 22 shown
+  unsure    line 8 problem "nightmares" [unsure] <One reading says "stopped", the other says "in the past".>   key: past
+  unsure    line 15 lab "Rapid strep test" [unsure] value=negative (check) <One reading says that this is not an item.>   key: present
+## p07-heart-failure: 32 shown
+  maybe     line 4 problem "Wt up 3 kg"
+## p08-back-pain: 25 shown
+  maybe     line 4 problem "no help"
+  unsure    line 7 lab "urine preg test" [unsure] value=neg (check) <One reading says that this is not an item.>   key: present
+  unsure    line 11 medicine "nsaids" [unsure] <One reading says that this is a medicine, the other says allergy.>   key: present
+## p09-copd-telehealth: 24 shown
+  maybe     line 4 problem "Smoked"
+## p10-warfarin-inr: 22 shown
+  maybe     line 7 problem "Missed doses"
+  no field  line 16 medicine "warfarin" [planned]   key strength: 2.5 mg
+  unsure    line 16 medicine "2.5 mg daily" [unsure] strength=2.5 mg (check) <One reading says that this is a problem, the other says medicine.>   key: -
+  NOT REAL  line 16 medicine "2.5 mg daily" [unsure] strength=2.5 mg (check) <One reading says that this is a problem, the other says medicine.>
+  unsure    line 16 medicine "metronidazole" [unsure] <Only one of the two readings found this place.>   key: present

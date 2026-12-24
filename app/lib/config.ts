@@ -9,6 +9,9 @@ export const LOINC_FILE = path.join(process.cwd(), "config", "loinc.json");
 
 /** The longest note, in characters. */
 export const MAX_NOTE = 12_000;
+export const MAX_FILE_BYTES = 200_000;
+/** A run that is older than this has stopped (for example, the server was restarted). */
+export const RUN_TIMEOUT_MS = 6 * 60_000;
 
 /** Sully prices in US dollars, from docs-sully/pricing.md. */
 export const PRICES = { m1In: 1.5 / 1e6, m1CachedIn: 0.3 / 1e6, m1Out: 4.6 / 1e6 };

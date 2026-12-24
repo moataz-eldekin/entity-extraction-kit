@@ -24,7 +24,18 @@ SOFTWARE.
 
 Notes (not part of the license terms above):
 
-The sample handouts, visit notes, people, clinics and phone numbers in this
-repository are made up. AI sessions wrote them. No clinician has reviewed them,
-and they are not medical advice. Replace the sample handouts with your own
-approved ones before real use.
+The clinical notes and the people in this repository are made up. AI sessions
+wrote them. No clinician has reviewed them, and they are not medical advice.
+
+app/config/loinc.json holds content of LOINC, under its own license:
+This material contains content from LOINC (http://loinc.org). LOINC is
+copyright (c) Regenstrief Institute, Inc. and the Logical Observation
+Identifiers Names and Codes (LOINC) Committee and is available at no cost under
+the license at http://loinc.org/license. LOINC(R) is a registered United States
+trademark of Regenstrief Institute, Inc.
+
+app/test-data and app/eval hold answers of RxNav:
+This product uses publicly available data courtesy of the U.S. National Library
+of Medicine (NLM), National Institutes of Health, Department of Health and Human
+Services; NLM is not responsible for the product and does not endorse or
+recommend this or any other product.

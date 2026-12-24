@@ -1,5 +1,5 @@
 {
-  "name": "patient-education-handouts",
+  "name": "clinical-entity-extraction",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,15 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "eval": "tsx scripts/eval.ts",
-    "compare": "tsx scripts/compare.ts",
-    "test": "tsx tests/lines.ts && tsx tests/match.ts && tsx tests/visit.ts && tsx tests/store.ts && tsx tests/sully.ts && tsx tests/samples.ts"
+    "test": "tsx tests/lines.ts && tsx tests/place.ts && tsx tests/read.ts && tsx tests/codes.ts && tsx tests/notes.ts && tsx tests/store.ts && tsx tests/sully.ts && tsx tests/samples.ts"
   },
   "dependencies": {
     "lucide-react": "1.71.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "pdfjs-dist": "6.4.299"
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

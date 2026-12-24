@@ -1,0 +1,37 @@
+[
+ {
+  "slug": "p01-diabetes-visit",
+  "title": "Diabetes and blood pressure visit",
+  "items": 27,
+  "missed": 0,
+  "missedWords": [],
+  "found": 30,
+  "dropped": 0,
+  "cost": 0.0039309
+ },
+ {
+  "slug": "p02-chest-pain-ed",
+  "title": "Chest pain in the emergency room",
+  "items": 39,
+  "missed": 1,
+  "missedWords": [
+   "edema"
+  ],
+  "found": 40,
+  "dropped": 0,
+  "cost": 0.0047958
+ },
+ {
+  "slug": "p03-pneumonia-discharge",
+  "title": "Going home after pneumonia",
+  "items": 26,
+  "missed": 2,
+  "missedWords": [
+   "Chest x-ray",
+   "ibuprofen"
+  ],
+  "found": 27,
+  "dropped": 1,
+  "cost": 0.0035830999999999997
+ }
+]
