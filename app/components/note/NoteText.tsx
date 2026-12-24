@@ -146,6 +146,7 @@ function LineText({ text, line, items, checked, selected, onSelect }: { text: st
 function Mark({ item: i, value, checked, selected, onSelect, children }: { item: Item; value: string; checked: boolean; selected: boolean; onSelect: () => void; children: React.ReactNode }) {
   const label = isUnsure(i) ? "unsure" : i.label === "present" ? "" : LABEL_NAME[i.label].toLowerCase();
   const state = i.confirmed ? (checked ? "confirmed" : "checking...") : i.again ? "confirm again" : "";
+  const missed = i.missed ? "not found in the last reading" : "";
   return (
     <mark
       id={`mark-${i.id}`}
@@ -162,7 +163,7 @@ function Mark({ item: i, value, checked, selected, onSelect, children }: { item:
     >
       {children}
       <span className="ml-1 text-[11px] font-medium whitespace-nowrap select-none">
-        {[`${KIND_TAG[i.kind]}${value ? ` ${value}` : ""}`, label, state].filter(Boolean).join(", ")}
+        {[`${KIND_TAG[i.kind]}${value ? ` ${value}` : ""}`, label, state, missed].filter(Boolean).join(", ")}
       </span>
     </mark>
   );

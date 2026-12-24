@@ -9,9 +9,9 @@ import { randomUUID } from "node:crypto";
 import { MAX_NOTE } from "./config";
 import { badForm, Refusal } from "./http";
 import { labCode } from "./extract";
-import { asksSample, FIELD_NAME, fieldsOf, hasCodes, isOpen, isUnsure, itemWords, KIND_NAME, LABEL_NAME, lineAt, questions, sameItem, suggestedCode } from "./items";
+import { asksSample, FIELD_NAME, fieldsOf, hasCodes, isOpen, isUnsure, itemWords, KIND_NAME, LABEL_NAME, lineAt, questions, sameItem, sampleBlocks, suggestedCode } from "./items";
 import { cleanText, linesFromText } from "./lines";
-import { distance, overlap, places, sameSpan, wordsAt } from "./place";
+import { distance, overlap, places, sameSpan, wholeNumber, wordsAt } from "./place";
 import { remap } from "./remap";
 import { type By, type CodeAnswer, type CodeOption, type FieldName, FIELDS_OF, type Item, type Kind, KINDS, type Label, LABELS, type Line, type Note, SAMPLES, type Span, type User } from "./types";
 
@@ -43,6 +43,8 @@ function seen(n: Note, id: string, body: Body): Item {
   return item;
 }
 const change = (i: Item, next: Partial<Item>) => void Object.assign(i, next, { rev: i.rev + 1 });
+/** Remembers that this item had a question when a person decided on it. */
+const hadQuestion = (i: Item): Partial<Item> => (i.asked || questions(i).length ? { asked: true } : {});
 
 // ---------- Confirm, take back, remove, put back ----------
 
@@ -64,7 +66,7 @@ export function confirm(n: Note, id: string, body: Body, u: User) {
   } else if (body.label !== undefined && body.label !== label) throw badForm("Use \"Correct\" to change the label.");
   const code = pickedCode(i, body.code);
   const me = by(u);
-  change(i, { label, ...(isUnsure(i) ? { setBy: me } : {}), confirmed: { ...me, code }, again: undefined, was: undefined });
+  change(i, { label, ...hadQuestion(i), ...(isUnsure(i) ? { setBy: me } : {}), confirmed: { ...me, code }, again: undefined, was: undefined });
   log(n, u, `Confirmed ${quote(n, i)} as ${LABEL_NAME[label].toLowerCase()}${hasCodes(i.kind) ? `, ${code ? `code ${code.code}` : "no code"}` : ""}`);
 }
 /** Only items with no open question. Unsure items are refused, also when somebody sends them on purpose. */
@@ -87,7 +89,7 @@ export function takeBack(n: Note, id: string, body: Body, u: User) {
 export function remove(n: Note, id: string, body: Body, u: User) {
   const i = seen(n, id, body);
   if (!isOpen(i)) throw refuse("Already decided", "This item is already confirmed or removed. Take that back first.");
-  change(i, { removed: by(u) });
+  change(i, { ...hadQuestion(i), removed: by(u) });
   log(n, u, `Removed ${quote(n, i)}`);
 }
 
@@ -100,6 +102,8 @@ export function setSample(n: Note, body: Body, u: User) {
   if (!list.length) throw badForm("There is no lab item to answer for.");
   const items = [...new Map(list.map((x) => [String(x.id), x])).values()].map((x) => seen(n, String(x.id), { ...x, textRev: body.textRev }));
   for (const i of items) if (!asksSample(i)) throw refuse("This question is already answered", `${quote(n, i)} does not ask what was tested any more. Look at the newest list.`);
+  // One answer never covers values that the note itself keeps apart: another heading, or another specimen.
+  if (is !== "each" && !sampleBlocks(n).some((b) => items.every((i) => b.includes(i)))) throw refuse("These are not one question", "The note names more than one heading or specimen for these values. Answer for each group on its own.");
   const me = by(u);
   for (const i of items) change(i, { sample: { ...me, is }, code: labCode(n.text, i, is) });
   log(n, u, `Said about ${items.map((i) => quote(n, i)).join(", ")}: ${is === "each" ? "not all the same test, each one is decided on its own" : `tested in ${is}`}`);
@@ -146,7 +150,10 @@ export function readDraft(n: Pick<Note, "text" | "lines">, body: Body, was?: Ite
     const w = Object.hasOwn(raw, f) && typeof raw[f] === "string" ? (raw[f] as string).trim() : "";
     if (!w) continue;
     const old = was?.fields[f];
-    const found = places(n.text, line, w).filter((s) => !overlap(s, name!)).sort((a, b) => distance(name!, a) - distance(name!, b));
+    const all = places(n.text, line, w).filter((s) => !overlap(s, name!)).sort((a, b) => distance(name!, a) - distance(name!, b));
+    // A piece of a longer number is not this number: "5 mg" does not stand in ".5 mg".
+    const found = all.filter((s) => sameSpan(wholeNumber(n.text, s), s));
+    if (all.length && !found.length) throw badForm(`${FIELD_NAME[f]}: the note has "${wordsAt(n.text, wholeNumber(n.text, all[0]))}" there. Copy all of it.`);
     if (!found.length) throw badForm(`${FIELD_NAME[f]}: "${w.slice(0, 60)}" does not stand in line ${line.n} beside the name. Copy the words exactly as they are, or leave it empty.`);
     fields[f] = (old && found.find((s) => s.from === old.from && s.to === old.to)) || found[0];
   }
@@ -165,7 +172,7 @@ export function correct(n: Note, id: string, body: Body, code: CodeAnswer | unde
   const d = readDraft(n, body, i);
   notTwice(n, d, i);
   const was = quote(n, i);
-  change(i, { ...d, setBy: by(u), why: undefined, check: undefined, again: undefined, was: undefined, sample: undefined, code: hasCodes(d.kind) ? code : undefined });
+  change(i, { ...hadQuestion(i), ...d, missed: undefined, setBy: by(u), why: undefined, check: undefined, again: undefined, was: undefined, sample: undefined, code: hasCodes(d.kind) ? code : undefined });
   log(n, u, `Corrected ${was} to ${KIND_NAME[d.kind].toLowerCase()} ${quote(n, i)}, ${LABEL_NAME[d.label].toLowerCase()}`);
 }
 export function add(n: Note, body: Body, code: CodeAnswer | undefined, u: User) {
@@ -183,7 +190,7 @@ export function add(n: Note, body: Body, code: CodeAnswer | undefined, u: User) 
 export function newCode(n: Note, id: string, body: Body, code: CodeAnswer | undefined) {
   const i = seen(n, id, body);
   if (!isOpen(i)) throw refuse("Already decided", "This item is already confirmed or removed.");
-  change(i, { code });
+  change(i, { ...hadQuestion(i), code });
 }
 export const sortItems = (n: Pick<Note, "items">) => n.items.sort((a, b) => a.name.from - b.name.from || (a.fields.value?.from ?? 0) - (b.fields.value?.from ?? 0));
 
@@ -196,7 +203,7 @@ export const sortItems = (n: Pick<Note, "items">) => n.items.sort((a, b) => a.na
  *   no item is confirmed any more. An earlier choice stays on the card, and one click confirms it again
  *   no item is part of "confirm together", and every answer about blood or urine is asked again
  *   the export is empty until M1 has read the changed note
- *   an item whose own words changed goes to the list "the app could not place it"
+ *   an item whose own words changed goes to the list "Words without a place in the note"
  */
 export function changeText(n: Note, body: Body, u: User) {
   sameText(n, body);
@@ -223,7 +230,8 @@ export function changeText(n: Note, body: Body, u: User) {
     for (const [f, s] of Object.entries(i.fields) as [FieldName, Span][]) {
       const at = map.move(s);
       if (at) fields[f] = at;
-      else whole = false;
+      // A sign before the number ("5 mg" is now ".5 mg") makes another number of it.
+      if (!at || (sameSpan(wholeNumber(n.text, s), s) && !sameSpan(wholeNumber(text, at), at))) whole = false;
     }
     const line = name && lineAt(lines, name);
     if (!whole || !name || !line || Object.values(fields).some((s) => s!.from < line.from || s!.to > line.to)) {

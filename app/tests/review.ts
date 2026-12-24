@@ -1,11 +1,13 @@
 /**
- * One check for each thing that a review by a separate AI session found in version 9bfd092. Each group of checks fails on that version.
+ * One check for each thing that a separate AI session found in version 9bfd092, and then in version 1b80101. Each group of checks
+ * fails on the version that it is about.
  * Whole runs against a made-up Sully. Nothing is sent. Run: npx tsx tests/review.ts
  */
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { linesFromText } from "../lib/lines";
 import type { Item, Note } from "../lib/types";
 import { item, makeNote, moreau } from "./fixtures";
 import { check, done, refused, same } from "./harness";
@@ -60,7 +62,7 @@ async function main() {
   const decide = await import("../lib/decide");
   const { exportCsv, exportJson } = await import("../lib/export");
   const { loinc, loincTable, rxnorm, rxnav } = await import("../lib/codes");
-  const { questions } = await import("../lib/items");
+  const { progress, questionGroups, questions, sampleBlocks } = await import("../lib/items");
 
   let k = 0;
   const w = (n: Note, s: { from: number; to: number }) => n.text.slice(s.from, s.to);
@@ -161,6 +163,68 @@ async function main() {
     return { ...item(text, x, "problem", "present", { id: `c${i}`, confirmed: { by: "x", byId: "x", at: "t", code: null } }), name: { from, to: from + x.length } };
   });
   same("CSV: every formula is made harmless, a plain negative number is not touched", exportCsv(makeNote({ text, items: cells })).split("\r\n").slice(1, 6).map((l) => l.split(",")[0]), ["'-2+cmd|x", "'@x", "-2.5", "-2", "'+2"]);
+
+  // ---------- The second review, of version 1b80101 ----------
+  // On that version 15 of the checks up to "the sign is gone" fail. The others hold what was right already.
+  const L = (words: string, line: number, value: string, unit = "mg/dL") => M(words, line, "lab", "present", { value, unit });
+  const blocksOf = (x: Note) => sampleBlocks(x).map((b) => b.map((i) => w(x, i.name)).join(" "));
+  const answerFor = (x: Note, is: string, items: Item[]) => decide.setSample(x, { textRev: x.textRev, is, items: items.map((i) => ({ id: i.id, rev: i.rev })) }, moreau);
+  const R11 = `ED 12/05/2026 22F college student
+CC HA, fever, stiff neck x1 day. no rash, no seizure
+T 39.1 C HR 118 BP 104/62 sat 98%
+Serum: Na 128 mmol/L, creatinine 0.7 mg/dL, glucose 104 mg/dL, WBC 19.4 K/uL
+LP done 14:20, CSF: WBC 1850, glucose 22 mg/dL, protein 210 mg/dL, gram stain GPC pairs
+Urine: Na 64 mmol/L, creatinine 88 mg/dL, albumin 0.02 g/dL
+UPT neg`;
+  const r11Line = (start: string) => linesFromText(R11).find((l) => R11.startsWith(start, l.from))!.n;
+  const [ser, csf, uri] = [r11Line("Serum"), r11Line("LP done"), r11Line("Urine")];
+  n = await read({ labs: { items: [L("Na", ser, "128", "mmol/L"), L("creatinine", ser, "0.7"), L("glucose", ser, "104"), L("WBC", ser, "19.4", "K/uL"), M("WBC", csf, "lab", "present", { value: "1850" }), L("glucose", csf, "22"), L("Na", uri, "64", "mmol/L"), L("creatinine", uri, "88"), L("albumin", uri, "0.02", "g/dL")] } }, R11);
+  same("r11: serum, CSF and urine are three questions", blocksOf(n), ["Na creatinine glucose WBC", "WBC glucose", "Na creatinine albumin"]);
+  await refused("r11: the server takes no one answer for all of them", 409, () => answerFor(structuredClone(n), "blood", sampleBlocks(n).flat()));
+  n = await store.updateNote(n.id, (x) => answerFor(x, "blood", sampleBlocks(x)[0]));
+  n = await confirmClear(n);
+  same("r11: \"blood\" for the first question and the button: only serum values are exported", exportJson(n).items.filter((i) => i.kind === "lab").map((i) => i.line), exportJson(n).items.filter((i) => i.kind === "lab").map(() => ser));
+  check("r11: and they are there", exportJson(n).items.some((i) => i.code === "2951-2"));
+  const two2 = (t: string, a: string, b: string) => read({ labs: { items: [L("Na", 1, a, "mmol/L"), L("Na", linesFromText(t).length, b, "mmol/L")] } }, t).then((x) => blocksOf(x).length);
+  same("the specimen after the value, a heading, a colon: never one question", [await two2("Na 138 mmol/L\nNa 64 mmol/L (urine)", "138", "64"), await two2("Na 138 mmol/L, Na 64 mmol/L (urine)", "138", "64"), await two2("Na 138 mmol/L (serum)\nNa 64 mmol/L", "138", "64"), await two2("Na 138 mmol/L\nNa 64 mmol/L from the drain", "138", "64"), await two2("Na 138 mmol/L\nLast week Na 64 mmol/L", "138", "64"), await two2("Na 138 mmol/L; spot: Na 64 mmol/L", "138", "64")], [2, 2, 2, 2, 2, 2]);
+  same("not new: values with no words between them stay one question", [await two2("Labs: Na 138 mmol/L\nNa 64 mmol/L", "138", "64"), await two2("Na 138 mmol/L, Na 64 mmol/L", "138", "64")], [1, 1]);
+
+  for (const [t, gave, whole] of [["haloperidol .5 mg at night", "5 mg", ".5 mg"], ["haloperidol 1/2 mg", "2 mg", "1/2 mg"], ["haloperidol 2-5 mg", "5 mg", "2-5 mg"], ["haloperidol <5 mg", "5 mg", "<5 mg"], ["haloperidol 0,5 mg", "5 mg", "0,5 mg"], ["haloperidol 2.5 mg", "5 mg", "2.5 mg"], ["haloperidol -5 mg", "5 mg", "-5 mg"]]) {
+    n = await read({ meds: { items: [M("haloperidol", 1, "medicine", "present", { strength: gave })] }, override: { haloperidol: { amount: whole } } }, t);
+    const h = it(n, "haloperidol")!;
+    check(`"${t}" and the reply "${gave}": the whole number is shown, as a question, with no 5 MG tablet`, Boolean(h.fields.strength) && w(n, h.fields.strength!) === whole && Boolean(h.check?.strength) && questions(h).includes("words") && !(h.code?.options ?? []).some((o) => / 5 MG/.test(o.name)), [h.fields.strength && w(n, h.fields.strength), h.check, h.code?.options.map((o) => o.name)]);
+  }
+  n = await read({ labs: { items: [M("troponin", 1, "lab", "present", { value: "0.01", unit: "ng/mL" })] } }, "troponin <0.01 ng/mL");
+  check("a value without its sign: the same", w(n, it(n, "troponin")!.fields.value!) === "<0.01" && questions(it(n, "troponin")!).includes("words"));
+  n = await read({ meds: { items: [M("albuterol", 1, "medicine", "present", { way: "2 puffs q4h" })] } }, "albuterol 1-2 puffs q4h");
+  check("how it is taken, without the first number: the same", w(n, it(n, "albuterol")!.fields.way!) === "1-2 puffs q4h" && questions(it(n, "albuterol")!).includes("words"));
+  n = makeNote({ text: "Takes haloperidol .5 mg." });
+  await refused("a person cannot add the piece of a number either", 400, () => decide.add(n, { textRev: 1, kind: "medicine", label: "present", line: 1, words: "haloperidol", fields: { strength: "5 mg" } }, undefined, moreau));
+  n = await read({ meds: { items: [M("haloperidol", 1, "medicine", "present", { strength: "5 mg" })] } }, "haloperidol 5 mg");
+  n = await store.updateNote(n.id, (x) => decide.changeText(x, { textRev: 1, text: "haloperidol <5 mg" }, moreau));
+  check("a sign put before the number: the old item has no place any more", !it(n, "haloperidol") && n.unplaced.length === 1);
+
+  n = await read(BASE);
+  n = await confirmClear(n);
+  n = await again(n, { ...BASE, problems: { items: [] } });
+  const row = () => exportJson(n).items.find((i) => i.quote === "chest pain");
+  const csv = () => exportCsv(n).split("\r\n").find((l) => l.startsWith("chest pain"))?.split(",").pop();
+  check("confirmed, and not found by the next reading of the same note: it stays, with a sign in the JSON, in the CSV and on the item", row()?.notFoundInLastReading === true && exportJson(n).counts.notFoundInLastReading === 1 && csv() === "true" && it(n, "chest pain")?.missed === true, [row(), csv()]);
+  n = await again(n, { ...BASE, problems: { status: 500 } });
+  check("a reading of this part that failed changes nothing about the sign", row()?.notFoundInLastReading === true);
+  n = await again(n, BASE);
+  check("found again: the sign is gone, the confirmation is not", row()?.notFoundInLastReading === false && csv() === "false");
+
+  // Every question is in the list for the page, medicines and allergies first, and answers are counted.
+  n = await read({ ...BASE, meds: { items: [M("metformin", 1, "medicine", "stopped", { strength: "500 mg" }), M("penicillin", 2, "allergy", "past"), M("insulin", 1)] } });
+  const rows = () => questionGroups(n).flatMap((g) => g.rows);
+  const inRows = new Set(rows().flatMap((r) => (r.is === "block" ? r.items.map((i) => i.id) : r.is === "item" ? [r.item.id] : r.is === "maybe" ? [r.place.id] : [r.entry.id])));
+  check("no question is left out of the list", [...n.items.filter((i) => questions(i).length), ...n.maybe, ...n.unplaced].every((x) => inRows.has(x.id)) && questionGroups(n)[0].name === "Medicines and allergies", rows().map((r) => r.id));
+  const { all } = progress(n);
+  same("nothing is answered at the start", [progress(n).answered, all], [0, rows().length]);
+  n = await store.updateNote(n.id, (x) => decide.confirm(x, it(x, "metformin")!.id, { textRev: 1, rev: it(x, "metformin")!.rev, code: "none" }, moreau));
+  n = await store.updateNote(n.id, (x) => decide.looked(x, { textRev: 1, id: x.unplaced[0].id }, moreau));
+  same("two answers: two of the same number", progress(n), { answered: 2, all });
 
   // make-keys runs to its end, in a copy of the folder.
   const tmp = mkdtempSync(path.join(os.tmpdir(), "entity-extraction-keys-"));

@@ -9,7 +9,7 @@ Unsure                             22 of 260 (8.5 percent)   mark 12
 Fields to read by hand, no sign    0 of 98 (0.0 percent)   mark 1, and at most 2
 Fields to read by hand, with sign  0
 field not shown                    1
-items with "please check"          16
+items with "please check"          17
 unsure, and the note is unsure     7
 no place in the line               9
 not checked                        0

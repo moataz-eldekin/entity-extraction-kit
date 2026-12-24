@@ -1,4 +1,4 @@
-Browser pass on the production build, December 24, 2026, Chromium. Three scripts in demo mode, and one (the last 22 lines) with a made-up Sully on this computer. All output lines:
+Browser pass on the production build, December 24, 2026, Chromium. Five scripts: three in demo mode, one (22 lines) with a made-up Sully on this computer, and one (29 lines) with both. All output lines:
 
 ok   export before: nothing listed, 28 counted
 ok   no download link before
@@ -18,7 +18,8 @@ ok   bulk confirm took only items without a question
 ok   the JSON file
 ok   the CSV file
 ok   after a reload the same
-ok   unsure: Confirm is off until a label is chosen
+ok   unsure: no Confirm button, and nothing is chosen in advance
+ok   a label alone does not save when the code is open too
 ok   unsure item with a chosen label
 ok   login by keyboard
 ok   to Add a note
@@ -30,10 +31,9 @@ ok   to Confirm
 ok   focus goes to the next card
 ok   back to the note by keyboard
 ok   on the mark
-ok   to the labels
-ok   to a code
-ok   to Confirm (unsure)
-ok   same card
+ok   to the labels with Tab
+ok   to a code with Tab
+ok   same row
 ok   confirmed by keyboard
 ok   to Add an item
 ok   focus is in the form
@@ -106,3 +106,32 @@ ok   half a list from a filter: not checked
 ok   375 px, with the question and the list: no sideways scroll
 ok   reader: sees the question and the list, without buttons
 ok   reader is refused by the server there too
+ok   progress at the start
+ok   medicines and allergies first
+ok   nothing is chosen in advance
+ok   the sentence beside the button
+ok   a row has the words and a part of the line
+ok   up and down
+ok   D opens the details, and the focus stays
+ok   D closes them
+ok   C opens the form, and keys are text there
+ok   Cancel: back to the row
+ok   1 answers, a held key does not answer the next one
+ok   the next row is the unsure one
+ok   label by key: one more choice, nothing saved
+ok   code by key: saved
+ok   both are in the export as chosen
+ok   a block by key
+ok   all answered by keys: the list says so
+ok   10 samples: as many rows as questions, none answered
+ok   the NLM notice stands beside the LOINC notice
+ok   serum, CSF, urine: three questions
+ok   blood for the first, and the button: only the serum line
+ok   the server refuses one answer over two headings
+ok   details of a block: each value can be handled on its own
+ok   ".5 mg" and the reply "5 mg": a question with the whole number, no 5 MG
+ok   read again without it: still confirmed, and the page says it
+ok   the card says it
+ok   the JSON and the CSV say it
+ok   375 px: no sideways scroll
+ok   reader: rows, and no button that decides

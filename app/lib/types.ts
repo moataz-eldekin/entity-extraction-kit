@@ -102,6 +102,10 @@ export type Item = {
   /** The label that M1 gave in its last reading. */
   m1?: Label;
   sample?: By & { is: Sample };
+  /** The last reading of the note did not find this item. A decision of a person stays, with this sign beside it. */
+  missed?: true;
+  /** A person answered a question about this item. Only for the count of answered questions. */
+  asked?: true;
 };
 
 /** Words that M1 pointed at and that are not an item. They stay on the page until a person says that they looked at them. */

@@ -41,7 +41,7 @@ Change these passwords before anyone else can reach the app.
 npm test
 ```
 
-Offline, with no keys and no cost: lines and changed notes (`tests/lines.ts`), quoted words to places (`tests/place.ts`), the saved replies of the last kept-back run read again (`tests/read.ts`), codes (`tests/codes.ts`), decisions, changed notes and the export (`tests/notes.ts`), the store with saves at the same time (`tests/store.ts`), every kind of failure with a made-up Sully (`tests/sully.ts`), every sample from start to export with the network switched off (`tests/samples.ts`), and every fault that a later test found (`tests/review.ts`). 260 checks in all.
+Offline, with no keys and no cost: lines and changed notes (`tests/lines.ts`), quoted words to places (`tests/place.ts`), the saved replies of the last kept-back run read again (`tests/read.ts`), codes (`tests/codes.ts`), decisions, changed notes and the export (`tests/notes.ts`), the store with saves at the same time (`tests/store.ts`), every kind of failure with a made-up Sully (`tests/sully.ts`), every sample from start to export with the network switched off (`tests/samples.ts`), and every fault that two later tests found (`tests/review.ts`). 285 checks in all.
 
 ```bash
 npx tsx scripts/eval.ts --set practice --name practice-8 --replay   # saved replies, $0
@@ -70,5 +70,5 @@ The requests are in `lib/read.ts`. Saved replies are found by a hash of the whol
 | `lib/export.ts` | JSON and CSV of confirmed items |
 | `lib/store.ts` | JSON files with one lock and atomic writes. Swap this for your database |
 | `lib/live.ts` | A page never shows "confirmed" before the server has said so |
-| `components/note/` | The note with its marks, the list, the forms |
+| `components/note/` | The note with its marks, the rows with questions and their keys (`ItemRow`, `OtherRows`, `RowParts`), the full cards, the forms |
 | `examples/extract.mjs` | One plain request, with no package |

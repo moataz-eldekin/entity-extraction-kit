@@ -11,7 +11,7 @@ import { Button, buttonClass } from "@/components/ui/Button";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { api, asAppError, postJson, sendJson } from "@/lib/client";
 import { formKey, useDraft } from "@/lib/drafts";
-import { isOpen, isUnsure, KIND_TAG, lineAt, NOT_CHECKED, questions, sampleBlocks } from "@/lib/items";
+import { asksSample, isOpen, isUnsure, KIND_TAG, lineAt, NOT_CHECKED, ownQuestions, progress, questionGroups, questions, type Row } from "@/lib/items";
 import { useFocusAfter, useLive } from "@/lib/live";
 import { wordsAt } from "@/lib/place";
 import { type AppError, type Item, type Kind, KINDS, type NoteView, type Span } from "@/lib/types";
@@ -19,10 +19,11 @@ import { ApiCallsPanel } from "./ApiCallsPanel";
 import { EditText } from "./EditText";
 import { ItemCard } from "./ItemCard";
 import { ItemForm, type Values } from "./ItemForm";
+import { ItemRow } from "./ItemRow";
 import { TINT } from "./kinds";
 import { NoteText } from "./NoteText";
-import { Places } from "./Places";
-import { SampleQuestion } from "./SampleQuestion";
+import { BlockRow, LookedAt, LooseRow, MaybeRow } from "./OtherRows";
+import { rowKeys } from "./RowParts";
 
 const read = (a: unknown) => (a as { note: NoteView }).note;
 const newer = (next: NoteView, now: NoteView) => next.version >= now.version;
@@ -44,17 +45,23 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
   const [work, setWork] = useState<Record<string, { busy: string; error?: AppError }>>({});
   /** What to bring into view after the next drawing: "item-..." or "mark-...". */
   const goTo = useRef<string>(undefined);
-  /** The item that was just decided, and the one after it in the list. */
-  const next = useRef<{ after: string; id?: string }>(undefined);
+  /** The row that was just answered, the part of the list where it stood, and the row after it. */
+  const next = useRef<{ after: string; row?: string; id?: string }>(undefined);
+  const leave = (after: string) => {
+    const all = [...document.querySelectorAll<HTMLElement>("[data-row]")];
+    const at = all.findIndex((x) => x.id === after);
+    next.current = { after, row: all[at]?.dataset.row, id: (all[at + 1] ?? all[at - 1])?.id };
+  };
   /** Draws again also when the selected item stays the same. */
   const [, draw] = useReducer((n: number) => n + 1, 0);
   const heading = useFocusAfter<HTMLHeadingElement>(Boolean(busy), Boolean(adding));
 
   useEffect(() => {
     // The card of a decided item leaves the list. The keyboard goes on at the next card, and not at the top of the page.
-    if (next.current && !document.getElementById(`item-${next.current.after}`)) {
+    const old = next.current && document.getElementById(next.current.after);
+    if (next.current && (!old || old.dataset.row !== next.current.row)) {
       const lost = !document.activeElement || document.activeElement === document.body;
-      const el = next.current.id ? document.getElementById(`item-${next.current.id}`) : heading.current;
+      const el = (next.current.id && document.getElementById(next.current.id)) || heading.current;
       next.current = undefined;
       if (lost) el?.focus();
     }
@@ -71,7 +78,9 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
     if (!item) return;
     setPart(partOf(item));
     setSelected(id);
-    goTo.current = `item-${id}`;
+    // A lab value that only waits for "what was tested" has no row of its own. Its question is the one of its block.
+    const block = asksSample(item) && !ownQuestions(item).length && !document.getElementById(`item-${id}`) ? questionGroups(note).flatMap((g) => g.rows).find((r) => r.is === "block" && r.items.some((i) => i.id === id)) : undefined;
+    goTo.current = block?.id ?? `item-${id}`;
     draw();
   };
   const show = (id: string) => {
@@ -98,9 +107,7 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
     if (work[i.id]?.busy) return;
     const set = (w: { busy: string; error?: AppError }) => setWork((all) => ({ ...all, [i.id]: w }));
     set({ busy: name });
-    const list = note.items.filter((x) => partOf(x) === part);
-    const at = list.findIndex((x) => x.id === i.id);
-    next.current = { after: i.id, id: (list[at + 1] ?? list[at - 1])?.id };
+    leave(`item-${i.id}`);
     try {
       await save(() => sendJson(`${url}/items/${i.id}`, "PATCH", { ...body, textRev: note.textRev, rev: i.rev }));
       set({ busy: "" });
@@ -131,10 +138,40 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
   const at = form?.textRev === textRev ? form?.at : undefined;
   const blank: Values = { kind: form?.kind ?? "", label: "", line: at ? String(lineAt(note.lines, at)?.n ?? "") : "", words: at ? wordsAt(note.text, at) : "", fields: {} };
   const addKey = `${userId}:${note.id}:add:${at ? `${at.from}-${at.to}-${textRev}` : "typed"}`;
+  const waiting = items.filter((i) => asksSample(i) && !ownQuestions(i).length);
   const listed = items.filter((i) => partOf(i) === part);
   const notChecked = [...note.notChecked, ...(note.unread.length ? [{ what: `changed ${note.unread.length === 1 ? "line" : "lines"} ${note.unread.join(", ")}`, why: "The words are newer than what M1 read." }] : note.changed ? [{ what: "the changed note", why: "Words were taken out, or a part was not read, after the last change." }] : [])];
   const places = [...note.maybe, ...note.unplaced].filter((x) => !x.seen).length;
   const again = items.filter((i) => isOpen(i) && i.again).length;
+  const missed = items.filter((i) => i.confirmed && i.missed).length;
+  const groups = questionGroups(note);
+  const { answered, all } = progress(note);
+  const row = (i: Item) => <ItemRow key={i.id} {...cardOf(i)} />;
+  const cardOf = (i: Item) => ({ note, item: i, checked, selected: selected === i.id, userId, busy: work[i.id]?.busy ?? "", error: work[i.id]?.error, act: (name: string, body: Record<string, unknown>) => void actOn(i, name, body), onSelect: () => setSelected(i.id), onShow: () => show(i.id), send: (body: Record<string, unknown>) => (leave(`item-${i.id}`), save(() => sendJson(`${url}/items/${i.id}`, "PATCH", { ...body, textRev }))) });
+  const wait = Boolean(busy) || note.running;
+  const looked = (id: string) => {
+    leave(`place-${id}`);
+    void act("seen", () => postJson(`${url}/seen`, { textRev, id }));
+  };
+  const question = (r: Row) => {
+    if (r.is === "item") return row(r.item);
+    if (r.is === "maybe") return <MaybeRow key={r.id} id={r.id} note={note} place={r.place} busy={wait} onAdd={startAdding} onSeen={() => looked(r.place.id)} />;
+    if (r.is === "loose") return <LooseRow key={r.id} id={r.id} note={note} entry={r.entry} busy={wait} onSeen={() => looked(r.entry.id)} />;
+    return (
+      <BlockRow
+        key={r.id}
+        id={r.id}
+        note={note}
+        items={r.items}
+        one={row}
+        busy={wait}
+        answer={(is) => {
+          leave(r.id);
+          void act("sample", () => postJson(`${url}/sample`, { textRev, is, items: r.items.map((i) => ({ id: i.id, rev: i.rev })) }));
+        }}
+      />
+    );
+  };
 
   return (
     <div className="flex flex-1 flex-col">
@@ -157,6 +194,7 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
           {unsure ? <Badge tone="outline">{unsure} unsure</Badge> : null}
           {again ? <Badge tone="outline">{again} to confirm again</Badge> : null}
           {places ? <Badge tone="outline">{places} more {places === 1 ? "place" : "places"} to look at</Badge> : null}
+          {missed ? <Badge tone="outline">{missed} confirmed, not found in the last reading</Badge> : null}
           <Badge tone={checked && count.confirmed ? "sky" : "fog"}>{checked ? `${count.confirmed} confirmed` : "Checking..."}</Badge>
           <a href="#export" className="text-[14px] underline underline-offset-4">
             Go to the export
@@ -251,31 +289,66 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
                 </button>
               ))}
             </div>
-            {part === "open" && !note.running ? (
-              <>
-                {sampleBlocks(note).map((b) => (
-                  <SampleQuestion key={b[0].id} note={note} items={b} busy={Boolean(busy)} answer={(is) => void act("sample", () => postJson(`${url}/sample`, { textRev, is, items: b.map((i) => ({ id: i.id, rev: i.rev })) }))} />
-                ))}
-                <Places note={note} busy={Boolean(busy)} onAdd={startAdding} onSeen={(id) => void act("seen", () => postJson(`${url}/seen`, { textRev, id }))} />
-              </>
-            ) : null}
-            {part === "open" && canEdit && ready.length > 1 ? (
-              <div className="flex flex-col gap-2 rounded-[16px] bg-paper p-4 text-[13px] text-graphite">
-                <p>Read the note first. Never part of this: unsure items, items to confirm again, medicines and allergies that are not &quot;present&quot;, items with something to check, and items where you choose a code or say what was tested.</p>
-                <div>
-                  <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => window.confirm(`Confirm ${ready.length} items as they are shown, with their suggested codes?`) && void act("all", () => postJson(`${url}/confirm`, { textRev, items: ready.map((i) => ({ id: i.id, rev: i.rev })) }))}>
-                    {busy === "all" ? "Saving" : `Confirm the ${ready.length} items with no open question`}
-                  </Button>
-                </div>
+            {part === "open" ? (
+              <div onKeyDown={rowKeys} className="flex flex-col gap-5">
+                {all ? (
+                  <section aria-labelledby="questions" className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 id="questions" className="text-[16px] font-medium">
+                          Questions
+                        </h3>
+                        <p role="status" className="text-[14px]">
+                          {answered} of {all} answered
+                        </p>
+                      </div>
+                      <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-fog">
+                        <div className="h-full bg-ink" style={{ width: `${(100 * answered) / all}%` }} />
+                      </div>
+                      {canEdit && groups.length ? <p className="text-[12px] text-graphite">Keys, when a question has the focus: up and down to move, a number to answer, D for details, C to correct, L to see the line. An answer can open a new question.</p> : null}
+                    </div>
+                    {groups.map((g) => (
+                      <section key={g.name} aria-label={`Questions: ${g.name}`} className="flex flex-col gap-2">
+                        <h4 className="text-[13px] font-medium">
+                          {g.name} ({g.rows.length})
+                        </h4>
+                        <ul className="flex flex-col gap-2">{g.rows.map(question)}</ul>
+                      </section>
+                    ))}
+                    <LookedAt note={note} />
+                  </section>
+                ) : null}
+                {ready.length || waiting.length ? (
+                  <section aria-labelledby="ready" className="flex flex-col gap-3">
+                    <h3 id="ready" className="text-[16px] font-medium">
+                      No open question ({ready.length})
+                    </h3>
+                    {canEdit && ready.length > 1 ? (
+                      <div className="flex flex-col gap-2 rounded-[12px] bg-paper p-3 text-[13px] text-graphite">
+                        <p>Read the note first. Items with a question are never part of this.</p>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => window.confirm(`Confirm ${ready.length} items as they are shown, with their suggested codes?`) && void act("all", () => postJson(`${url}/confirm`, { textRev, items: ready.map((i) => ({ id: i.id, rev: i.rev })) }))}>
+                            {busy === "all" ? "Saving" : `Confirm the ${ready.length} items with no open question`}
+                          </Button>
+                          <p className="font-medium text-ink">A wrong &quot;present&quot; can be in here.</p>
+                        </div>
+                      </div>
+                    ) : null}
+                    <ul className="flex flex-col gap-2">{ready.map(row)}</ul>
+                    {waiting.length ? <p className="text-[13px] text-graphite">Not listed here: {waiting.length} lab {waiting.length === 1 ? "value" : "values"} in the questions about what was tested.</p> : null}
+                  </section>
+                ) : null}
               </div>
             ) : null}
             <p className="text-[13px] text-graphite">Medicines get RxNorm codes, labs and vitals get LOINC codes. Problems, procedures and allergies get no code: ICD-10, CPT and SNOMED are not part of this kit.</p>
             {listed.length ? (
-              <ul className="flex flex-col gap-3">
-                {listed.map((i) => (
-                  <ItemCard key={i.id} note={note} item={i} checked={checked} selected={selected === i.id} userId={userId} busy={work[i.id]?.busy ?? ""} error={work[i.id]?.error} act={(name, body) => void actOn(i, name, body)} onSelect={() => setSelected(i.id)} onShow={() => show(i.id)} send={(body) => save(() => sendJson(`${url}/items/${i.id}`, "PATCH", { ...body, textRev }))} />
-                ))}
-              </ul>
+              part === "open" ? null : (
+                <ul className="flex flex-col gap-3">
+                  {listed.map((i) => (
+                    <ItemCard key={i.id} {...cardOf(i)} />
+                  ))}
+                </ul>
+              )
             ) : (
               <p className="rounded-[16px] bg-paper p-5 text-[14px] text-graphite">
                 {part === "confirmed" ? "Nothing is confirmed yet." : part === "removed" ? "Nothing was removed." : note.running ? "M1 is reading the note." : !note.readAt ? `${NOT_CHECKED}.` : items.length ? "Every item is decided." : "M1 marked nothing in this note. It can miss an item, so read the note yourself."}
@@ -290,7 +363,7 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
               Export
             </h2>
             <p className="text-[14px] text-graphite">
-              {!checked ? "Checking..." : note.changed ? "The note was changed after M1 read it, so the file is empty. Ask M1 to read the note again, and confirm each item again." : `The file holds the ${count.confirmed} confirmed ${count.confirmed === 1 ? "item" : "items"}. ${count.open ? `The ${count.open} open ${count.open === 1 ? "one is" : "ones are"} counted in it, and not listed.` : "No item is open."}`}
+              {!checked ? "Checking..." : note.changed ? "The note was changed after M1 read it, so the file is empty. Ask M1 to read the note again, and confirm each item again." : `The file holds the ${count.confirmed} confirmed ${count.confirmed === 1 ? "item" : "items"}. ${count.open ? `The ${count.open} open ${count.open === 1 ? "one is" : "ones are"} counted in it, and not listed.` : "No item is open."}${missed ? ` ${missed} confirmed ${missed === 1 ? "one was" : "were"} not found in the last reading. The file says so for each.` : ""}`}
             </p>
             {note.changed ? note.demo ? <p className="text-[14px]">Without Sully keys M1 cannot read a changed note. Add the sample again for a note with an export.</p> : null : count.confirmed ? (
               <div className="flex flex-wrap gap-2">

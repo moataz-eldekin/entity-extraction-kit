@@ -121,11 +121,14 @@ export function finish(n: Note, out: (Omit<Reading, "items"> & { items: Coded[] 
   const failed = (i: Item) => out.notChecked.some((c) => c.what.includes(i.kind === "medicine" ? "medicines and allergies" : i.kind === "allergy" ? "allergies" : i.kind === "lab" ? "labs" : "problems"));
   const covers = (k: Pick<Item, "kind" | "name" | "fields">, f: Pick<Item, "kind" | "name" | "fields">) => sameItem(k, f) || (k.kind === f.kind && overlap(k.name, f.name) && !f.fields.value);
   const decided = n.items.filter((i) => i.confirmed || i.removed || i.setBy || i.was || i.from === "person" || failed(i));
-  const kept = decided.map((k): Item => {
+  const kept = decided.map((was): Item => {
+    let k = was;
     const near = decided.filter((x) => x.kind === k.kind && overlap(x.name, k.name));
     const f = out.items.find((x) => sameItem(k, x)) ?? (near.length === 1 ? out.items.find((x) => x.kind === k.kind && overlap(x.name, k.name)) : undefined);
     const other = !f && !k.setBy ? out.items.find((x) => x.kind !== k.kind && overlap(x.name, k.name)) : undefined;
-    if (!f && !other) return k;
+    // The last reading looked at this part of the note and did not find the item. What a person decided stays, and the page and the export say so.
+    if (!f && !other) return failed(k) || k.missed ? k : { ...k, rev: k.rev + 1, missed: true };
+    if (k.missed) k = { ...k, rev: k.rev + 1, missed: undefined };
     // The same answer as before is not new: the person saw it and decided. After a change of the words it is an answer about another text.
     if (f && (f.label === k.label || (f.label === k.m1 && !n.changed))) return { ...k, m1: f.label };
     const choice = k.confirmed ? `${k.confirmed.by} confirmed ${said(k.label)}` : k.removed ? `${k.removed.by} removed this as ${said(k.label)}` : k.was ? `${k.was.by} confirmed ${said(k.was.label)} before` : k.setBy ? `${k.setBy.by} set ${said(k.label)}` : `An earlier reading said ${said(k.label)}`;

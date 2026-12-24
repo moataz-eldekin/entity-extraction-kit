@@ -75,6 +75,23 @@ export function linesFromText(text: string): Line[] {
   return lines;
 }
 
+/** The words of a place with a little of the line around them, cut between words. All of it is read from the note. */
+export function around(v: { text: string; lines: Line[] }, at: { from: number; to: number }, room = 36): { before: string; words: string; after: string } {
+  const line = v.lines.find((l) => at.from >= l.from && at.to <= l.to) ?? { n: 0, from: at.from, to: at.to };
+  const flat = (from: number, to: number) => v.text.slice(from, to).replace(/\s+/g, " ");
+  let from = line.from;
+  if (at.from - from > room) {
+    from = at.from - room;
+    while (from < at.from && !/\s/.test(v.text[from - 1])) from++;
+  }
+  let to = line.to;
+  if (to - at.to > room) {
+    to = at.to + room;
+    while (to > at.to && !/\s/.test(v.text[to])) to--;
+  }
+  return { before: `${from > line.from ? "... " : ""}${flat(from, at.from)}`, words: flat(at.from, at.to), after: `${flat(at.to, to)}${to < line.to ? " ..." : ""}` };
+}
+
 /** One line, read from the note. Undefined when the line does not exist. A line end inside a sentence is shown as a space. */
 export function lineText(v: { text: string; lines: Line[] }, n: number): string | undefined {
   const line = v.lines.find((l) => l.n === n);

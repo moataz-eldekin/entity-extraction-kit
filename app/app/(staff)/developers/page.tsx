@@ -16,6 +16,10 @@ const CODES = `# RxNorm: free, no key. No answer means that the name is not in t
 curl "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=metformin&search=2"
 # LOINC: a list in config/loinc.json, no request.`;
 
+/** The National Library of Medicine asks every user of its data to show these words. */
+const NLM =
+  "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.";
+
 export default async function DevelopersPage() {
   await connection();
   await requirePageUser();
@@ -67,6 +71,7 @@ export default async function DevelopersPage() {
           <Block title="Codes" text={CODES} />
           <Block title="The export of this app" text={EXPORT} />
           <Block title="LOINC notice" text={loinc} />
+          <Block title="NLM notice" text={NLM} />
         </div>
       </section>
     </div>

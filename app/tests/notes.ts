@@ -15,10 +15,10 @@ const quotes = (n: Note) => exportJson(n).items.map((i) => i.quote);
 async function main() {
   // ---------- Confirm ----------
   let n = makeNote();
-  same("before: nothing in the export, five open", [exportJson(n).items.length, exportJson(n).counts], [0, { confirmed: 0, heldBack: 0, notConfirmed: 5, removed: 0, otherPlacesNotLookedAt: 0 }]);
+  same("before: nothing in the export, five open", [exportJson(n).items.length, exportJson(n).counts], [0, { confirmed: 0, heldBack: 0, notConfirmed: 5, removed: 0, otherPlacesNotLookedAt: 0, notFoundInLastReading: 0 }]);
   await refused("a CSV with nothing confirmed", 409, () => exportCsv(n));
   confirm(n, "met", saw(n, "met", { code: "6809" }), moreau);
-  same("one confirmed: only that one is listed", [quotes(n), exportJson(n).counts], [["metformin"], { confirmed: 1, heldBack: 0, notConfirmed: 4, removed: 0, otherPlacesNotLookedAt: 0 }]);
+  same("one confirmed: only that one is listed", [quotes(n), exportJson(n).counts], [["metformin"], { confirmed: 1, heldBack: 0, notConfirmed: 4, removed: 0, otherPlacesNotLookedAt: 0, notFoundInLastReading: 0 }]);
   const row = exportJson(n).items[0];
   same("with everything that the export promises", [row.line, row.from, row.to, row.label, row.code, row.codeSystem, row.codeListVersion, row.confirmedBy, row.details.strength?.quote], [1, 6, 15, "present", "6809", "http://www.nlm.nih.gov/research/umls/rxnorm", "RxNorm 1", "Ines Moreau", "500 mg"]);
   check("and the time", Date.now() - Date.parse(row.confirmedAt) < 5000);

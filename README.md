@@ -16,24 +16,24 @@ An open-source app that marks the medicines, problems, labs, vitals, procedures 
 2. **M1 points at words.** Medicines with strength, dose and way, problems and symptoms, labs and vitals with value and unit, procedures, allergies with the reaction. An item stays only when its words stand in the line that M1 names. The page always reads the words from the note, never from M1.
 3. **The note stays on the screen**, with every item marked by a color and by a text label. Click a mark to see the item in the list, and the other way round.
 4. **A label for each item:** present, denied, family, past, planned, stopped or unsure. M1 reads every item two times, and looks at the whole note once more. When the readings differ, the page says **"Unsure, please check"** and why.
-5. **Codes from plain code only.** RxNorm for medicines, LOINC for labs and vitals. One exact name is a suggestion. More than one is a choice. None is "No code found". A lab name such as "Na" does not say if blood or urine was tested, so the page asks once for each block of lab lines: "Are these 5 blood tests?" A name that is only near is marked "similar name" and never chosen for you.
-6. **A person decides.** Confirm, correct or remove an item, pick its code, or select words in the note to add one. Items with no open question can be confirmed together, after a question. Never part of that, and refused by the server too: unsure items, a medicine or allergy with any label other than "present", labs where nobody said what was tested, items with a choice of codes or something to check, and items to confirm again.
+5. **Codes from plain code only.** RxNorm for medicines, LOINC for labs and vitals. One exact name is a suggestion. More than one is a choice. None is "No code found". A lab name such as "Na" does not say if blood or urine was tested, so the page asks: "What was tested in these 5?" One answer covers only values that stand together. A new heading, or a word such as "serum", "CSF" or "urine", starts a new question. A number that was cut out of a longer one, such as "5 mg" for ".5 mg", is shown whole and is a question. A name that is only near is marked "similar name" and never chosen for you.
+6. **A person decides.** Every question is one short row: the words with a little of their line, and the answers as buttons. Medicines and allergies come first, "3 of 13 answered" shows how far you are, and the keyboard is enough: up and down, a number to answer, D for details. No answer is chosen in advance. Confirm, correct or remove an item, pick its code, or select words in the note to add one. Items with no open question can be confirmed together, after a question. Never part of that, and refused by the server too: unsure items, a medicine or allergy with any label other than "present", labs where nobody said what was tested, items with a choice of codes or something to check, and items to confirm again.
 7. **The export.** JSON or CSV of confirmed items only: quote, line, character position, label, code, code system, list version, who confirmed it and when. Open items are counted and never listed.
-8. **A changed note.** Any change to the words, anywhere in the note, takes every confirmation back. The earlier choice stays on the card, and one click confirms it again. The export of a changed note is empty until M1 has read the note again and a person has confirmed again. When the new reading gives another label, the page shows both and the label is open.
-9. **Nothing that M1 pointed at goes away in silence.** Words that are not clear enough are under "Maybe an item". Words, values and dates that the app could not place are in a list, "Sully pointed at this and the app could not place it".
+8. **A changed note.** Any change to the words, anywhere in the note, takes every confirmation back. The earlier choice stays with the item, and one click confirms it again. The export of a changed note is empty until M1 has read the note again and a person has confirmed again. When the new reading gives another label, the page shows both and the label is open.
+9. **Nothing that M1 pointed at goes away in silence.** Words that are not clear enough are under "Maybe an item". Words, values and dates that the app could not place are under "Words without a place in the note". When the same note is read again and M1 does not find a confirmed item any more, the item stays, and the page and the export say "Not found in the last reading".
 
 Problems, procedures and allergies get **no code**. ICD-10, CPT and SNOMED CT are not part of this kit, and the page says so.
 
 <p>
-  <img src="docs/screenshots/blood-or-urine.png" alt="One question for three lab values in one line: are these blood tests? Yes, all blood. No, all urine. Something else, or mixed" width="420">
+  <img src="docs/screenshots/blood-or-urine.png" alt="One question for lab values that stand together: what was tested? All blood, all urine, or something else or mixed" width="420">
 </p>
 
 <p>
-  <img src="docs/screenshots/unsure.png" alt="An item that is unsure: the reason, the seven labels to choose from, and RxNorm codes to choose from. Confirm is off until both are chosen" width="420">
+  <img src="docs/screenshots/unsure.png" alt="One row for an item that is unsure: the words in their line, the reason, seven labels and RxNorm codes as buttons. Nothing is chosen, and the second choice saves" width="420">
 </p>
 
 <p>
-  <img src="docs/screenshots/maybe.png" alt="Two lists beside the note: Maybe an item, and words that Sully pointed at and the app could not place" width="820">
+  <img src="docs/screenshots/maybe.png" alt="The list of questions beside the note, with a row that says Maybe an item, and a row with words of Sully that the app could not place" width="820">
 </p>
 
 <p>
@@ -45,7 +45,7 @@ Problems, procedures and allergies get **no code**. ICD-10, CPT and SNOMED CT ar
 </p>
 
 <p>
-  <img src="docs/screenshots/changed.png" alt="One line was added to a note. All 28 confirmations are gone, each item says confirm again, and the page asks for a new reading" width="820">
+  <img src="docs/screenshots/changed.png" alt="One line was added to a note. Nothing is confirmed any more, all 28 items say confirm again, and the page asks for a new reading" width="820">
 </p>
 
 ## What the code checks, and what it cannot
@@ -93,17 +93,18 @@ The marks, the notes and the answer keys were committed before any app code. 24 
 
 Two of the codes were a judgment: "dilt" and "doxy" were suggested as the brands with these names. They hold the right medicine, but RxNorm knows the brand Doxy only as an injection, and the note says "PO". Code now makes such short forms a choice. [docs/TESTING.md](docs/TESTING.md) has every run, every miss and every rule.
 
-**A separate AI session then tested the kit with 12 new notes** (391 key items, 407 shown, one run, counted after reading): medicines and allergies missed 1.4 percent, the rest missed about 4.9, not real about 2.9, wrong label shown as certain 1.2, **unsure 14.0 (the mark is 12, so this was missed)**. It also found three serious faults in the app: old confirmations that stayed in the export after a heading changed, blood codes for urine values, and items that went away with no sign. They are fixed, each with a test. The fixes cost time: a sample note now has about 12 open questions, and it had about 7 before.
+**A separate AI session then tested the kit with 12 new notes** (391 key items, 407 shown, one run, counted after reading): medicines and allergies missed 1.4 percent, the rest missed about 4.9, not real about 2.9, wrong label shown as certain 1.2, **unsure 14.0 (the mark is 12, so this was missed)**. It also found three serious faults in the app: old confirmations that stayed in the export after a heading changed, blood codes for urine values, and items that went away with no sign. They are fixed, each with a test. It then tested the fixed version and found two more: one answer "blood" could cover urine values on the next line, and "5 mg" was accepted for ".5 mg". These are fixed and tested too. The fixes cost time: a sample note now has about 12 open questions, and it had about 7 before.
 
 **This is a smoke test, not validation.** The notes are made up, and the same kind of AI that wrote them wrote the keys. Compare at least 50 of your own notes with what a clinician marks before you rely on it.
 
 ## Known limits
 
 - **An item that no reading finds stays invisible.** Nothing on the page says that it is missing. In the 12 new notes this happened with a lymphoma and with "no fever", among others. Two readings of one note can differ too: in a live check, M1 left out three lab values that it had found, or could have found, a minute before. The app keeps what any reading pointed at, and that is all it can do. Read the whole note.
-- **A wrong label can look certain.** In the last run this was 11 of 822 items. One of them was an allergy of the patient that was given to a relative. In the 12 new notes, enoxaparin was "planned" and cetirizine was "stopped", and both were wrong. Such a label on a medicine now needs its own confirm. A wrong "present" does not.
+- **A wrong label can look certain.** In the last run this was 11 of 822 items. One of them was an allergy of the patient that was given to a relative. In the 12 new notes, enoxaparin was "planned" and cetirizine was "stopped", and both were wrong. Such a label on a medicine now needs its own confirm. A wrong "present" does not: it can be among the items that one button confirms together, and the page says so beside the button.
 - **Hard notes have more doubt.** In the 12 new notes 14 percent of the items were unsure, and in some sets that we used for the work up to 15 percent.
-- **There are many questions.** On the 10 samples a person answers about 12 for each note: what was tested, labels, codes, and places to look at.
+- **There are many questions.** On the 10 samples a person answers about 12 for each note: what was tested, labels, codes, and places to look at. The separate AI session estimated 7 minutes for a note of 146 words and 24 minutes for one of 1,000 words. The short rows came after that, and nobody has measured the time with them. People can start to click without reading.
 - **A false alarm for orders.** In one note, two lines with planned tests were taken for an order to a program, and everything in them was unsure.
+- **Check the LOINC license yourself.** We could not open the current text at loinc.org. Our notice is in `app/config/LOINC_short_license.txt`. Read the license at [loinc.org/license](https://loinc.org/license) before you use or copy the list.
 - **The LOINC list is small.** It has the common labs and vitals in `app/config/loinc.json`, not all of LOINC. The sample (blood or urine) is never guessed: only a name that says it, such as "urine culture", gets a single code without a question. Scored questionnaires such as PHQ-9 are not in the list, because other owners hold rights to them.
 - **RxNorm codes name the medicine.** Products with the written strength are offered as a choice, and the app does not check the form (tablet or injection).
 - **Every login sees every note, and the bodies of the requests to Sully.** The "API calls" panel shows the text that was sent. There is no limit by patient or by team.
@@ -146,6 +147,6 @@ MIT. See [LICENSE](LICENSE). The people and the notes are made up.
 
 This material contains content from LOINC (http://loinc.org). LOINC is copyright © 1995-2026, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
 
-The LOINC codes are in `app/config/loinc.json`, from version 2.83. Each code has its long common name, not changed, and its status in LOINC. The notice is also in [`app/config/LOINC_short_license.txt`](app/config/LOINC_short_license.txt), next to the list, and on the "Developers" page. Keep it with the list when you copy it.
+The LOINC codes are in `app/config/loinc.json`, from version 2.83. Each code has its long common name, not changed, and its status in LOINC. The notice is also in [`app/config/LOINC_short_license.txt`](app/config/LOINC_short_license.txt), next to the list, and on the "Developers" page, with the notice of the NLM below. Keep it with the list when you copy it.
 
 This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.

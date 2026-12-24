@@ -13,10 +13,10 @@ import { type AppError, type CodeOption, type FieldName, type Item, LABELS, type
 import { ItemForm } from "./ItemForm";
 import { TINT } from "./kinds";
 
-type Props = { note: NoteView; item: Item; checked: boolean; selected: boolean; userId: string; onSelect: () => void; onShow: () => void; send: (body: Record<string, unknown>) => Promise<unknown>; busy: string; error?: AppError; act: (name: string, body: Record<string, unknown>) => void };
+type Props = { note: NoteView; item: Item; checked: boolean; selected: boolean; userId: string; onSelect: () => void; onShow: () => void; send: (body: Record<string, unknown>) => Promise<unknown>; busy: string; error?: AppError; act: (name: string, body: Record<string, unknown>) => void; /** Set when this is the open form of a row. */ row?: "question" | "ready"; correct?: boolean; onLess?: () => void };
 
-export function ItemCard({ note, item: i, checked, selected, userId, onSelect, onShow, send, busy, error, act }: Props) {
-  const [correcting, setCorrecting] = useState(false);
+export function ItemCard({ note, item: i, checked, selected, userId, onSelect, onShow, send, busy, error, act, row, correct = false, onLess }: Props) {
+  const [correcting, setCorrecting] = useState(correct);
   // What the person picked, for this version of the item only.
   const [pick, setPick] = useState<{ rev: number; label?: string; code?: string }>({ rev: i.rev });
   const mine = pick.rev === i.rev ? pick : { rev: i.rev };
@@ -30,7 +30,7 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
   const open = !i.confirmed && !i.removed;
 
   return (
-    <li id={`item-${i.id}`} tabIndex={-1} className={`scroll-mt-24 rounded-[16px] border bg-paper p-4 ${selected ? "border-ink outline-2 outline-ink" : "border-fog"}`} onClick={selected ? undefined : onSelect}>
+    <li id={`item-${i.id}`} data-row={row} tabIndex={row ? 0 : -1} className={`scroll-mt-24 rounded-[16px] border bg-paper p-4 ${selected ? "border-ink outline-2 outline-ink" : "border-fog"}`} onClick={selected ? undefined : onSelect}>
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
@@ -52,11 +52,17 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
             <MapPin aria-hidden className="h-3.5 w-3.5" strokeWidth={1.5} />
             Show in line {line?.n}
           </button>
+          {onLess ? (
+            <button type="button" data-key="d" aria-keyshortcuts="D" onClick={onLess} className="rounded-full border border-fog px-3 py-1 text-[13px] hover:bg-cream">
+              Less
+            </button>
+          ) : null}
         </div>
         <div className="flex flex-wrap gap-2">
           <span className={`inline-flex items-center rounded-[30px] px-3 py-1 text-[12px] font-medium ${TINT[i.kind]}`}>{KIND_NAME[i.kind]}</span>
           {unsure ? <span className="inline-flex items-center rounded-[30px] border-2 border-dashed border-ink px-3 py-0.5 text-[12px] font-medium">{UNSURE}</span> : <Badge tone="outline">{LABEL_NAME[i.label]}</Badge>}
         </div>
+        {i.missed ? <p className="rounded-[4px] border-l-2 border-ink bg-cream px-2 py-1 text-[13px]">Not found in the last reading. {i.confirmed ? "It stays in the export, with this sign. Read the line again." : "Read the line again."}</p> : null}
         {open && i.again ? (
           <div className="flex flex-col gap-1 rounded-[4px] border-l-2 border-ink bg-cream px-2 py-1.5 text-[13px]">
             <p className="font-medium">{i.was ? "Please confirm again" : "Please look at this one on its own"}</p>
@@ -131,7 +137,7 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
             start={{ kind: i.kind, label: unsure ? "" : i.label, line: String(line?.n ?? ""), words, fields: Object.fromEntries(fields) }}
             submit="Save the correction"
             onSubmit={(body) => send({ ...body, do: "correct", rev: i.rev }).then(() => undefined)}
-            onClose={() => setCorrecting(false)}
+            onClose={() => (correct && onLess ? onLess() : setCorrecting(false))}
           />
         ) : note.canEdit ? (
           <div className="flex flex-wrap gap-2">

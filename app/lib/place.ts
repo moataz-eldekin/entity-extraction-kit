@@ -19,6 +19,42 @@ function cutsAWord(text: string, s: Span): boolean {
   return cut(text[s.from], text[s.from - 1], text[s.from - 2]) || cut(text[s.to - 1], text[s.to], text[s.to + 1]);
 }
 
+/**
+ * The whole number around these words. "5 mg" in ".5 mg", "8" in "<8" and "2" in "1-2" are pieces of something else, and then the
+ * place comes back wider. The same place comes back when nothing is cut off. An arrow ("9->8") is not a part of a number.
+ */
+export function wholeNumber(text: string, s: Span): Span {
+  let { from, to } = s;
+  const digit = (c: string | undefined) => !!c && /\d/.test(c);
+  if (digit(text[from]) || /[.,<>\u2264\u2265-]/.test(text[from] ?? "")) {
+    for (;;) {
+      const c = text[from - 1] ?? "";
+      const sign = /[^\S\n]/.test(c) ? 2 : 1; // "< 5" with a space
+      if (/[<>\u2264\u2265]/.test(text[from - sign] ?? "") && !(text[from - sign] === ">" && /[-=]/.test(text[from - sign - 1] ?? ""))) from -= sign;
+      else if (digit(c) || /[.,/\u2212\u2013-]/.test(c)) from -= 1;
+      else break;
+    }
+  }
+  if (digit(text[to - 1])) {
+    for (;;) {
+      const c = text[to] ?? "";
+      if (digit(c) || /[<>+]/.test(c) || (/[.,/\u2212\u2013-]/.test(c) && digit(text[to + 1]))) to += 1;
+      else break;
+    }
+  }
+  return { from, to };
+}
+/** Places where these characters stand inside a longer number or word. Only to show the whole of it as a question. */
+export function piecesOfNumbers(text: string, line: Line, words: string): Span[] {
+  const w = words.trim();
+  if (!/\d/.test(w)) return [];
+  return [...text.slice(line.from, line.to).matchAll(new RegExp(w.split(/\s+/).map(escape).join("\\s+"), "g"))]
+    .map((m) => ({ from: line.from + m.index, to: line.from + m.index + m[0].length }))
+    .map((s) => ({ s, whole: wholeNumber(text, s) }))
+    .filter(({ s, whole }) => !sameSpan(s, whole) && whole.from >= line.from && whole.to <= line.to)
+    .map(({ whole }) => whole);
+}
+
 /** Every place in the line where these words stand, character for character. Only a line end inside the words may differ from a space. */
 export function places(text: string, line: Line, words: string): Span[] {
   const w = words.trim();

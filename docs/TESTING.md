@@ -196,7 +196,7 @@ The 10 practice notes ran live once more, for the saved replies of the demo mode
 
 **One plain request** (`app/examples/extract.mjs`, $0.01) on three samples missed 3 of 92 items. The app missed none of them.
 
-**The browser pass** ran on the production build: 106 checks, all met in the last run ([browser-pass.txt](../app/eval/browser-pass.txt)). 22 of them use a made-up Sully that gives bad replies. Earlier runs found two faults that were corrected: "Show in line" did nothing when the item was already selected, and the message of a save that hung was lost when its card was out of sight.
+**The browser pass** ran on the production build: 135 checks, all met in the last run ([browser-pass.txt](../app/eval/browser-pass.txt)). Two of the five scripts use a made-up Sully that gives bad replies. Earlier runs found two faults that were corrected: "Show in line" did nothing when the item was already selected, and the message of a save that hung was lost when its card was out of sight.
 
 All live runs together cost about $2.75.
 
@@ -213,17 +213,17 @@ After the build, a separate AI session tested commit `9bfd092` with 12 new notes
 | Wrong label shown as certain | 3 percent | 1.2 percent |
 | Unsure | 12 percent | **14.0 percent, missed** |
 
-**What it found, and what the app does now.** No prompt was changed. Each fix has a check in `app/tests/review.ts`. On the old code 35 of its 36 checks fail.
+**What it found, and what the app does now.** No prompt was changed. Each fix has a check in `app/tests/review.ts`. On the old code 35 of the 36 checks of that time fail.
 
 | Found | Now |
 |---|---|
 | After "Current meds" became "Stopped meds", two medicines were still exported as "present" | Any change of the note takes every confirmation back, and the export is empty until the note was read again and confirmed again. A new reading with another label opens the item |
-| "Urine: Na 64 mmol/L" got a blood code as the only suggestion, and the button for all exported it. The same with ascites, pleural fluid, a drain and "24h urine:" | A lab name alone never gives a single code. A person says for each block of lab lines if it was blood, urine or something else |
-| Items went away with no sign: a medicine found only by the look for names when the second reading failed, an allergy that M1 called a "warning", one of two values, "BP 152 over 94" | Everything that a reading pointed at is an item, a "Maybe an item", or in the list "Sully pointed at this and the app could not place it" |
+| "Urine: Na 64 mmol/L" got a blood code as the only suggestion, and the button for all exported it. The same with ascites, pleural fluid, a drain and "24h urine:" | A lab name alone never gives a single code. A person says for each block of lab values if it was blood, urine or something else |
+| Items went away with no sign: a medicine found only by the look for names when the second reading failed, an allergy that M1 called a "warning", one of two values, "BP 152 over 94" | Everything that a reading pointed at is an item, a "Maybe an item", or in the list "Words without a place in the note" |
 | "haloperidol 0,5 mg" was offered the 5 MG tablet | A number with a comma can be read in two ways: no product is offered, and it is a question |
 | Half a list was taken as a full one when the reply was stopped by a filter | Every end of a reply other than the normal one is "Not checked, a person must read it" |
 | Wrong labels shown as certain: an allergy "past", enoxaparin "planned", cetirizine "stopped" | On an allergy, past, planned and stopped are always a question. A medicine with any label other than "present" needs its own confirm |
-| PHQ-9 and GAD-7 were in the LOINC list, and other owners hold rights to them. 33914-3 is discouraged in LOINC | All three are out. The list says the status of each code |
+| PHQ-9 and GAD-7 were in the LOINC list, and other owners hold rights to them. 33914-3 is discouraged in LOINC | All three are out. The list says the status of each code. The saved run `app/eval/held-back-1.codes.txt` still names PHQ-9 and GAD-7: these two were taken out later, and a saved run is not changed |
 | `make-keys.ts` crashed at its end. A CSV cell could start like a formula | Both fixed |
 | **Missed with no sign:** a condition to hold metoprolol, an aspirin challenge, a lymphoma, "no fever" | The first two are now under "Maybe an item". **The other two are still invisible:** no reading pointed at them |
 
@@ -238,6 +238,22 @@ After the build, a separate AI session tested commit `9bfd092` with 12 new notes
 The three wrong labels that are left in the 12 new notes are on medicines and are not "present", so each needs its own confirm. The unsure share went up a little, because more is a question now. It still misses the mark on these notes.
 
 **The price is more questions.** On the 10 samples there were 71 open questions, about 7 for each note. There are now 122, about 12 for each note, between 8 and 17: 13 times "what was tested", 95 on single items (29 medicines or allergies that are not "present", 39 codes, 22 labels, 17 words, and one item can have two), and 14 places to look at.
+
+### The second test, of the corrected version
+
+The same AI session tested commit `1b80101` again. No prompt was changed after it, and no new live run was made. `app/tests/review.ts` has a check for each of the first three faults. Of the new checks, 15 fail on `1b80101`.
+
+| Found | Now |
+|---|---|
+| In a note with "Serum:", "CSF:" and "Urine:" on three lines, one question covered all 9 values. "Yes, all blood" and the button exported the urine sodium with a serum code | Every line with its own heading, and every word for a specimen, starts a new question. This note now has three. The server refuses one answer for values of two questions |
+| For "haloperidol .5 mg" and the reply "5 mg", the app accepted 5 mg with no question and offered the 5 MG tablet | A piece of a longer number is never accepted. The whole number of the note is shown, as a question |
+| A confirmed item that a new reading of the same note did not find stayed in the export with no sign | The page says "Not found in the last reading", and the JSON and the CSV have a field for it |
+| About 13 questions and 7 minutes for a note of 146 words, 47 questions and 24 minutes for one of 1,000 words (its estimate). People will click without reading | Each question is one short row with buttons and keys, in groups, medicines and allergies first, with the progress. The number of questions did not go down. **Nobody has measured the time with the new rows** |
+| The app did not print the notice of the NLM | It is on the "Developers" page, beside the LOINC notice |
+
+**What the button for all does.** The session counted it on its 12 notes: one click confirms 231 of 408 items. One of them was clearly wrong: "HIV" with the label "family", for "partner is HIV neg". Of the 43 medicines and allergies among them, 0 were wrong. A wrong "present" can be in such a click, and the page says so beside the button.
+
+**The questions now.** The 10 samples still have 122, counted as above. The page shows 102 rows at the start, and answers open the rest. The saved replies of the 12 notes give 179 rows at the start, 20 of them "what was tested", before any answer opens a new one. The note with 1,000 words has 47 of them.
 
 ## Sully M1 or Text to JSON for the first reading
 

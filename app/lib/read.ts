@@ -11,7 +11,7 @@
  * Every request goes through `ask`, so the eval script and the demo mode can answer from saved replies.
  */
 import { lineText, linesFromText } from "./lines";
-import { distance, overlap, places, repeats, sameSpan, wordsAt } from "./place";
+import { distance, overlap, piecesOfNumbers, places, repeats, sameSpan, wholeNumber, wordsAt } from "./place";
 import { type M1Request, m1Request } from "./sully";
 import { type FieldName, FIELDS_OF, type Found, type Kind, KINDS, type Label, LABELS, type Line, type Span } from "./types";
 
@@ -182,7 +182,7 @@ function json(text: string): Raw | null {
   }
 }
 
-type First = { again?: true; named?: true; /** M1 gave the same item twice, with two labels. */ two?: true; kind: Kind; line: Line; name: Span; fields: Partial<Record<FieldName, Span>>; label: Label | "warning" | "none"; check: Partial<Record<FieldName, string>> };
+type First = { again?: true; named?: true; /** M1 gave the same item twice, with two labels. */ two?: true; kind: Kind; line: Line; name: Span; fields: Partial<Record<FieldName, Span>>; label: Label | "warning" | "none"; check: Partial<Record<FieldName, string>>; /** Details that do not stand in the line as whole words, as M1 gave them. */ gave?: Partial<Record<FieldName, string>> };
 
 const PART: Record<FieldName, string> = { strength: "strength", dose: "dose", way: "way", value: "value", unit: "unit", when: "date or time", reaction: "reaction" };
 
@@ -243,6 +243,7 @@ export function readFirst(text: string, lines: Line[], reply: string, kinds: Kin
     }
     // A detail that does not stand in the line is never shown as the note's own. The page says what M1 gave.
     const check: First["check"] = {};
+    const gave: First["gave"] = {};
     for (const [f, w] of given) {
       if (best!.fields[f]) continue;
       if (f === "when" || f === "way") {
@@ -253,6 +254,7 @@ export function readFirst(text: string, lines: Line[], reply: string, kinds: Kin
         else if (!twinOf.words.split(/, for |, /).includes(its)) twinOf.words += `, ${its}`;
         continue;
       }
+      gave[f] = w;
       check[f] = `Sully gave "${w.slice(0, 80)}", and these words do not stand beside the name in line ${line.n}.`;
       lost.push({ kind, line: line.n, words: `${words}, ${PART[f]}: ${w}`, why: `The ${PART[f]} does not stand beside the name in line ${line.n}.`, part: f, given: w });
     }
@@ -262,7 +264,7 @@ export function readFirst(text: string, lines: Line[], reply: string, kinds: Kin
       aside.push({ kind, line, name: best!.name, fields: best!.fields, label, check });
       continue;
     }
-    into.push({ kind, line, name: best!.name, fields: best!.fields, label, check });
+    into.push({ kind, line, name: best!.name, fields: best!.fields, label, check, gave });
   }
   // A list in which nothing can be used is no answer.
   return list.length && !items.length && !aside.length && lost.every((l) => !l.words) ? null : { items, aside, lost };
@@ -329,7 +331,8 @@ export function readSecond(text: string, marks: Span[], reply: string): (Second 
 }
 
 const flat = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}.%/]+/gu, "");
-const numbers = (s: string): string[] => s.match(/\d+(?:[.,/]\d+)*/g) ?? [];
+/** ".5" is another number than "5". */
+const numbers = (s: string): string[] => s.match(/(?:(?<!\d)[.,])?\d+(?:[.,/]\d+)*/g) ?? [];
 const LABEL_WORDS: Record<string, string> = { present: "present", denied: "denied", family: "in the family", past: "in the past", planned: "planned", stopped: "stopped", unsure: "unsure", warning: "only a warning" };
 
 export async function readNote(text: string, ask: Ask): Promise<Reading> {
@@ -497,7 +500,7 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
       const mine = [it.fields.strength, it.fields.dose].filter((s) => !!s).map((s) => wordsAt(text, s!)).join(" ");
       const theirs = numbers(r.amount);
       if (mine ? !numbers(mine).every((n) => theirs.includes(n)) || (theirs.length && !numbers(mine).length) : theirs.length) {
-        const at = !mine && places(text, it.line, /\d[\d.,/]*(?:\s*[a-zµ%]+(?:\/[\d.]*\s*[a-z]+)?)?/i.exec(r.amount)?.[0] ?? "").sort((a, b) => distance(it.name, a) - distance(it.name, b))[0];
+        const at = !mine && places(text, it.line, /[.,]?\d[\d.,/]*(?:\s*[a-zµ%]+(?:\/[\d.]*\s*[a-z]+)?)?/i.exec(r.amount)?.[0] ?? "").sort((a, b) => distance(it.name, a) - distance(it.name, b))[0];
         if (at && !(it.fields.way && overlap(at, it.fields.way))) it.fields.strength = at;
         const f = it.fields.strength ? "strength" : it.fields.dose ? "dose" : undefined;
         if (f) it.check[f] = "The two readings do not agree about the amount.";
@@ -526,6 +529,20 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
     }
   }
   // From here on nothing is asked any more. What follows only takes certainty away, or shows what was left out.
+  // A number that was cut out of a longer one (".5 mg", "<8", "1-2") is never taken as it is. The whole one is shown, as a question.
+  items.forEach((it, i) => {
+    const f = found[i];
+    for (const part of FIELDS_OF[it.kind]) {
+      const s = f.fields[part];
+      const gave = s ? wordsAt(text, s) : it.gave?.[part];
+      if (!gave) continue;
+      const free = (x: Span) => !found.some((o) => overlap(o.name, x) || (o !== f && Object.values(o.fields).some((y) => overlap(y, x))));
+      const whole = s ? wholeNumber(text, s) : piecesOfNumbers(text, it.line, gave).filter(free).sort((a, b) => distance(f.name, a) - distance(f.name, b))[0];
+      if (!whole || sameSpan(whole, s) || overlap(whole, f.name)) continue;
+      f.fields = { ...f.fields, [part]: whole };
+      f.check = { ...f.check, [part]: `Sully gave "${gave.slice(0, 80)}", and the note has "${wordsAt(text, whole)}".` };
+    }
+  });
   items.forEach((it, i) => {
     if (!it.two || found[i].label === "unsure") return;
     found[i].label = "unsure";
