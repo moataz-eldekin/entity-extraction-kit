@@ -1,0 +1,137 @@
+# practice-1: 10 notes of practice, live cost $0.0881
+Words not in the note              0
+Missed, medicines and allergies    0 of 72 (0.0 percent)   mark 2
+Missed, the rest                   2 of 176 (1.1 percent)   mark 6
+Not a real item (before reading)   49 of 302 (16.2 percent)   mark 5
+Wrong label, certain               8 of 302 (2.6 percent)   mark 3
+  of these serious                 1   mark 0
+Unsure                             56 of 302 (18.5 percent)   mark 12
+Fields to read by hand, no sign    0 of 99 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  1
+field not shown                    1
+items with "please check"          23
+unsure, and the note is unsure     6
+words that are not in the line     0
+not checked                        0
+
+## p01-diabetes-visit: 31 shown
+  unsure    line 4 problem "shortness of breath" [unsure] <One reading says "denied", the other says "in the past".>   key: denied
+  NOT REAL  line 18 problem "reduced feeling to monofilament" [present]
+  unsure    line 20 procedure "lisinopril" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 20 procedure "lisinopril" [unsure] <One reading says "planned", the other says "not an item".>
+  unsure    line 21 procedure "A1c" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 21 procedure "A1c" [unsure] <One reading says "planned", the other says "not an item".>
+  unsure    line 22 procedure "gabapentin" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 22 procedure "gabapentin" [unsure] <One reading says "planned", the other says "not an item".>
+## p02-chest-pain-ed: 44 shown
+  LABEL     line 4 problem "HTN" [past]   key: present
+  LABEL     line 4 problem "HLD" [past]   key: present
+  LABEL     line 4 problem "GERD" [past]   key: present
+  NOT REAL  line 9 problem "diaphoretic" [present]
+  NOT REAL  line 11 problem "K 3.1" [present]
+  NOT REAL  line 13 procedure "nitro 0.4 mg SL" [present]
+  NOT REAL  line 13 procedure "heparin gtt" [present]
+  NOT REAL  line 14 procedure "Repeat trop" [planned]
+  NOT REAL  line 14 medicine "trop" [planned]
+  NOT REAL  line 15 medicine "cath" [planned]
+  MISSED    problem "edema" denied {}  ...horetic, lungs clear, no edema, no murmur. EKG w S...
+  MISSED    problem "murmur" denied {}  ...ungs clear, no edema, no murmur. EKG w ST depressio...
+## p03-pneumonia-discharge: 34 shown
+  NOT REAL  line 3 problem "right lower lobe" [present]
+  unsure    line 9 problem "hemoptysis" [unsure] <One reading says "present", the other says "in the past".>   key: past
+  unsure    line 9 problem "apixaban" [unsure] <One reading says "stopped", the other says "not an item".>   key: -
+  NOT REAL  line 9 problem "apixaban" [unsure] <One reading says "stopped", the other says "not an item".>
+  unsure    line 10 lab "WBC" [unsure] value=17.2; when=11/14 <One reading says "in the past", the other says "present".>   key: past
+  unsure    line 10 lab "WBC" [unsure] value=9.1; when=11/19 <One reading says "in the past", the other says "present".>   key: present
+  unsure    line 11 lab "Creatinine" [unsure] value=1.9; unit=mg/dL; when=on admission (check) <One reading says "in the past", the other says "present".>   key: past
+  unsure    line 14 problem "apixaban" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 14 problem "apixaban" [unsure] <One reading says "present", the other says "not an item".>
+  unsure    line 15 problem "ibuprofen" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 15 problem "ibuprofen" [unsure] <One reading says "present", the other says "not an item".>
+  unsure    line 16 problem "tiotropium" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 16 problem "tiotropium" [unsure] <One reading says "present", the other says "not an item".>
+  unsure    line 18 problem "ibuprofen" [unsure] <One reading says "stopped", the other says "not an item".>   key: -
+  NOT REAL  line 18 problem "ibuprofen" [unsure] <One reading says "stopped", the other says "not an item".>
+  unsure    line 19 problem "prednisone" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 19 problem "prednisone" [unsure] <One reading says "planned", the other says "not an item".>
+  unsure    line 21 procedure "BMP" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 21 procedure "BMP" [unsure] <One reading says "planned", the other says "not an item".>
+## p04-refill-call: 19 shown
+  unsure    line 4 medicine "hydralazine" [unsure] <One reading says "denied", the other says "not an item".>   key: warning
+  unsure    line 12 problem "too sleepy" [unsure] <One reading says "stopped", the other says "in the past".>   key: past
+  unsure    line 14 procedure "TSH" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 14 procedure "TSH" [unsure] <One reading says "planned", the other says "not an item".>
+## p05-nurse-shift: 25 shown
+  unsure    line 3 medicine "oxycodone" [unsure] strength=5 mg; way=PO <The second reading gave no answer for this item.>   key: present
+  unsure    line 4 lab "Temp" [unsure] value=37.9 (check); when=at 1600 <The second reading gave no answer for this item.>   key: present
+  NOT REAL  line 4 problem "Temp 37.9" [present]
+  unsure    line 5 lab "BP" [unsure] value=118/70 (check) <The second reading gave no answer for this item.>   key: present
+  unsure    line 5 lab "HR" [unsure] value=88 (check) <The second reading gave no answer for this item.>   key: present
+  unsure    line 5 lab "sats" [unsure] value=95 (check); unit=% <The second reading gave no answer for this item.>   key: present
+  unsure    line 6 medicine "ondansetron" [unsure] strength=4 mg; way=IV <The second reading gave no answer for this item.>   key: present
+  NOT REAL  line 11 lab "Leg ultrasound" [planned]
+  unsure    line 12 medicine "Enoxaparin" [unsure] strength=40 mg; way=subcut <The second reading gave no answer for this item.>   key: planned/present
+  NOT REAL  line 12 procedure "Enoxaparin 40 mg subcut" [planned]
+  unsure    line 13 medicine "Morphine PCA" [unsure] <The second reading gave no answer for this item.>   key: stopped
+  unsure    line 15 lab "Hemoglobin" [unsure] value=9.8 (check); when=today <The second reading gave no answer for this item.>   key: present
+  unsure    line 15 lab "Hemoglobin" [unsure] value=11.6 (check); when=before surgery <The second reading gave no answer for this item.>   key: past
+  NOT REAL  line 15 problem "Hemoglobin 9.8" [present]
+  unsure    line 16 lab "Potassium" [unsure] value=4.0 (check) <The second reading gave no answer for this item.>   key: present
+## p06-child-fever: 24 shown
+  LABEL     line 6 problem "asthma" [past]   key: present
+  unsure    line 8 problem "nightmares" [unsure] <One reading says "stopped", the other says "in the past".>   key: past
+  NOT REAL  line 15 procedure "Rapid strep test" [present]
+  NOT REAL  line 18 lab "Hearing test" [planned] when=in 2 months
+  unsure    line 18 procedure "Hearing test" [unsure] <One reading says "planned", the other says "not an item".>   key: planned
+## p07-heart-failure: 33 shown
+  NOT REAL  line 4 lab "Wt" [present]
+  SERIOUS   line 12 medicine "spironolactone" [present] strength=25 mg; way=daily   key: stopped/unsure
+## p08-back-pain: 27 shown
+  LABEL     line 2 problem "migrane" [past]   key: present
+  LABEL     line 2 problem "depresion" [past]   key: present
+  unsure    line 3 problem "topiramate" [unsure] <One reading says "stopped", the other says "not an item".>   key: -
+  NOT REAL  line 3 problem "topiramate" [unsure] <One reading says "stopped", the other says "not an item".>
+  unsure    line 4 problem "no help" [unsure] <One reading says "present", the other says "denied".>   key: -
+  NOT REAL  line 4 problem "no help" [unsure] <One reading says "present", the other says "denied".>
+  NOT REAL  line 7 procedure "urine preg test" [present]
+## p09-copd-telehealth: 35 shown
+  LABEL     line 4 problem "Smoked" [past]   key: present
+  unsure    line 10 procedure "Trelegy Ellipta" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 10 procedure "Trelegy Ellipta" [unsure] <One reading says "present", the other says "not an item".>
+  FIELD     line 11 medicine "Albuterol nebulizer" [present] way=as needed, now 4 times a day; strength=as needed, now 4 times a day (check)   strength, key: as needed
+  unsure    line 11 procedure "Albuterol nebulizer" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 11 procedure "Albuterol nebulizer" [unsure] <One reading says "present", the other says "not an item".>
+  unsure    line 12 procedure "Alendronate" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 12 procedure "Alendronate" [unsure] <One reading says "present", the other says "not an item".>
+  unsure    line 13 procedure "Vitamin D" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 13 procedure "Vitamin D" [unsure] <One reading says "present", the other says "not an item".>
+  unsure    line 14 procedure "Theophylline" [unsure] <One reading says "stopped", the other says "not an item".>   key: -
+  NOT REAL  line 14 procedure "Theophylline" [unsure] <One reading says "stopped", the other says "not an item".>
+  NOT REAL  line 17 problem "oxygen saturation 91%" [present]
+  NOT REAL  line 17 problem "temperature 99.0 F" [present]
+  unsure    line 19 procedure "prednisone" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 19 procedure "prednisone" [unsure] <One reading says "planned", the other says "not an item".>
+  unsure    line 19 procedure "doxycycline" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 19 procedure "doxycycline" [unsure] <One reading says "planned", the other says "not an item".>
+  NOT REAL  line 20 lab "Spirometry" [planned] when=in February
+  unsure    line 20 procedure "Spirometry" [unsure] <One reading says "planned", the other says "not an item".>   key: planned
+## p10-warfarin-inr: 30 shown
+  unsure    line 4 medicine "INR" [unsure] <The second reading gave no answer for this item.>   key: -
+  NOT REAL  line 4 medicine "INR" [unsure] <The second reading gave no answer for this item.>
+  NOT REAL  line 5 medicine "INR" [past]
+  NOT REAL  line 6 medicine "INR" [planned]
+  unsure    line 6 lab "INR" [unsure] when=12/11 <One reading says "planned", the other says "not an item".>   key: planned
+  unsure    line 13 procedure "EpiPen" [unsure] <One reading says "present", the other says "not an item".>   key: -
+  NOT REAL  line 13 procedure "EpiPen" [unsure] <One reading says "present", the other says "not an item".>
+  unsure    line 14 procedure "Aspirin" [unsure] <One reading says "stopped", the other says "not an item".>   key: -
+  NOT REAL  line 14 procedure "Aspirin" [unsure] <One reading says "stopped", the other says "not an item".>
+  unsure    line 15 lab "warfarin" [unsure] <One reading says "in the family", the other says "not an item".>   key: -
+  NOT REAL  line 15 lab "warfarin" [unsure] <One reading says "in the family", the other says "not an item".>
+  no field  line 16 medicine "warfarin" [planned]   key strength: 2.5 mg
+  unsure    line 16 procedure "warfarin" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 16 procedure "warfarin" [unsure] <One reading says "planned", the other says "not an item".>
+  unsure    line 16 medicine "metronidazole" [unsure] <One reading says "planned", the other says "present".>   key: present
+  NOT REAL  line 17 medicine "INR" [planned]
+  unsure    line 17 lab "INR" [unsure] when=12/11 <One reading says "planned", the other says "not an item".>   key: planned
+  unsure    line 17 procedure "INR" [unsure] <One reading says "planned", the other says "not an item".>   key: -
+  NOT REAL  line 17 procedure "INR" [unsure] <One reading says "planned", the other says "not an item".>

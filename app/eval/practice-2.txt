@@ -1,0 +1,46 @@
+# practice-2: 10 notes of practice, live cost $0.0977
+Words not in the note              0
+Missed, medicines and allergies    1 of 72 (1.4 percent)   mark 2
+Missed, the rest                   2 of 176 (1.1 percent)   mark 6
+Not a real item (before reading)   5 of 255 (2.0 percent)   mark 5
+Wrong label, certain               0 of 255 (0.0 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             16 of 255 (6.3 percent)   mark 12
+Fields to read by hand, no sign    0 of 98 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    1
+items with "please check"          11
+unsure, and the note is unsure     7
+words that are not in the line     2
+not checked                        0
+
+## p01-diabetes-visit: 28 shown
+  NOT REAL  line 18 problem "reduced feeling to monofilament" [present]
+## p02-chest-pain-ed: 38 shown
+  lost      line 13 "heparin gtt"
+  NOT REAL  line 9 problem "diaphoretic" [present]
+  unsure    line 10 problem "ST depression V4-V6" [unsure] <One reading says that this is a problem, the other says lab.>   key: present
+  unsure    line 13 procedure "heparin gtt" [unsure] <One reading says that this is a procedure, the other says medicine.>   key: -
+  NOT REAL  line 13 procedure "heparin gtt" [unsure] <One reading says that this is a procedure, the other says medicine.>
+  MISSED    problem "edema" denied {}  ...horetic, lungs clear, no edema, no murmur. EKG w S...
+  MISSED    problem "murmur" denied {}  ...ungs clear, no edema, no murmur. EKG w ST depressio...
+  MISSED    medicine "heparin" present {"way":"gtt"}  ... PO, nitro 0.4 mg SL x2, heparin gtt started. Repeat...
+## p03-pneumonia-discharge: 27 shown
+  NOT REAL  line 3 problem "right lower lobe" [present]
+  unsure    line 14 medicine "apixaban" [unsure] strength=5 mg; way=BID <Line 9 says "stopped" about the same medicine.>   key: present
+## p04-refill-call: 18 shown
+## p05-nurse-shift: 20 shown
+  lost      line 15 "Hemoglobin 11.6 before surgery"
+  unsure    line 2 procedure "L total knee replacement" [unsure] <One reading says "in the past", the other says "present".>   key: past
+## p06-child-fever: 22 shown
+  unsure    line 8 problem "nightmares" [unsure] <One reading says "stopped", the other says "in the past".>   key: past
+## p07-heart-failure: 32 shown
+## p08-back-pain: 25 shown
+  unsure    line 4 problem "no help" [unsure] <One reading says that this is not an item.>   key: -
+  NOT REAL  line 4 problem "no help" [unsure] <One reading says that this is not an item.>
+## p09-copd-telehealth: 24 shown
+## p10-warfarin-inr: 21 shown
+  unsure    line 2 problem "mechanical mitral valve" [unsure] <One reading says that this is a problem, the other says procedure.>   key: present
+  unsure    line 10 problem "Nosebleed" [unsure] <One reading says "in the past", the other says "present".>   key: past/present
+  unsure    line 16 medicine "warfarin" [unsure] <One reading says "stopped", the other says "planned".>   key: stopped/planned
+  no field  line 16 medicine "warfarin" [unsure] <One reading says "stopped", the other says "planned".>   key strength: 2.5 mg

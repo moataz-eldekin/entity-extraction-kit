@@ -1,0 +1,50 @@
+# practice-4: 10 notes of practice, live cost $0.1033
+Words not in the note              0
+Missed, medicines and allergies    0 of 72 (0.0 percent)   mark 2
+Missed, the rest                   2 of 176 (1.1 percent)   mark 6
+Not a real item (before reading)   4 of 255 (1.6 percent)   mark 5
+Wrong label, certain               0 of 255 (0.0 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             16 of 255 (6.3 percent)   mark 12
+Fields to read by hand, no sign    0 of 99 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  1
+field not shown                    0
+items with "please check"          12
+unsure, and the note is unsure     7
+words that are not in the line     1
+not checked                        0
+code one                           86
+code choose                        29
+code similar                       9
+code none                          2
+code failed                        0
+
+## p01-diabetes-visit: 28 shown
+  NOT REAL  line 18 problem "reduced feeling to monofilament on both sides" [present]
+## p02-chest-pain-ed: 38 shown
+  NOT REAL  line 9 problem "diaphoretic" [present]
+  MISSED    problem "edema" denied {}  ...horetic, lungs clear, no edema, no murmur. EKG w S...
+  MISSED    problem "murmur" denied {}  ...ungs clear, no edema, no murmur. EKG w ST depressio...
+## p03-pneumonia-discharge: 27 shown
+  unsure    line 3 problem "right lower lobe" [unsure] <One reading says that this is not an item.>   key: -
+  NOT REAL  line 3 problem "right lower lobe" [unsure] <One reading says that this is not an item.>
+  unsure    line 8 medicine "ceftriaxone" [unsure] strength=1 g; way=IV daily <One reading says "in the past", the other says "stopped".>   key: past/stopped
+  unsure    line 8 medicine "azithromycin" [unsure] way=for five days <One reading says "in the past", the other says "stopped".>   key: past/stopped
+  unsure    line 9 medicine "apixaban" [unsure] <One reading says "stopped", the other says "present".>   key: past/stopped
+## p04-refill-call: 18 shown
+  unsure    line 4 medicine "hydralazine" [unsure] <One reading says "denied", the other says "unsure".>   key: warning
+## p05-nurse-shift: 20 shown
+  orders    lines 14, key: one order
+  lost      line 15 "Hemoglobin 11.6 before surgery"
+  unsure    line 2 procedure "L total knee replacement" [unsure] <One reading says "present", the other says "in the past".>   key: past
+## p06-child-fever: 22 shown
+## p07-heart-failure: 32 shown
+  orders    lines 6, 9, key: none
+## p08-back-pain: 24 shown
+## p09-copd-telehealth: 24 shown
+## p10-warfarin-inr: 22 shown
+  unsure    line 6 procedure "lab slip" [unsure] <One reading says that this is not an item.>   key: -
+  NOT REAL  line 6 procedure "lab slip" [unsure] <One reading says that this is not an item.>
+  unsure    line 16 medicine "warfarin" [unsure] strength=2.5 mg daily (check) <One reading says "stopped", the other says "planned".>   key: stopped/planned
+  FIELD     line 16 medicine "warfarin" [unsure] strength=2.5 mg daily (check) <One reading says "stopped", the other says "planned".>   strength, key: 2.5 mg | daily
+  unsure    line 16 medicine "metronidazole" [unsure] <Only one of the two readings found this place.>   key: present

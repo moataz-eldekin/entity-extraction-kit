@@ -1,0 +1,55 @@
+# practice-6: 10 notes of practice, live cost $0.1145
+Words not in the note              0
+Missed, medicines and allergies    0 of 72 (0.0 percent)   mark 2
+Missed, the rest                   0 of 176 (0.0 percent)   mark 6
+Not a real item (before reading)   3 of 256 (1.2 percent)   mark 5
+Wrong label, certain               0 of 256 (0.0 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             15 of 256 (5.9 percent)   mark 12
+Fields to read by hand, no sign    0 of 98 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    1
+items with "please check"          9
+unsure, and the note is unsure     7
+words that are not in the line     3
+not checked                        0
+maybe an item                      7
+code one                           86
+code choose                        29
+code similar                       9
+code none                          2
+code failed                        0
+
+## p01-diabetes-visit: 28 shown
+  lost      line 15 "A1c 7.4%"
+  lost      line 15 "A1c 7.4%"
+  NOT REAL  line 18 problem "reduced feeling to monofilament on both sides" [present]
+## p02-chest-pain-ed: 41 shown
+  NOT REAL  line 2 problem "radiates to L arm" [present]
+  NOT REAL  line 9 problem "diaphoretic" [present]
+## p03-pneumonia-discharge: 26 shown
+  maybe     line 3 problem "right lower lobe"
+  unsure    line 9 medicine "apixaban" [unsure] <One reading says "stopped", the other says "present".>   key: past/stopped
+  unsure    line 10 lab "WBC" [unsure] value=17.2; when=11/14 <One reading says "present", the other says "in the past".>   key: past
+  unsure    line 14 medicine "apixaban" [unsure] strength=5 mg; way=BID <Line 9 says "stopped" about the same medicine.>   key: present
+## p04-refill-call: 18 shown
+  maybe     line 9 problem "alergic"
+  unsure    line 3 medicine "hydroxizine" [unsure] strength=25 mg <One reading says "present", the other says "stopped".>   key: present
+  unsure    line 4 medicine "hydroxyzine" [unsure] <Line 3 says "stopped" about the same medicine.>   key: present
+## p05-nurse-shift: 20 shown
+  orders    lines 14, key: one order
+  lost      line 15 "Hemoglobin 11.6 before surgery"
+## p06-child-fever: 22 shown
+## p07-heart-failure: 32 shown
+  maybe     line 4 problem "Wt up 3 kg"
+## p08-back-pain: 24 shown
+  maybe     line 4 problem "no help"
+## p09-copd-telehealth: 24 shown
+  maybe     line 4 problem "Smoked until 2019"
+## p10-warfarin-inr: 21 shown
+  maybe     line 6 procedure "lab slip"
+  maybe     line 7 problem "Missed doses"
+  unsure    line 2 problem "mechanical mitral valve" [unsure] <One reading says that this is a problem, the other says procedure.>   key: present
+  unsure    line 10 problem "Nosebleed" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  no field  line 16 medicine "warfarin" [planned]   key strength: 2.5 mg
+  unsure    line 16 medicine "metronidazole" [unsure] <Only one of the two readings found this place.>   key: present

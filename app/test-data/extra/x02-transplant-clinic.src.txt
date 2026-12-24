@@ -1,0 +1,15 @@
+@ Kidney transplant visit | Clinic note | 2026-10-20 | messy: copied-forward text with old values, a stopped medicine still in the list
+Transplant clinic 10/20/26. 48F s/p DDKT [kidney transplant](r past) 5/2024.
+Interval: [CMV viremia](p past) in the spring, resolved. [Valganciclovir](m stop/past) finished 7/2026. No [dysuria](p den). Occasional [loose stools](p).
+Current medication list (last reconciled 4/2026)
+[tacrolimus](m; s=2 mg; w=BID) 2 mg BID
+[mycophenolate](m; s=500 mg; w=BID) 500 mg BID
+[prednisone](m; s=5 mg; w=daily) 5 mg daily
+[valganciclovir](m stop/uns/past; s=450 mg; w=daily) 450 mg daily
+[nifedipine XL](m; s=60 mg; w=daily) 60 mg daily
+Data 4/2/26: [Cr](l past; v=1.8) 1.8, [tac level](l past; v=11.2) 11.2, [WBC](l past; v=2.9) 2.9
+Data 10/18/26: [Cr](l; v=1.3; u=mg/dL) 1.3 mg/dL, [tac level](l; v=6.1; u=ng/mL) 6.1 ng/mL, [WBC](l; v=5.0; u=K/uL) 5.0 K/uL, [BK PCR](l; v=not detected) not detected
+[BP](l; v=146/88) 146/88, [Wt](l; v=66.0; u=kg) 66.0 kg
+A/P: graft function stable. [HTN](p): raise [nifedipine XL](m plan/pres; s=90 mg; w=daily) to 90 mg daily. If [diarrhea](p) goes on, change [mycophenolate](m) to [Myfortic](m plan/uns). Never had [rejection](p den). [Allograft biopsy](r den) not indicated. [Skin exam](?r plan) yearly. [HPV vaccine](?m plan).
+Allergies: [Bactrim](a; x=hyperkalemia) (hyperkalemia), [cefazolin](a; x=rash) (rash)
+Donor had [hepatitis C](p fam).

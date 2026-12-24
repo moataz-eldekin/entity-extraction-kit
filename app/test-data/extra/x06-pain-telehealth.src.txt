@@ -1,0 +1,10 @@
+@ Pain clinic by video | Clinic note | 2026-10-09 | messy: sound-alike medicines, planned tests written like results, short forms
+Pain f/u video 10/9/26, 52M, chronic [LBP](p) s/p [L4-5 fusion](r past) 2022, [radiculopathy](p) L leg. Pain 6/10, was 8/10 in July.
+Rx: [tramadol](m; s=50 mg; w=q6h prn) 50 mg q6h prn, [trazodone](m; s=100 mg; w=qhs) 100 mg qhs, [Lyrica](m; s=75 mg; w=BID) 75 mg BID, [Cymbalta](m; s=60 mg; w=daily) 60 mg daily. Tapered off [Percocet](m past/stop) in June. [Zanaflex](m den): never filled.
+No [saddle anesthesia](p den), no [bowel/bladder sx](p den), no new [weakness](p den). [Constipation](p) better w [senna](m).
+Labs due: [UDS](l plan) 10/23 neg expected; [CMP](l plan) 10/23.
+[Last UDS](l past) 4/11 [neg](?l).
+[PDMP](?l) reviewed 10/9, no issue.
+[MRI L-spine](r past) 8/30: [adjacent segment disease](p) L3-4, no [stenosis](p den).
+Plan: [ESI](r plan) L3-4 on 11/2, hold [Mobic](m stop/plan) 7 d before. Lower [tramadol](m plan/pres; s=50 mg; w=BID prn) to 50 mg BID prn. Increase [Lyrica](m plan/pres; s=150 mg; w=BID) to 150 mg BID. [EMG](r plan) if no better. Consider [SCS](r plan/uns). [Naloxone](m plan/pres) kit at home.
+Allergy: [gabapentin](a; x=swelling) (swelling). Wife on [Suboxone](m fam).

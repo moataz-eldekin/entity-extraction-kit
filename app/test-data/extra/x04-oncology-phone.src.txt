@@ -1,0 +1,8 @@
+@ Call from a patient on chemotherapy | Phone note | 2026-10-22 | messy: missing units, sound-alike medicines, conditional warnings
+10/22/26 1010 TC from pt, d8 after [Taxotere](m past/pres) (she calls it [taxol](m den), chart checked: [docetaxel](m past/pres)). Reports [temp](l; v=100.2; t=this am) 100.2 this am, 99.1 now. [sore throat](p), no [cough](p den), no [chills](p den), no [burning w urination](p den). Eating ok. [Bone pain](p) from [Neulasta](m past/pres), taking [Claritin](m; s=10; w=daily) 10 daily. Asks if [ibuprofen](?m) ok: told no.
+Takes [hydroxyurea](m den)? no that is [hydroxychloroquine](m; s=200 mg; w=bid) 200 mg bid for [lupus](p).
+Last [ANC](l past; v=2.1; t=10/14) 2.1 on 10/14. [ANC](l plan) today stat. [blood cx](?l plan) if [temp](?l hyp) > 100.4. go to ED if [rigors](?p hyp), [confusion](?p hyp), [temp](?l hyp) 100.4 or more.
+[Zofran](m; w=prn) prn works, [Compazine](m stop/past) made her [jittery](p past) so she quit.
+Next [mammogram](r plan) deferred. Mom [ovarian ca](p fam), [BRCA](l; v=neg) neg pt.
+Dr. Osei: [levaquin](m plan; s=500 mg; w=daily) 500 mg daily if [ANC](?l) low
++ temp | l | v=99.1; t=now

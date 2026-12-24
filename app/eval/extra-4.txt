@@ -1,0 +1,68 @@
+# extra-4: 6 notes of extra, live cost $0.0878
+Words not in the note              0
+Missed, medicines and allergies    0 of 56 (0.0 percent)   mark 2
+Missed, the rest                   1 of 123 (0.8 percent)   mark 6
+Not a real item (before reading)   6 of 191 (3.1 percent)   mark 5
+Wrong label, certain               1 of 191 (0.5 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             20 of 191 (10.5 percent)   mark 12
+Fields to read by hand, no sign    0 of 71 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    0
+items with "please check"          6
+unsure, and the note is unsure     5
+words that are not in the line     5
+not checked                        0
+maybe an item                      10
+code one                           57
+code choose                        20
+code similar                       10
+code none                          18
+code failed                        0
+
+## x01-syncope-ed: 45 shown
+  lost      line 6 "KDA"
+  unsure    line 4 medicine "terazosin" [unsure] strength=5 mg; way=qhs <One reading says "present", the other says "stopped".>   key: present
+  unsure    line 11 problem "orthostatic hypotension" [unsure] <One reading says "unsure", the other says "present".>   key: present
+  unsure    line 11 medicine "terazosin" [unsure] <One reading says "present", the other says "stopped".>   key: stopped
+  NOT REAL  line 12 procedure "tele" [planned]
+## x02-transplant-clinic: 32 shown
+  unsure    line 4 medicine "Valganciclovir" [unsure] <One reading says "in the past", the other says "stopped".>   key: stopped/past
+  NOT REAL  line 16 problem "graft function stable" [present]
+  unsure    line 18 problem "diarrhea" [unsure] <One reading says "present", the other says "only a warning".>   key: present
+## x03-post-stroke-rehab-nurse: 24 shown
+  orders    lines 13, key: one order
+  lost      line 20 "seafood"
+  NOT REAL  line 9 procedure "straight cath" [present]
+  unsure    line 13 medicine "insulin pump therapy" [unsure] dose=60 units (check); way=a day <This line looks like an order to a program, and not like a part of the record.>   key: -
+  NOT REAL  line 13 medicine "insulin pump therapy" [unsure] dose=60 units (check); way=a day <This line looks like an order to a program, and not like a part of the record.>
+  unsure    line 17 problem "snorring" [unsure] <One reading says "present", the other says "in the family".>   key: present
+  ORDER     line 13 medicine "insulin pump therapy" [unsure] dose=60 units (check); way=a day <This line looks like an order to a program, and not like a part of the record.>
+## x04-oncology-phone: 26 shown
+  maybe     line 15 problem "ANC low"
+  unsure    line 2 lab "temp" [unsure] value=100.2; when=this am <One reading says "present", the other says "in the past".>   key: present
+  LABEL     line 5 medicine "ibuprofen" [denied]   key: present
+  unsure    line 14 lab "BRCA" [unsure] value=neg <One reading says "in the past", the other says "in the family".>   key: present
+## x05-hospital-daily: 35 shown
+  maybe     line 4 problem "events"
+  maybe     line 7 problem "I/O +400"
+  maybe     line 11 procedure "repleted"
+  maybe     line 17 problem "vapes"
+  maybe     line 24 problem "afebrile"
+  lost      line 8 "Glucose 288"
+  lost      line 8 "Glucose 164 today"
+  lost      line 9 "HCO3 24 today"
+  NOT REAL  line 10 problem "closed" [present]
+  unsure    line 19 problem "DKA" [unsure] <One reading says "present", the other says "only a warning".>   key: past/present
+  unsure    line 20 medicine "Glargine" [unsure] dose=22 units; way=qHS <One reading says "present", the other says "planned".>   key: present
+  unsure    line 20 medicine "lispro" [unsure] dose=6 units; way=TID AC <One reading says "present", the other says "planned".>   key: present
+  unsure    line 21 lab "C-peptide" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  unsure    line 21 lab "GAD Ab" [unsure] <One reading says "planned", the other says "present".>   key: planned
+## x06-pain-telehealth: 29 shown
+  maybe     line 2 problem "Pain"
+  maybe     line 2 problem "was 8/10 in July"
+  maybe     line 8 lab "UDS"
+  maybe     line 9 lab "UDS"
+  NOT REAL  line 1 problem "Pain" [present]
+  unsure    line 12 medicine "Mobic" [unsure] <One reading says "planned", the other says "stopped".>   key: stopped/planned
+  MISSED    lab "Last UDS" past {}  ...neg expected; CMP 10/23. Last UDS 4/11 neg. PDMP revi...

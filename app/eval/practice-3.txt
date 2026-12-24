@@ -1,0 +1,47 @@
+# practice-3: 10 notes of practice, live cost $0.0814
+Words not in the note              0
+Missed, medicines and allergies    0 of 72 (0.0 percent)   mark 2
+Missed, the rest                   0 of 176 (0.0 percent)   mark 6
+Not a real item (before reading)   3 of 256 (1.2 percent)   mark 5
+Wrong label, certain               0 of 256 (0.0 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             12 of 256 (4.7 percent)   mark 12
+Fields to read by hand, no sign    0 of 94 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    5
+items with "please check"          13
+unsure, and the note is unsure     7
+words that are not in the line     3
+not checked                        0
+code one                           83
+code choose                        31
+code similar                       10
+code none                          2
+code failed                        0
+
+## p01-diabetes-visit: 29 shown
+  unsure    line 15 problem "was 7.4%" [unsure] <One reading says that this is a problem, the other says lab.>   key: -
+  NOT REAL  line 15 problem "was 7.4%" [unsure] <One reading says that this is a problem, the other says lab.>
+  NOT REAL  line 18 problem "reduced feeling to monofilament" [present]
+## p02-chest-pain-ed: 40 shown
+  no field  line 6 medicine "metop 50" [present] way=BID   key strength: 50
+  no field  line 6 medicine "ASA 81 mg" [present] way=daily   key strength: 81 mg
+  no field  line 6 medicine "omeprazole 20 mg" [present] way=qAM   key strength: 20 mg
+  NOT REAL  line 9 problem "diaphoretic" [present]
+  no field  line 13 medicine "ASA 324 mg" [present] way=PO   key strength: 324 mg
+  unsure    line 13 medicine "nitro 0.4 mg" [unsure] way=SL x2 <The second reading gave no answer for this item.>   key: present
+  no field  line 13 medicine "nitro 0.4 mg" [unsure] way=SL x2 <The second reading gave no answer for this item.>   key strength: 0.4 mg
+## p03-pneumonia-discharge: 26 shown
+  lost      line 10 "WBC 9.1"
+  lost      line 11 "Creatinine 1.4 mg/dL"
+  unsure    line 9 medicine "apixaban" [unsure] <One reading says "stopped", the other says "present".>   key: past/stopped
+## p04-refill-call: 18 shown
+## p05-nurse-shift: 20 shown
+  lost      line 15 "Hemoglobin 11.6"
+  unsure    line 2 procedure "L total knee replacement" [unsure] <One reading says "in the past", the other says "present".>   key: past
+## p06-child-fever: 22 shown
+## p07-heart-failure: 32 shown
+## p08-back-pain: 24 shown
+## p09-copd-telehealth: 24 shown
+## p10-warfarin-inr: 21 shown
+  unsure    line 2 problem "mechanical mitral valve" [unsure] <One reading says that this is a problem, the other says procedure.>   key: present

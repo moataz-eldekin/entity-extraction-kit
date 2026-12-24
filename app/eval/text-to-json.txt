@@ -1,0 +1,7 @@
+Live cost $0.10
+p02-chest-pain-ed: 19 s, 36 items, 0 with words that are not in the line
+  missed 4 of 39: edema (denied), murmur (denied), EKG (present), ST depression (present)
+  wrong label 3: HTN: past, key present; HLD: past, key present; GERD: past, key present
+p03-pneumonia-discharge: 7 s, 26 items, 0 with words that are not in the line
+  missed 0 of 26: 
+  wrong label 4: hemoptysis: present, key past; WBC: present, key past; Creatinine: present, key past; ibuprofen: present, key stopped/unsure

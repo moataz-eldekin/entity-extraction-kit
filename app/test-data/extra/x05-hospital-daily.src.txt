@@ -1,0 +1,11 @@
+@ Ward round, day 4 | Discharge note | 2026-10-17 | messy: copied-forward text, two values of one lab on several dates, family history mixed in
+HD4 10/17/26. 66F [DKA](p past/pres) resolved, [cellulitis](p) R leg improving. Off [insulin drip](m stop/past) since 10/15.
+O/N: no [events](?p). [Tmax](l; v=99.0) 99.0. [BP](l; v=112/64) 112/64. I/O +400.
+[Glucose](l past; v=612; t=10/13) 612 on 10/13 > 288 on 10/14 > 164 today. [HCO3](l past; v=9; t=10/13) 9 on 10/13, 24 today. [Anion gap](l; v=11) 11, closed. [Phos](l; v=1.9) 1.9 low, repleted.
+[Blood cultures](l; v=NGTD) NGTD x3d. [MRSA swab](l; v=neg) neg -> stop [vancomycin](m stop). Cont [cefazolin](m; s=2 g; w=IV q8h) 2 g IV q8h, change to [Keflex](m plan; s=500 mg; w=QID) 500 mg QID at d/c.
+Admission H&P (10/13): "pt w [nausea](p past), [polyuria](p past), [wt loss](p past), denies [abd pain](p den). FHx: sister [T1DM](p fam), mother [Graves](p fam). SHx: [vapes](?p). Meds: [empagliflozin](m stop/uns; s=25 mg; w=daily) 25 mg daily, [metformin](m; s=1000 mg; w=BID) 1000 mg BID"
+Plan: do NOT resume [empagliflozin](m stop) ([DKA](p past/pres)). [Glargine](m; s=22 units; w=qHS) 22 units qHS, [lispro](m; s=6 units; w=TID AC) 6 units TID AC. [C-peptide](l plan), [GAD Ab](l plan) sent. [LE duplex](r) neg [DVT](p den). [A1c](l; v=13.4) 13.4.
+D/c tmrw if [afebrile](?p).
++ Glucose | l past | v=288; t=10/14
++ Glucose | l | v=164; t=today
++ HCO3 | l | v=24; t=today

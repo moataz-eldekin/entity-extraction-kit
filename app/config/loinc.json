@@ -1,0 +1,1748 @@
+{
+ "system": "http://loinc.org",
+ "version": "2.83",
+ "checkedOn": "2026-12-24",
+ "checkedAt": "https://tx.fhir.org/r4",
+ "tests": [
+  {
+   "names": [
+    "BP",
+    "blood pressure"
+   ],
+   "codes": [
+    {
+     "code": "85354-9",
+     "name": "Blood pressure panel with all children optional",
+     "units": [
+      "-",
+      "mmHg"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "systolic blood pressure",
+    "SBP"
+   ],
+   "codes": [
+    {
+     "code": "8480-6",
+     "name": "Systolic blood pressure",
+     "units": [
+      "-",
+      "mmHg"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "diastolic blood pressure",
+    "DBP"
+   ],
+   "codes": [
+    {
+     "code": "8462-4",
+     "name": "Diastolic blood pressure",
+     "units": [
+      "-",
+      "mmHg"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "HR",
+    "heart rate",
+    "pulse",
+    "pulse rate"
+   ],
+   "codes": [
+    {
+     "code": "8867-4",
+     "name": "Heart rate",
+     "units": [
+      "-",
+      "bpm",
+      "/min",
+      "beats/min"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "RR",
+    "respiratory rate",
+    "breathing rate",
+    "respirations",
+    "resp"
+   ],
+   "codes": [
+    {
+     "code": "9279-1",
+     "name": "Respiratory rate",
+     "units": [
+      "-",
+      "/min",
+      "breaths/min"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "T",
+    "temp",
+    "temperature",
+    "body temperature"
+   ],
+   "codes": [
+    {
+     "code": "8310-5",
+     "name": "Body temperature",
+     "units": [
+      "-",
+      "F",
+      "C",
+      "°F",
+      "°C",
+      "degF",
+      "degC"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "SpO2",
+    "pulse ox",
+    "pulse oximetry"
+   ],
+   "codes": [
+    {
+     "code": "59408-5",
+     "name": "Oxygen saturation in Arterial blood by Pulse oximetry",
+     "units": [
+      "-",
+      "%"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "O2 sat",
+    "O2 sats",
+    "sat",
+    "sats",
+    "oxygen saturation",
+    "O2 saturation"
+   ],
+   "codes": [
+    {
+     "code": "59408-5",
+     "name": "Oxygen saturation in Arterial blood by Pulse oximetry",
+     "units": [
+      "%"
+     ]
+    },
+    {
+     "code": "2708-6",
+     "name": "Oxygen saturation in Arterial blood",
+     "units": [
+      "%"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "wt",
+    "weight",
+    "body weight"
+   ],
+   "codes": [
+    {
+     "code": "29463-7",
+     "name": "Body weight",
+     "units": [
+      "-",
+      "kg",
+      "lb",
+      "lbs",
+      "g"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "dry weight",
+    "dry wt"
+   ],
+   "codes": [
+    {
+     "code": "8340-2",
+     "name": "Dry body weight Estimated",
+     "units": [
+      "kg",
+      "lb",
+      "lbs"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "ht",
+    "height",
+    "body height"
+   ],
+   "codes": [
+    {
+     "code": "8302-2",
+     "name": "Body height",
+     "units": [
+      "cm",
+      "in",
+      "m",
+      "ft"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "BMI",
+    "body mass index"
+   ],
+   "codes": [
+    {
+     "code": "39156-5",
+     "name": "Body mass index (BMI) [Ratio]",
+     "units": [
+      "-",
+      "kg/m2",
+      "kg/m²"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Na",
+    "sodium"
+   ],
+   "codes": [
+    {
+     "code": "2951-2",
+     "name": "Sodium [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "K",
+    "potassium"
+   ],
+   "codes": [
+    {
+     "code": "2823-3",
+     "name": "Potassium [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Cl",
+    "chloride"
+   ],
+   "codes": [
+    {
+     "code": "2075-0",
+     "name": "Chloride [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "CO2",
+    "bicarbonate",
+    "bicarb",
+    "HCO3"
+   ],
+   "codes": [
+    {
+     "code": "1963-8",
+     "name": "Bicarbonate [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    },
+    {
+     "code": "2028-9",
+     "name": "Carbon dioxide, total [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "BUN",
+    "blood urea nitrogen",
+    "urea nitrogen"
+   ],
+   "codes": [
+    {
+     "code": "3094-0",
+     "name": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Cr",
+    "creatinine",
+    "creat"
+   ],
+   "codes": [
+    {
+     "code": "2160-0",
+     "name": "Creatinine [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "14682-9",
+     "name": "Creatinine [Moles/volume] in Serum or Plasma",
+     "units": [
+      "umol/L",
+      "µmol/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "eGFR",
+    "GFR"
+   ],
+   "codes": [
+    {
+     "code": "98979-8",
+     "name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M",
+     "units": [
+      "mL/min/1.73m2",
+      "mL/min/1.73 m2"
+     ]
+    },
+    {
+     "code": "33914-3",
+     "name": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+     "units": [
+      "mL/min/1.73m2",
+      "mL/min/1.73 m2"
+     ]
+    },
+    {
+     "code": "62238-1",
+     "name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+     "units": [
+      "mL/min/1.73m2",
+      "mL/min/1.73 m2"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "glucose",
+    "glu",
+    "BS",
+    "blood sugar",
+    "sugar",
+    "blood glucose"
+   ],
+   "codes": [
+    {
+     "code": "2345-7",
+     "name": "Glucose [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "2339-0",
+     "name": "Glucose [Mass/volume] in Blood",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "41653-7",
+     "name": "Glucose [Mass/volume] in Capillary blood by Glucometer",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "14749-6",
+     "name": "Glucose [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L"
+     ]
+    },
+    {
+     "code": "15074-8",
+     "name": "Glucose [Moles/volume] in Blood",
+     "units": [
+      "mmol/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "fasting glucose",
+    "fasting blood sugar",
+    "FBS"
+   ],
+   "codes": [
+    {
+     "code": "1558-6",
+     "name": "Fasting glucose [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "14771-0",
+     "name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "A1c",
+    "HbA1c",
+    "hemoglobin A1c",
+    "Hgb A1c"
+   ],
+   "codes": [
+    {
+     "code": "4548-4",
+     "name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+     "units": [
+      "%"
+     ]
+    },
+    {
+     "code": "59261-8",
+     "name": "Hemoglobin A1c/Hemoglobin.total standardized per IFCC-RMP for CDT in Blood",
+     "units": [
+      "mmol/mol"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Ca",
+    "calcium"
+   ],
+   "codes": [
+    {
+     "code": "17861-6",
+     "name": "Calcium [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "2000-8",
+     "name": "Calcium [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "ionized calcium",
+    "iCa"
+   ],
+   "codes": [
+    {
+     "code": "1995-0",
+     "name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Mg",
+    "magnesium"
+   ],
+   "codes": [
+    {
+     "code": "19123-9",
+     "name": "Magnesium [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "2601-3",
+     "name": "Magnesium [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "phos",
+    "phosphorus",
+    "phosphate"
+   ],
+   "codes": [
+    {
+     "code": "2777-1",
+     "name": "Phosphate [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "14879-1",
+     "name": "Phosphate [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "alb",
+    "albumin"
+   ],
+   "codes": [
+    {
+     "code": "1751-7",
+     "name": "Albumin [Mass/volume] in Serum or Plasma",
+     "units": [
+      "g/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "total protein"
+   ],
+   "codes": [
+    {
+     "code": "2885-2",
+     "name": "Protein [Mass/volume] in Serum or Plasma",
+     "units": [
+      "g/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "T bili",
+    "total bilirubin",
+    "bilirubin total",
+    "bilirubin",
+    "bili"
+   ],
+   "codes": [
+    {
+     "code": "1975-2",
+     "name": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "14631-6",
+     "name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+     "units": [
+      "umol/L",
+      "µmol/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "direct bilirubin",
+    "D bili"
+   ],
+   "codes": [
+    {
+     "code": "1968-7",
+     "name": "Bilirubin.direct [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "AST"
+   ],
+   "codes": [
+    {
+     "code": "1920-8",
+     "name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "ALT"
+   ],
+   "codes": [
+    {
+     "code": "1742-6",
+     "name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "ALP",
+    "alk phos",
+    "alkaline phosphatase"
+   ],
+   "codes": [
+    {
+     "code": "6768-6",
+     "name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "GGT"
+   ],
+   "codes": [
+    {
+     "code": "2324-2",
+     "name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "lipase"
+   ],
+   "codes": [
+    {
+     "code": "3040-3",
+     "name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "amylase"
+   ],
+   "codes": [
+    {
+     "code": "1798-8",
+     "name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "LFTs",
+    "LFT",
+    "liver function tests",
+    "hepatic panel"
+   ],
+   "codes": [
+    {
+     "code": "24325-3",
+     "name": "Hepatic function 2000 panel - Serum or Plasma",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "WBC",
+    "white blood cells",
+    "white count",
+    "white blood cell count",
+    "leukocytes"
+   ],
+   "codes": [
+    {
+     "code": "6690-2",
+     "name": "Leukocytes [#/volume] in Blood by Automated count",
+     "units": [
+      "K/uL",
+      "10^3/uL",
+      "x10^3/uL"
+     ]
+    },
+    {
+     "code": "26464-8",
+     "name": "Leukocytes [#/volume] in Blood",
+     "units": [
+      "K/uL",
+      "10^3/uL",
+      "x10^3/uL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "RBC",
+    "red blood cells"
+   ],
+   "codes": [
+    {
+     "code": "789-8",
+     "name": "Erythrocytes [#/volume] in Blood by Automated count",
+     "units": [
+      "M/uL",
+      "10^6/uL"
+     ]
+    },
+    {
+     "code": "26453-1",
+     "name": "Erythrocytes [#/volume] in Blood",
+     "units": [
+      "M/uL",
+      "10^6/uL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Hgb",
+    "Hb",
+    "hemoglobin"
+   ],
+   "codes": [
+    {
+     "code": "718-7",
+     "name": "Hemoglobin [Mass/volume] in Blood",
+     "units": [
+      "g/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Hct",
+    "hematocrit"
+   ],
+   "codes": [
+    {
+     "code": "4544-3",
+     "name": "Hematocrit [Volume Fraction] of Blood by Automated count",
+     "units": [
+      "%"
+     ]
+    },
+    {
+     "code": "20570-8",
+     "name": "Hematocrit [Volume Fraction] of Blood by calculation",
+     "units": [
+      "%"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "MCV"
+   ],
+   "codes": [
+    {
+     "code": "787-2",
+     "name": "MCV [Entitic mean volume] in Red Blood Cells by Automated count",
+     "units": [
+      "fL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "plt",
+    "plts",
+    "platelets",
+    "platelet count"
+   ],
+   "codes": [
+    {
+     "code": "777-3",
+     "name": "Platelets [#/volume] in Blood by Automated count",
+     "units": [
+      "K/uL",
+      "10^3/uL",
+      "x10^3/uL"
+     ]
+    },
+    {
+     "code": "26515-7",
+     "name": "Platelets [#/volume] in Blood",
+     "units": [
+      "K/uL",
+      "10^3/uL",
+      "x10^3/uL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "ANC",
+    "absolute neutrophil count",
+    "neutrophils"
+   ],
+   "codes": [
+    {
+     "code": "751-8",
+     "name": "Neutrophils [#/volume] in Blood by Automated count",
+     "units": [
+      "K/uL",
+      "10^3/uL",
+      "x10^3/uL"
+     ]
+    },
+    {
+     "code": "26499-4",
+     "name": "Neutrophils [#/volume] in Blood",
+     "units": [
+      "K/uL",
+      "10^3/uL",
+      "x10^3/uL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "INR"
+   ],
+   "codes": [
+    {
+     "code": "6301-6",
+     "name": "INR in Platelet poor plasma by Coagulation assay",
+     "units": [
+      "-"
+     ]
+    },
+    {
+     "code": "34714-6",
+     "name": "INR in Blood by Coagulation assay",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "PT",
+    "prothrombin time"
+   ],
+   "codes": [
+    {
+     "code": "5902-2",
+     "name": "Prothrombin time (PT)",
+     "units": [
+      "s",
+      "sec",
+      "seconds"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "PTT",
+    "aPTT"
+   ],
+   "codes": [
+    {
+     "code": "14979-9",
+     "name": "aPTT in Platelet poor plasma by Coagulation assay",
+     "units": [
+      "s",
+      "sec",
+      "seconds"
+     ]
+    },
+    {
+     "code": "3173-2",
+     "name": "aPTT in Blood by Coagulation assay",
+     "units": [
+      "s",
+      "sec",
+      "seconds"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "D-dimer"
+   ],
+   "codes": [
+    {
+     "code": "48065-7",
+     "name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+     "units": []
+    },
+    {
+     "code": "48066-5",
+     "name": "Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma",
+     "units": []
+    },
+    {
+     "code": "48058-2",
+     "name": "Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.DDU",
+     "units": []
+    }
+   ]
+  },
+  {
+   "names": [
+    "lactate",
+    "lactic acid"
+   ],
+   "codes": [
+    {
+     "code": "2524-7",
+     "name": "Lactate [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    },
+    {
+     "code": "32693-4",
+     "name": "Lactate [Moles/volume] in Blood",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "trop",
+    "troponin"
+   ],
+   "codes": [
+    {
+     "code": "10839-9",
+     "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    },
+    {
+     "code": "6598-7",
+     "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    },
+    {
+     "code": "89579-7",
+     "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "units": [
+      "ng/L",
+      "pg/mL"
+     ]
+    },
+    {
+     "code": "67151-1",
+     "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "units": [
+      "ng/L",
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "troponin I"
+   ],
+   "codes": [
+    {
+     "code": "10839-9",
+     "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    },
+    {
+     "code": "89579-7",
+     "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "units": [
+      "ng/L",
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "troponin T"
+   ],
+   "codes": [
+    {
+     "code": "6598-7",
+     "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    },
+    {
+     "code": "67151-1",
+     "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "units": [
+      "ng/L",
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "BNP"
+   ],
+   "codes": [
+    {
+     "code": "30934-4",
+     "name": "Natriuretic peptide B [Mass/volume] in Serum or Plasma",
+     "units": [
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "NT-proBNP",
+    "proBNP"
+   ],
+   "codes": [
+    {
+     "code": "33762-6",
+     "name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+     "units": [
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "CK",
+    "creatine kinase"
+   ],
+   "codes": [
+    {
+     "code": "2157-6",
+     "name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "LDL",
+    "LDL cholesterol"
+   ],
+   "codes": [
+    {
+     "code": "13457-7",
+     "name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "18262-6",
+     "name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "2089-1",
+     "name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "HDL",
+    "HDL cholesterol"
+   ],
+   "codes": [
+    {
+     "code": "2085-9",
+     "name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "total cholesterol",
+    "cholesterol"
+   ],
+   "codes": [
+    {
+     "code": "2093-3",
+     "name": "Cholesterol [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "triglycerides",
+    "TG",
+    "trigs"
+   ],
+   "codes": [
+    {
+     "code": "2571-8",
+     "name": "Triglyceride [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "lipid panel",
+    "lipids"
+   ],
+   "codes": [
+    {
+     "code": "57698-3",
+     "name": "Lipid panel with direct LDL - Serum or Plasma",
+     "units": [
+      "-"
+     ]
+    },
+    {
+     "code": "24331-1",
+     "name": "Lipid 1996 panel - Serum or Plasma",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "TSH",
+    "thyroid stimulating hormone"
+   ],
+   "codes": [
+    {
+     "code": "3016-3",
+     "name": "Thyrotropin [Units/volume] in Serum or Plasma",
+     "units": [
+      "mIU/L",
+      "uIU/mL",
+      "µIU/mL",
+      "mU/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "free T4",
+    "FT4"
+   ],
+   "codes": [
+    {
+     "code": "3024-7",
+     "name": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "free T3",
+    "FT3"
+   ],
+   "codes": [
+    {
+     "code": "3051-0",
+     "name": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma",
+     "units": [
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "CRP",
+    "C-reactive protein"
+   ],
+   "codes": [
+    {
+     "code": "1988-5",
+     "name": "C reactive protein [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/L",
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "ESR",
+    "sed rate"
+   ],
+   "codes": [
+    {
+     "code": "4537-7",
+     "name": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method",
+     "units": [
+      "mm/h",
+      "mm/hr"
+     ]
+    },
+    {
+     "code": "30341-2",
+     "name": "Erythrocyte [Sedimentation Rate] in Blood",
+     "units": [
+      "mm/h",
+      "mm/hr"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "uric acid"
+   ],
+   "codes": [
+    {
+     "code": "3084-1",
+     "name": "Urate [Mass/volume] in Serum or Plasma",
+     "units": [
+      "mg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "ferritin"
+   ],
+   "codes": [
+    {
+     "code": "2276-4",
+     "name": "Ferritin [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL",
+      "ug/L",
+      "µg/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "B12",
+    "vitamin B12"
+   ],
+   "codes": [
+    {
+     "code": "2132-9",
+     "name": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+     "units": [
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "folate",
+    "folic acid"
+   ],
+   "codes": [
+    {
+     "code": "2284-8",
+     "name": "Folate [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "iron"
+   ],
+   "codes": [
+    {
+     "code": "2498-4",
+     "name": "Iron [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ug/dL",
+      "µg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "TIBC"
+   ],
+   "codes": [
+    {
+     "code": "2500-7",
+     "name": "Iron binding capacity [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ug/dL",
+      "µg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "vitamin D",
+    "vit D",
+    "25-OH vitamin D"
+   ],
+   "codes": [
+    {
+     "code": "1989-3",
+     "name": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    },
+    {
+     "code": "62292-8",
+     "name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "PTH",
+    "parathyroid hormone"
+   ],
+   "codes": [
+    {
+     "code": "2731-8",
+     "name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+     "units": [
+      "pg/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "PSA"
+   ],
+   "codes": [
+    {
+     "code": "2857-1",
+     "name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "CEA"
+   ],
+   "codes": [
+    {
+     "code": "2039-6",
+     "name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "AFP",
+    "alpha fetoprotein"
+   ],
+   "codes": [
+    {
+     "code": "1834-1",
+     "name": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "cortisol"
+   ],
+   "codes": [
+    {
+     "code": "2143-6",
+     "name": "Cortisol [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ug/dL",
+      "µg/dL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "digoxin level"
+   ],
+   "codes": [
+    {
+     "code": "10535-3",
+     "name": "Digoxin [Mass/volume] in Serum or Plasma",
+     "units": [
+      "ng/mL"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "lithium level"
+   ],
+   "codes": [
+    {
+     "code": "14334-7",
+     "name": "Lithium [Moles/volume] in Serum or Plasma",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "urine culture",
+    "UCx"
+   ],
+   "codes": [
+    {
+     "code": "630-4",
+     "name": "Bacteria identified in Urine by Culture",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "blood culture",
+    "blood cultures",
+    "blood cx",
+    "BCx"
+   ],
+   "codes": [
+    {
+     "code": "600-7",
+     "name": "Bacteria identified in Blood by Culture",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "stool culture"
+   ],
+   "codes": [
+    {
+     "code": "625-4",
+     "name": "Bacteria identified in Stool by Culture",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "UA",
+    "urinalysis"
+   ],
+   "codes": [
+    {
+     "code": "24356-8",
+     "name": "Urinalysis complete panel - Urine",
+     "units": [
+      "-"
+     ]
+    },
+    {
+     "code": "24357-6",
+     "name": "Urinalysis macro (dipstick) panel - Urine",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "urine pregnancy test",
+    "urine hCG",
+    "UPT"
+   ],
+   "codes": [
+    {
+     "code": "2106-3",
+     "name": "Choriogonadotropin [Presence] in Urine",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "CBC",
+    "complete blood count"
+   ],
+   "codes": [
+    {
+     "code": "58410-2",
+     "name": "CBC panel - Blood by Automated count",
+     "units": [
+      "-"
+     ]
+    },
+    {
+     "code": "57021-8",
+     "name": "CBC W Auto Differential panel - Blood",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "BMP",
+    "basic metabolic panel",
+    "chem 7"
+   ],
+   "codes": [
+    {
+     "code": "24321-2",
+     "name": "Basic metabolic 2000 panel - Serum or Plasma",
+     "units": [
+      "-"
+     ]
+    },
+    {
+     "code": "51990-0",
+     "name": "Basic metabolic panel - Blood",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "CMP",
+    "comprehensive metabolic panel"
+   ],
+   "codes": [
+    {
+     "code": "24323-8",
+     "name": "Comprehensive metabolic 2000 panel - Serum or Plasma",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "PHQ-9"
+   ],
+   "codes": [
+    {
+     "code": "44261-6",
+     "name": "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "GAD-7"
+   ],
+   "codes": [
+    {
+     "code": "70274-6",
+     "name": "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]",
+     "units": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "peak flow"
+   ],
+   "codes": [
+    {
+     "code": "33452-4",
+     "name": "Maximum expiratory gas flow Respiratory system airway",
+     "units": [
+      "L/min"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "urine output"
+   ],
+   "codes": [
+    {
+     "code": "9192-6",
+     "name": "Urine output 24 hour",
+     "units": []
+    },
+    {
+     "code": "9187-6",
+     "name": "Urine output",
+     "units": []
+    }
+   ]
+  }
+ ]
+}

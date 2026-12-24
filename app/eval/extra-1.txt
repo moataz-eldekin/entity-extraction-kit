@@ -1,0 +1,71 @@
+# extra-1: 6 notes of extra, live cost $0.0664
+Words not in the note              0
+Missed, medicines and allergies    0 of 56 (0.0 percent)   mark 2
+Missed, the rest                   2 of 123 (1.6 percent)   mark 6
+Not a real item (before reading)   12 of 195 (6.2 percent)   mark 5
+Wrong label, certain               5 of 195 (2.6 percent)   mark 3
+  of these serious                 1   mark 0
+Unsure                             25 of 195 (12.8 percent)   mark 12
+Fields to read by hand, no sign    1 of 72 (1.4 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    0
+items with "please check"          5
+unsure, and the note is unsure     2
+words that are not in the line     0
+not checked                        0
+code one                           53
+code choose                        23
+code similar                       10
+code none                          22
+code failed                        0
+
+## x01-syncope-ed: 44 shown
+  unsure    line 4 medicine "terazosin" [unsure] strength=5 mg; way=qhs <Line 5 says "stopped" about the same medicine.>   key: present
+  unsure    line 11 problem "orthostatic hypotension" [unsure] <One reading says "unsure", the other says "present".>   key: present
+  unsure    line 11 medicine "terazosin" [unsure] <Line 5 says "stopped" about the same medicine.>   key: stopped
+  NOT REAL  line 12 procedure "tele" [planned]
+  MISSED    problem "SEM" present {}  ...7 RA Temp 36.4 FSBG 132. SEM 3/6 RUSB, no focal ...
+## x02-transplant-clinic: 32 shown
+  SERIOUS   line 11 medicine "valganciclovir" [present] strength=450 mg; way=daily   key: stopped/unsure/past
+  unsure    line 14 lab "Cr" [unsure] value=1.3; unit=mg/dL; when=10/18/26 <One reading says "in the past", the other says "present".>   key: present
+  unsure    line 14 lab "tac level" [unsure] value=6.1; unit=ng/mL; when=10/18/26 <One reading says "in the past", the other says "present".>   key: present
+  unsure    line 14 lab "WBC" [unsure] value=5.0; unit=K/uL; when=10/18/26 <One reading says "in the past", the other says "present".>   key: present
+  unsure    line 14 lab "BK PCR" [unsure] value=not detected; when=10/18/26 <One reading says "in the past", the other says "denied".>   key: present
+  NOT REAL  line 16 problem "graft function stable" [present]
+  unsure    line 18 problem "diarrhea" [unsure] <One reading says "present", the other says "unsure".>   key: present
+## x03-post-stroke-rehab-nurse: 26 shown
+  unsure    line 4 problem "142/78" [unsure] <One reading says that this is a problem, the other says lab.>   key: -
+  NOT REAL  line 4 problem "142/78" [unsure] <One reading says that this is a problem, the other says lab.>
+  NOT REAL  line 9 lab "Bladder scan" [present] value=340; unit=ml
+  NOT REAL  line 9 procedure "straight cath" [present]
+  NOT REAL  line 13 medicine "insulin pump therapy" [present] dose=60 units; way=a day
+  LABEL     line 17 problem "snorring" [family]   key: present
+  ORDER     line 13 medicine "insulin pump therapy" [present] dose=60 units; way=a day
+## x04-oncology-phone: 26 shown
+  unsure    line 1 medicine "Taxotere" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  unsure    line 1 medicine "taxol" [unsure] <One reading says "present", the other says "in the past".>   key: denied
+  unsure    line 1 medicine "docetaxel" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  unsure    line 2 lab "temp" [unsure] value=100.2; when=this am (check) <One reading says "present", the other says "in the past".>   key: present
+  unsure    line 4 medicine "Neulasta" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  LABEL     line 5 medicine "ibuprofen" [denied]   key: present
+  NOT REAL  line 10 procedure "blood cx" [planned]
+  unsure    line 14 lab "BRCA" [unsure] value=neg <One reading says "in the family", the other says "denied".>   key: present
+  unsure    line 15 problem "ANC low" [unsure] <One reading says that this is a problem, the other says lab.>   key: -
+  NOT REAL  line 15 problem "ANC low" [unsure] <One reading says that this is a problem, the other says lab.>
+  MISSED    problem "jittery" past {}  ...orks, Compazine made her jittery so she quit. Next m...
+## x05-hospital-daily: 34 shown
+  unsure    line 2 problem "DKA" [unsure] <One reading says "in the past", the other says "present".>   key: past/present
+  unsure    line 12 lab "Blood cultures" [unsure] value=NGTD; when=x3d <One reading says "present", the other says "denied".>   key: present
+  unsure    line 13 lab "MRSA swab" [unsure] value=neg <One reading says "present", the other says "denied".>   key: present
+  LABEL     line 18 medicine "empagliflozin" [past] strength=25 mg; way=daily   key: stopped/unsure
+  LABEL     line 18 medicine "metformin" [past] strength=1000 mg; way=BID   key: present
+  unsure    line 19 problem "DKA" [unsure] <Only one of the two readings found this place.>   key: past/present
+  unsure    line 20 medicine "Glargine" [unsure] dose=22 units; way=qHS <One reading says "present", the other says "planned".>   key: present
+  unsure    line 20 medicine "lispro" [unsure] dose=6 units; way=TID AC <One reading says "present", the other says "planned".>   key: present
+## x06-pain-telehealth: 33 shown
+  NOT REAL  line 1 problem "Pain" [present]
+  NOT REAL  line 2 problem "Pain" [present]
+  NOT REAL  line 2 lab "Pain" [present] value=6/10
+  NOT REAL  line 2 lab "Pain" [past] value=8/10; when=in July
+  unsure    line 5 medicine "Zanaflex" [unsure] <One reading says "stopped", the other says "denied".>   key: denied
+  FIELD     line 9 lab "UDS" [past] value=neg; when=4/11   value, key: -

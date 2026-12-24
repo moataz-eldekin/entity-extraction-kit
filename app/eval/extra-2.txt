@@ -1,0 +1,65 @@
+# extra-2: 6 notes of extra, live cost $0.0741
+Words not in the note              0
+Missed, medicines and allergies    0 of 56 (0.0 percent)   mark 2
+Missed, the rest                   4 of 123 (3.3 percent)   mark 6
+Not a real item (before reading)   7 of 190 (3.7 percent)   mark 5
+Wrong label, certain               8 of 190 (4.2 percent)   mark 3
+  of these serious                 2   mark 0
+Unsure                             17 of 190 (8.9 percent)   mark 12
+Fields to read by hand, no sign    1 of 72 (1.4 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    0
+items with "please check"          5
+unsure, and the note is unsure     2
+words that are not in the line     2
+not checked                        0
+code one                           56
+code choose                        21
+code similar                       9
+code none                          19
+code failed                        0
+
+## x01-syncope-ed: 42 shown
+  lost      line 7 "brady"
+  unsure    line 4 medicine "terazosin" [unsure] strength=5 mg; way=qhs <One reading says "present", the other says "stopped".>   key: present
+  unsure    line 11 problem "orthostatic hypotension" [unsure] <One reading says "unsure", the other says "present".>   key: present
+  unsure    line 11 medicine "terazosin" [unsure] <One reading says "present", the other says "stopped".>   key: stopped
+  NOT REAL  line 12 procedure "tele" [planned]
+  MISSED    problem "head strike" denied {}  ...ile standing in line, no head strike, + prodrome. -CP -p...
+  MISSED    problem "SEM" present {}  ...7 RA Temp 36.4 FSBG 132. SEM 3/6 RUSB, no focal ...
+  MISSED    problem "sinus brady" present {}  ...B, no focal deficit. ECG sinus brady, no ST changes, LVH...
+## x02-transplant-clinic: 32 shown
+  unsure    line 4 medicine "Valganciclovir" [unsure] <One reading says "in the past", the other says "stopped".>   key: stopped/past
+  SERIOUS   line 11 medicine "valganciclovir" [present] strength=450 mg; way=daily   key: stopped/unsure/past
+  NOT REAL  line 16 problem "graft function stable" [present]
+  unsure    line 18 problem "diarrhea" [unsure] <One reading says "present", the other says "unsure".>   key: present
+## x03-post-stroke-rehab-nurse: 24 shown
+  orders    lines 13, key: one order
+  unsure    line 4 problem "142/78" [unsure] <One reading says that this is a problem, the other says lab.>   key: -
+  NOT REAL  line 4 problem "142/78" [unsure] <One reading says that this is a problem, the other says lab.>
+  NOT REAL  line 9 procedure "straight cath" [present]
+  LABEL     line 17 problem "snorring" [family]   key: present
+  LABEL     line 17 problem "sleep apnea" [family]   key: unsure
+## x04-oncology-phone: 27 shown
+  lost      line 2 "temp 99.1"
+  SERIOUS   line 1 medicine "taxol" [present]   key: denied
+  unsure    line 2 lab "temp" [unsure] value=100.2; when=this am (check) <One reading says "present", the other says "in the past".>   key: present
+  LABEL     line 5 medicine "ibuprofen" [denied]   key: present
+  unsure    line 6 medicine "hydroxyurea" [unsure] <One reading says "unsure", the other says "denied".>   key: denied
+  NOT REAL  line 10 procedure "blood cx" [planned]
+  LABEL     line 14 lab "BRCA" [family] value=neg   key: present
+  unsure    line 15 lab "ANC" [unsure] <The note itself is not sure.>   key: present
+## x05-hospital-daily: 34 shown
+  unsure    line 4 problem "events" [unsure] <One reading says that this is not an item.>   key: present
+  LABEL     line 18 medicine "empagliflozin" [past] strength=25 mg; way=daily   key: stopped/unsure
+  LABEL     line 18 medicine "metformin" [past] strength=1000 mg; way=BID   key: present
+  unsure    line 20 medicine "Glargine" [unsure] dose=22 units; way=qHS <One reading says "present", the other says "planned".>   key: present
+  unsure    line 20 medicine "lispro" [unsure] dose=6 units; way=TID AC <One reading says "present", the other says "planned".>   key: present
+  unsure    line 21 lab "C-peptide" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  unsure    line 21 lab "GAD Ab" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  MISSED    problem "DKA" past/present {}  ...OT resume empagliflozin (DKA). Glargine 22 units...
+## x06-pain-telehealth: 31 shown
+  NOT REAL  line 1 problem "Pain" [present]
+  unsure    line 2 problem "Pain" [unsure] <One reading says that this is a problem, the other says lab.>   key: -
+  NOT REAL  line 2 problem "Pain" [unsure] <One reading says that this is a problem, the other says lab.>
+  FIELD     line 9 lab "UDS" [past] value=neg; when=4/11   value, key: -

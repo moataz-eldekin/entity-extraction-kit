@@ -1,0 +1,85 @@
+# practice-5: 10 notes of practice, live cost $0.1318
+Words not in the note              0
+Missed, medicines and allergies    0 of 72 (0.0 percent)   mark 2
+Missed, the rest                   0 of 176 (0.0 percent)   mark 6
+Not a real item (before reading)   8 of 262 (3.1 percent)   mark 5
+Wrong label, certain               0 of 262 (0.0 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             16 of 262 (6.1 percent)   mark 12
+Fields to read by hand, no sign    0 of 98 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    1
+items with "please check"          9
+unsure, and the note is unsure     7
+words that are not in the line     30
+not checked                        0
+maybe an item                      4
+code one                           86
+code choose                        29
+code similar                       9
+code none                          2
+code failed                        0
+
+## p01-diabetes-visit: 29 shown
+  lost      line 10 "glipizide 5 mg"
+  lost      line 20 "lisinopril to 20 mg daily"
+  lost      line 22 "gabapentin 100 mg at bedtime"
+  unsure    line 15 problem "7.4%" [unsure] <One reading says that this is a problem, the other says lab.>   key: -
+  NOT REAL  line 15 problem "7.4%" [unsure] <One reading says that this is a problem, the other says lab.>
+  NOT REAL  line 18 problem "reduced feeling to monofilament on both sides" [present]
+## p02-chest-pain-ed: 41 shown
+  lost      line 11 "hypoK"
+  NOT REAL  line 2 problem "radiates to L arm" [present]
+  NOT REAL  line 9 problem "diaphoretic" [present]
+## p03-pneumonia-discharge: 27 shown
+  lost      line 8 "ceftriaxone"
+  lost      line 8 "azithromycin"
+  lost      line 9 "apixaban"
+  lost      line 9 "apixaban"
+  lost      line 14 "apixaban"
+  lost      line 15 "ibuprofen"
+  lost      line 16 "tiotropium"
+  lost      line 18 "ibuprofen"
+  lost      line 19 "prednisone"
+  NOT REAL  line 3 problem "right lower lobe" [present]
+  unsure    line 9 medicine "apixaban" [unsure] <One reading says "stopped", the other says "present".>   key: past/stopped
+  unsure    line 14 medicine "apixaban" [unsure] strength=5 mg; way=BID <Line 9 says "stopped" about the same medicine.>   key: present
+## p04-refill-call: 19 shown
+  unsure    line 9 problem "alergic" [unsure] <One reading says that this is a problem, the other says allergy.>   key: -
+  NOT REAL  line 9 problem "alergic" [unsure] <One reading says that this is a problem, the other says allergy.>
+## p05-nurse-shift: 20 shown
+  orders    lines 14, key: one order
+  lost      line 15 "Hemoglobin 11.6 before surgery"
+  lost      line 3 "oxycodone 5 mg PO"
+  lost      line 6 "ondansetron 4 mg IV"
+  lost      line 12 "Enoxaparin 40 mg subcut"
+  lost      line 13 "Morphine PCA"
+  lost      line 15 "Hemoglobin 9.8"
+  lost      line 15 "Hemoglobin 11.6 before surgery"
+  lost      line 17 "Latex allergy"
+  unsure    line 2 procedure "L total knee replacement" [unsure] <One reading says "present", the other says "in the past".>   key: past
+## p06-child-fever: 22 shown
+  lost      line 8 "Montelukast"
+  lost      line 9 "amoxicillin possible"
+  lost      line 10 "peanuts"
+  lost      line 17 "cefdinir 250 mg/5 mL, 5 mL once a day for 10 days"
+## p07-heart-failure: 33 shown
+  lost      line 15 "spironolactone"
+  unsure    line 4 problem "Wt up 3 kg" [unsure] <One reading says that this is a problem, the other says lab.>   key: present
+## p08-back-pain: 25 shown
+  maybe     line 4 problem "no help"
+  maybe     line 9 problem "heat"
+  lost      line 3 "topiramate"
+  lost      line 4 "tylenol 500"
+  lost      line 5 "naproxen hives"
+  lost      line 9 "cyclobenzaprine 5 mg qhs x 7 d"
+  unsure    line 7 problem "SLR neg bilat" [unsure] <One reading says that this is a problem, the other says procedure.>   key: -
+  NOT REAL  line 7 problem "SLR neg bilat" [unsure] <One reading says that this is a problem, the other says procedure.>
+## p09-copd-telehealth: 24 shown
+  maybe     line 4 problem "Smoked"
+## p10-warfarin-inr: 22 shown
+  maybe     line 6 procedure "lab slip"
+  unsure    line 7 problem "Missed doses" [unsure] <One reading says that this is a problem, the other says medicine.>   key: -
+  NOT REAL  line 7 problem "Missed doses" [unsure] <One reading says that this is a problem, the other says medicine.>
+  no field  line 16 medicine "warfarin" [planned]   key strength: 2.5 mg
+  unsure    line 16 medicine "metronidazole" [unsure] <Only one of the two readings found this place.>   key: present
