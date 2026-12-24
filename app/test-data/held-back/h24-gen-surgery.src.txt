@@ -1,0 +1,21 @@
+@ Gallbladder clinic | Clinic note | 2026-11-23 | clean
+Surgery clinic, November 23, 2026
+47 year old woman sent for [gallstones](p). She has [right upper belly pain](p) after fatty meals, three times this month. No [jaundice](p den), no [fever](p den), no [weight loss](p den).
+Other problems: [obesity](p), [reflux](p), [sleep apnea](p).
+Operations: [tonsillectomy](r past) as a child, [gastric sleeve](r past) in 2021.
+
+Medicines
+[Esomeprazole](m; s=40 mg; w=every morning) 40 mg every morning
+[Semaglutide](m; s=1 mg; w=once a week) 1 mg once a week
+[Multivitamin](m; w=daily) daily
+[Metoprolol tartrate](m; s=25 mg; w=twice a day) 25 mg twice a day for [fast heartbeat](p)
+
+Allergies: [chlorhexidine](a; x=skin burning) (skin burning), [metoclopramide](a; x=restlessness) (restlessness)
+Her mother had [gallbladder surgery](r fam). A brother had a bad reaction to [anesthesia](?m fam).
+
+[Blood pressure](l; v=134/84) 134/84, [heart rate](l; v=70) 70, [weight](l; v=101; u=kg) 101 kg, [height](l; v=165; u=cm) 165 cm
+Belly soft, no [Murphy sign](p den), no [hernia](p den).
+[Alkaline phosphatase](l; v=88; u=U/L) 88 U/L, [bilirubin](l; v=0.7; u=mg/dL) 0.7 mg/dL, [lipase](l; v=31; u=U/L) 31 U/L
+[Ultrasound](r past/pres) on November 10: stones up to 1.2 cm, no [wall thickening](p den).
+
+Plan: [laparoscopic cholecystectomy](r plan) on December 15. Stop [semaglutide](m stop/plan) one week before surgery. [ECG](r plan) before surgery. Use [povidone-iodine](?m plan) for the skin.

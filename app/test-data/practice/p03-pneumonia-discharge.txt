@@ -1,0 +1,21 @@
+DISCHARGE SUMMARY
+Admitted 11/14/2026, discharged 11/19/2026
+Diagnosis: community acquired pneumonia, right lower lobe
+Other problems: COPD, atrial fibrillation, chronic kidney disease stage 3
+
+HOSPITAL COURSE
+74 year old woman came in with fever and productive cough. Chest x-ray showed a right lower lobe infiltrate. Treated with ceftriaxone 1 g IV daily and azithromycin for five days, now finished. On 11/16 she had hemoptysis, so apixaban was held, then restarted on 11/18.
+WBC 17.2 on 11/14, 9.1 on 11/19. Creatinine 1.9 mg/dL on admission, 1.4 mg/dL today.
+CT chest showed no pulmonary embolism.
+
+MEDICINES ON ADMISSION (copied)
+apixaban 5 mg BID
+ibuprofen 600 mg TID PRN
+tiotropium 18 mcg inhaled daily
+
+DISCHARGE PLAN
+Stop ibuprofen because of the kidneys.
+Take prednisone 40 mg daily for 3 more days.
+Repeat chest x-ray in 6 weeks.
+BMP next Tuesday.
+Allergic to sulfa (rash).

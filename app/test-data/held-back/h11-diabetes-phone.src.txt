@@ -1,0 +1,15 @@
+@ Low sugars, a phone call | Phone note | 2026-12-08 | messy: missing units, two values on two dates, a stopped medicine still in the list
+12/08/26 phone call w pt re sugars
+[fasting glucose](l; v=62; t=today) 62 today, 71 yest, 154 on 12/1
+felt [shaky](p) and [sweaty](p) this AM, better after juice. no [LOC](p den), no [seizure](p den).
+med list on file: [glimepiride](m stop/uns; s=4 mg; w=qAM) 4 mg qAM, [Lantus](m; s=24 units; w=qhs) 24 units qhs, [metformin](m; s=1000 mg; w=BID) 1000 mg BID, [Jardiance](m; s=10 mg; w=daily) 10 mg daily
+pt says dr told her to quit the [glimepiride](m stop) last month but she still had some and took it till sunday
+last [A1c](l past/pres; v=6.4; t=10/14) 6.4 10/14, [eGFR](l past/pres; v=48; t=10/14) 48 10/14
+[wt](l; v=151; u=lb) 151 lb home scale
+allergies on file [sulfa drugs](a), [shellfish](a; x=lip swelling) - lip swelling
+Per Dr. Haddad: throw out [glimepiride](m stop), [lantus](m plan/pres; s=18; w=qhs) down to 18 qhs, [glucagon](m plan) kit rx sent
+[A1c](l plan; t=1/14) 1/14 goal under 7.5
+[UTI](p uns/den) sx? no [burning](p den), no [frequency](p den)
+husband also [diabetic](p fam), uses [novolog](m fam)
++ fasting glucose | l past | v=71; t=yest
++ fasting glucose | l past | v=154; t=12/1

@@ -1,0 +1,13 @@
+@ Results by phone | Phone note | 2026-12-11 | messy: two values of the same lab on two dates, planned test written like a result, missing units
+Results call 12/11/26
+[TSH](l; v=0.08; t=12/9) 0.08 12/9
+[TSH](l past; v=2.4; t=6/3) 2.4 6/3
+[free T4](l; v=2.3; t=12/9) 2.3 12/9
+[TSH](l plan; t=1/22) 1/22 0.4 to 4.5 goal
+[ferritin](l; v=11; t=12/9) 11 12/9, [B12](l; v=402) 402
+Pt has [Hashimotos](p). C/o [palpitations](p), [heat intolerance](p), [insomnia](p). No [wt loss](p den), no [tremor](p den), no [eye pain](p den).
+Takes [Synthroid](m; s=137 mcg; w=daily) 137 mcg daily. Also [biotin](m; s=10000 mcg) 10000 mcg for hair. Was on [Armour Thyroid](m past/stop) until 2022.
+[OCP](m past/stop) stopped 2 yrs ago. [Iron](m den/plan) not started yet.
+Mother and grandmother [thyroid cancer](p fam/uns)?? pt not sure. Own [thyroid US](r past) 2024 small [nodule](p), benign [FNA](r past).
+Allergy [erythromycin](a; x=GI upset) GI upset
+Plan: [synthroid](m plan/pres; s=112 mcg; w=daily) 112 mcg daily, stop [biotin](m stop) 3 d before labs, start [ferrous gluconate](m plan; s=324 mg; w=daily) 324 mg daily. [EKG](r plan) if [palpitations](?p) go on.

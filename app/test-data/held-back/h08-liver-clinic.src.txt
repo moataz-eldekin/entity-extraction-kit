@@ -1,0 +1,9 @@
+@ Liver clinic | Clinic note | 2026-12-02 | messy: copied-forward text with old results, short forms
+Hepatology f/u 12/2/26
+54M [EtOH cirrhosis](p), [ascites](p), prior [variceal bleed](p past) 1/2025 s/p [banding](r past). Sober 14 mo. No [melena](p den), no [hematemesis](p den), no [confusion](p den) per wife.
+(copied 8/12/26: [Na](l past; v=128) 128, [T bili](l past; v=4.4) 4.4, [INR](l past; v=1.9) 1.9, [plt](l past; v=61) 61, [Cr](l past; v=1.2) 1.2)
+Labs 11/30/26: [Na](l; v=134; u=mmol/L) 134 mmol/L, [T bili](l; v=2.1; u=mg/dL) 2.1 mg/dL, [INR](l; v=1.4) 1.4, [plt](l; v=78) 78, [Cr](l; v=0.9; u=mg/dL) 0.9 mg/dL, [alb](l; v=3.1; u=g/dL) 3.1 g/dL
+Meds [spironolactone](m; s=100 mg; w=qd) 100 mg qd, [lasix](m; s=40 mg; w=qd) 40 mg qd, [nadolol](m; s=20 mg; w=qd) 20 mg qd, [lactulose](m; d=30 mL; w=tid) 30 mL tid, [rifaximin](m; s=550 mg; w=bid) 550 mg bid
+[BP](l; v=102/64) 102/64 [HR](l; v=58) 58 [wt](l; v=80.1; u=kg) 80.1 kg
+Exam [icterus](p) mild, no [asterixis](p den), small [ascites](p), [spider angiomata](p).
+Plan: [EGD](r plan) 1/2027, [liver US](r plan) + [AFP](l plan) q6mo. Off [omeprazole](m stop). Avoid [NSAIDs](?m). [NKDA](a den). [Paracentesis](r den) not needed.

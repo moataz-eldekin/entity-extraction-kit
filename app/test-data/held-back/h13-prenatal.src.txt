@@ -1,0 +1,20 @@
+@ Pregnancy check | Clinic note | 2026-12-10 | clean
+Prenatal visit, December 10, 2026
+32 year old, 28 weeks, second [pregnancy](?p). Good fetal movement. No [bleeding](p den), no [contractions](p den), no [headache](p den). Has [heartburn](p) most evenings.
+First birth in 2023 by [cesarean section](r past) with [preeclampsia](p past).
+History of [hypothyroidism](p).
+
+Medicines: [prenatal vitamin](m; w=daily) daily, [levothyroxine](m; s=100 mcg; w=daily) 100 mcg daily, [aspirin](m; s=81 mg; w=daily) 81 mg daily. She stopped [sertraline](m stop) before the [pregnancy](?p past/pres).
+Allergies: [no known allergies](a den).
+Family: her sister had [gestational diabetes](p fam).
+
+[Blood pressure](l; v=118/72) 118/72, [weight](l; v=73.6; u=kg) 73.6 kg, [fetal heart rate](l; v=146) 146
+[Fundal height](l; v=28; u=cm) 28 cm. Trace [ankle swelling](p).
+[Glucose, 1 hour](l; v=151; u=mg/dL) 151 mg/dL (high). [Hemoglobin](l; v=10.4; u=g/dL) 10.4 g/dL. [TSH](l; v=3.8; u=mIU/L) 3.8 mIU/L.
+
+Assessment and plan
+1. [3 hour glucose test](l plan) this week, to look for [gestational diabetes](p uns).
+2. [Anemia](p): start [ferrous sulfate](m plan; s=325 mg; w=every other day) 325 mg every other day.
+3. [Famotidine](m plan; s=20 mg; w=at night) 20 mg at night for [heartburn](p).
+4. [Growth ultrasound](r plan) at 32 weeks. [Tdap](?m) given today.
+5. Call for [severe headache](?p hyp) or [vision changes](?p hyp).

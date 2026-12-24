@@ -1,0 +1,12 @@
+@ Blood thinner check | Nurse note | 2026-12-04 | messy: planned test written like a result, two values on two dates, spelling mistakes
+Anticoag clinic, 12/4/26
+Pt on [warfarin](m; s=5 mg; w=daily) 5 mg daily for [mechanical mitral valve](p/r). Goal [INR](?l plan/hyp) 2.5-3.5
+[INR](l; v=4.6; t=12/4) 4.6 12/4
+[INR](l past; v=3.1; t=11/6) 3.1 11/6
+[INR](l plan; t=12/11) 12/11 2.5 to 3.5 goal, lab slip given
+Missed doses: none. New meds: [metronidazole](m; s=500 mg; w=tid) 500 mg tid since Monday from dentist for [tooth absess](p). Not on [metformin](m den).
+[Nosebleed](p past/pres) x1 yesterday, stopped in 5 min. No [black stools](p den), no [falls](p den).
+[Hct](l; v=38.2; u=%) 38.2 % [plt](l; v=214) 214
+[Peanut](a) allergy, carries [EpiPen](m).
+[Aspirin](m stop) d/c'd 10/2026 by cardiology. Mom had a [stroke](p fam) on [warfarin](m fam).
+Plan: hold [warfarin](m stop/plan; s=2.5 mg; w=daily) tonight, then 2.5 mg daily until [metronidazole](m) done. Repeat [INR](l plan; t=12/11) 12/11.

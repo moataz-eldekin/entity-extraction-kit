@@ -1,0 +1,12 @@
+@ Heart failure visit | Clinic note | 2026-12-03 | messy: copied-forward text with old values, short forms
+Cards clinic 12/3/26
+CC: f/u [HFrEF](p)
+HPI: 69F, [DOE](p) w one flight, 2-pillow [orthopnea](p), no [PND](p den). [Wt up](?p) 3 kg. Ran out of [furosemide](m stop/past/pres/uns) 5 days ago.
+--- copied from 9/3/26 ---
+[BP](l past; v=122/70) 122/70 [HR](l past; v=64) 64 [Wt](l past; v=71; u=kg) 71 kg [BNP](l past; v=310; u=pg/mL) 310 pg/mL [Na](l past; v=139) 139 [K](l past; v=4.4) 4.4
+No [edema](p den/past).
+--- end copy ---
+Today: [BP](l; v=138/82) 138/82 [HR](l; v=92) 92 [Wt](l; v=74; u=kg) 74 kg, 2+ [pitting edema](p) to knees, bibasilar [crackles](p), [JVD](p)
+Labs today: [BNP](l; v=1240; u=pg/mL) 1240 pg/mL, [Na](l; v=133; u=mmol/L) 133 mmol/L, [K](l; v=5.3; u=mmol/L) 5.3 mmol/L, [Cr](l; v=1.6; u=mg/dL) 1.6 mg/dL
+Meds: [carvedilol](m; s=12.5 mg; w=bid) 12.5 mg bid, [sacubitril/valsartan](m; s=49/51 mg; w=bid) 49/51 mg bid, [spironolactone](m stop/uns; s=25 mg; w=daily) 25 mg daily, [furosemide](m pres/stop/uns/plan/past; s=40 mg; w=daily) 40 mg daily
+A/P: [acute on chronic systolic heart failure](p). [Furosemide](m plan/pres; s=80 mg; w=PO BID) 80 mg PO BID x 5 d. Hold [spironolactone](m stop) for [hyperkalemia](p). [Echo](r plan) next wk. [ICD](r past/pres) placed 2022, working.

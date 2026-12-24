@@ -1,0 +1,15 @@
+@ Heavy periods | Clinic note | 2026-11-19 | clean
+Gynecology visit, November 19, 2026
+38 year old with [heavy periods](p) for 8 months and [cramps](p). No [bleeding between periods](p den). No [pain with sex](p den).
+Past history: [iron deficiency anemia](p), [ectopic pregnancy](p past) in 2020 with [left salpingectomy](r past).
+She takes [ferrous sulfate](m; s=325 mg; w=daily) 325 mg daily and [cetirizine](m; s=10 mg; w=as needed) 10 mg as needed for [hay fever](p). She used [Depo-Provera](m past/stop) from 2021 to 2023.
+Allergies: [doxycycline](a; x=rash) (rash), [latex](a; x=itching) (itching).
+Her mother had [breast cancer](p fam) at 47 and a [hysterectomy](r fam) for [fibroids](p fam).
+
+[Blood pressure](l; v=126/82) 126/82, [pulse](l; v=74) 74, [BMI](l; v=31.2) 31.2
+Uterus is [enlarged](p), about 10 weeks. No [adnexal mass](p den).
+[Hemoglobin](l; v=9.9; u=g/dL) 9.9 g/dL, [ferritin](l; v=8; u=ng/mL) 8 ng/mL, [TSH](l; v=1.7; u=mIU/L) 1.7 mIU/L
+[Pelvic ultrasound](r past/pres) on November 12: 4 cm [fibroid](p).
+[Pap smear](r past) in 2025 was normal.
+
+Plan: [tranexamic acid](m plan; s=1300 mg; w=three times a day) 1300 mg three times a day during periods. [Endometrial biopsy](r plan) next week to rule out [hyperplasia](p uns). [Mammogram](r plan) at age 40. She does not want a [hysterectomy](r den) now.

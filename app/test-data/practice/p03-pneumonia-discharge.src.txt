@@ -1,0 +1,24 @@
+@ Going home after pneumonia | Discharge note | 2026-11-19 | messy: copied-forward text, two values on two dates, a stopped medicine still in the list
+DISCHARGE SUMMARY
+Admitted 11/14/2026, discharged 11/19/2026
+Diagnosis: [community acquired pneumonia](p), right lower lobe
+Other problems: [COPD](p), [atrial fibrillation](p), [chronic kidney disease](p) stage 3
+
+HOSPITAL COURSE
+74 year old woman came in with [fever](p past/pres) and [productive cough](p past/pres). [Chest x-ray](r past/pres) showed a right lower lobe [infiltrate](p past/pres). Treated with [ceftriaxone](m past/stop; s=1 g; w=IV daily) 1 g IV daily and [azithromycin](m past/stop) for five days, now finished. On 11/16 she had [hemoptysis](p past), so [apixaban](m past/stop) was held, then restarted on 11/18.
+[WBC](l past; v=17.2; t=11/14) 17.2 on 11/14, 9.1 on 11/19. [Creatinine](l past; v=1.9; u=mg/dL; t=on admission) 1.9 mg/dL on admission, 1.4 mg/dL today.
+[CT chest](r) showed no [pulmonary embolism](p den).
+
+MEDICINES ON ADMISSION (copied)
+[apixaban](m; s=5 mg; w=BID) 5 mg BID
+[ibuprofen](m stop/uns; s=600 mg; w=TID PRN) 600 mg TID PRN
+[tiotropium](m; s=18 mcg; w=inhaled daily) 18 mcg inhaled daily
+
+DISCHARGE PLAN
+Stop [ibuprofen](m stop) because of the kidneys.
+Take [prednisone](m plan/pres; s=40 mg; w=daily) 40 mg daily for 3 more days.
+Repeat [chest x-ray](r plan) in 6 weeks.
+[BMP](l plan; t=next Tuesday) next Tuesday.
+Allergic to [sulfa](a; x=rash) (rash).
++ WBC | l | v=9.1; t=11/19
++ Creatinine | l | v=1.4; u=mg/dL; t=today

@@ -1,0 +1,10 @@
+@ Rheumatology visit | Clinic note | 2026-11-20 | messy: spelling mistakes, planned tests written like results, short forms
+Rheum 11/20/26. 50F [RA](p) dx 2018, [Sjogrens](p). AM [stifness](p) 30 min, was 2 hrs. [joint swelling](p) MCP 2-3 bilat, less than last time. No [fevers](p den), [wt loss](p den). Dry [eyes](?p).
+Rx: [methotrexate](m; s=15 mg; w=once weekly) 15 mg once weekly, [folic acid](m; s=1 mg; w=daily) 1 mg daily, [Humira](m; s=40 mg; w=sq q2wk) 40 mg sq q2wk, [prednisone](m; s=5 mg; w=qd) 5 mg qd, off [hydroxychloraquine](m stop) ([retina](?p past/pres))
+Prior [Enbrel](m past/stop) failed. [Shingles](p past) 2020.
+All: [sulfasalazine](a; x=rash) rash
+Labs 11/13/26 [ESR](l; v=34) 34, [CRP](l; v=1.8; u=mg/dL) 1.8 mg/dL, [ALT](l; v=61; u=U/L) 61 U/L, [Cr](l; v=0.8) 0.8, [WBC](l; v=5.2) 5.2
+[ALT](l plan; t=12/18) 12/18 < 50 needed to go on
+[TB test](l plan; t=1/5) 1/5 neg needed before refill
+[BP](l; v=118/76) 118/76 [Wt](l; v=66; u=kg) 66 kg
+Plan: [MTX](m; s=12.5 mg; w=weekly) down to 12.5 mg weekly for [transaminitis](p), [pred](m plan/pres; s=2.5 mg) taper to 2.5 mg then off. [hand xrays](r plan). [DEXA](r plan). No [alchohol](?p). Aunt w [lupus](p fam). [Pneumonia vaccine](?m plan) next visit.

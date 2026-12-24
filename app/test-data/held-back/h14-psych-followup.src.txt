@@ -1,0 +1,16 @@
+@ Psychiatry follow-up | Clinic note | 2026-11-25 | messy: sound-alike medicines, a medicine switched, denied list
+Psych f/u 11/25/26 45F
+Dx [MDD](p) recurrent, [GAD](p), [insomnia](p)
+Mood better, still poor [sleep](?p). Denies [SI](p den), [HI](p den), [AH/VH](p den), [mania](p den). Appetite ok. No [EtOH](?p den) since June.
+Meds:
+[Celexa](m stop/past) stopped 10/28 -> [Effexor XR](m; s=75 mg; w=qAM) 75 mg qAM
+[Klonopin](m; s=0.5 mg; w=BID prn) 0.5 mg BID prn (not [clonidine](m den), pharmacy mixed them up last month)
+[trazodone](m; s=50 mg; w=qhs) 50 mg qhs
+[Celebrex](m; s=200 mg; w=daily) 200 mg daily from PCP for [knee arthritis](p)
+Past trials: [Paxil](m past/stop) ([weight gain](p past)), [lithium](m past/stop) ([tremor](p past))
+Allergies [Seroquel](a; x=dystonia) (dystonia)
+Mom [bipolar disorder](p fam), sister [suicide attempt](p fam) 2019. No prior [hospitalization](?r den).
+[BP](l; v=142/90) 142/90 (was 124/78 in Oct), [HR](l; v=86) 86, [Wt](l; v=178; u=lb) 178 lb. [PHQ-9](l; v=11) 11, [GAD-7](l; v=8) 8
+Plan: [Effexor XR](m plan/pres; s=150 mg) up to 150 mg if [BP](?l hyp/plan) ok at recheck 12/9. Taper [Klonopin](m plan/pres/stop) next mo. [EKG](r plan) before any [TCA](?m). [Prazosin](m plan/uns) maybe later for [nightmares](p).
+[CBT](?r) weekly.
++ BP | l past | v=124/78; t=Oct

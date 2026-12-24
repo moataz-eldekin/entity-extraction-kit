@@ -1,0 +1,15 @@
+@ After a stroke | Discharge note | 2026-11-21 | messy: copied-forward text, family history mixed with own history, short forms
+D/C summary 11/21/26, adm 11/17/26
+71M w acute L MCA [ischemic stroke](p), s/p [tPA](m past/pres) 11/17. Residual R arm [weakness](p), [aphasia](p) improving. No [dysphagia](p den) on [swallow study](r past/pres).
+Hx: [HTN](p), [HLD](p), [OSA](p) on [CPAP](r). Father [CVA](p fam) 70s, pt had [TIA](p past) 2023, mother [DM](p fam), pt [prediabetes](p) only, brother died of [brain aneurysm](p fam).
+[TTE](r past/pres): [EF](l; v=60; u=%) 60%, no [thrombus](p den). [MRI brain](r past/pres) L frontal [infarct](p). [CTA](r past/pres) L ICA [stenosis](p) 75%.
+Labs: [LDL](l; v=141) 141, [A1c](l; v=6.1) 6.1, [TSH](l; v=2.2) 2.2, [Trop](l; v=neg) neg, [Plt](l; v=233) 233
+Discharge meds
+[aspirin](m; s=81 mg; w=daily) 81 mg daily
+[clopidogrel](m; s=75 mg; w=daily) 75 mg daily x 21 d
+[rosuvastatin](m; s=40 mg; w=qhs) 40 mg qhs (was on [simvastatin](m stop/past; s=20 mg) 20 mg)
+[lisinopril](m; s=5 mg; w=daily) 5 mg daily
+Held: [HCTZ](m stop)
+D/C [BP](l; v=138/82) 138/82, [HR](l; v=70) 70
+[Carotid endarterectomy](r plan) 12/4 w vascular. 30 day [event monitor](r plan). Outpt [PT/OT/speech](?r plan).
+Allergy [codeine](a; x=nausea) (nausea)

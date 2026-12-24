@@ -1,0 +1,32 @@
+{
+  "name": "patient-education-handouts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "eval": "tsx scripts/eval.ts",
+    "compare": "tsx scripts/compare.ts",
+    "test": "tsx tests/lines.ts && tsx tests/match.ts && tsx tests/visit.ts && tsx tests/store.ts && tsx tests/sully.ts && tsx tests/samples.ts"
+  },
+  "dependencies": {
+    "lucide-react": "1.71.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "pdfjs-dist": "6.4.299"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}

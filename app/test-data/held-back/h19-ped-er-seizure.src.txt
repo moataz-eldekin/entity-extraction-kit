@@ -1,0 +1,14 @@
+@ Child after a seizure | Emergency visit | 2026-12-04 | clean
+Pediatric emergency note, 12/04/2026
+2 year old boy with a [seizure](p) that lasted 3 minutes at home, with [fever](p) since this morning. No [head injury](p den). He has had a [runny nose](p) for two days. No [neck stiffness](p den) and no [rash](p den).
+He was born at term. No earlier [seizures](p den). His father had [febrile seizures](p fam) as a child. His cousin has [epilepsy](p fam).
+Medicines: none each day. Got [acetaminophen](m; s=160 mg) 160 mg at 8 am.
+Allergies: [eggs](a; x=hives) (hives).
+
+[Temperature](l; v=39.4; u=C) 39.4 C, [heart rate](l; v=148) 148, [breathing rate](l; v=28) 28, [oxygen saturation](l; v=99; u=%) 99%, [weight](l; v=12.8; u=kg) 12.8 kg
+Awake and playing. [Throat red](?p). Ears normal. Lungs clear.
+
+[Glucose](l; v=94; u=mg/dL) 94 mg/dL, [sodium](l; v=137; u=mmol/L) 137 mmol/L. [Flu test](l; v=positive for influenza A) positive for influenza A. [Lumbar puncture](r den) was not done.
+Given [ibuprofen](m; s=120 mg; w=by mouth) 120 mg by mouth. [Temperature](l; v=38.1; u=C; t=one hour later) one hour later 38.1 C.
+Assessment: simple [febrile seizure](p), [influenza A](p).
+Plan: [oseltamivir](m plan; s=30 mg; w=twice a day) 30 mg twice a day for 5 days. No [EEG](r den) needed. Return for another [seizure](?p hyp) or trouble [breathing](?p hyp).

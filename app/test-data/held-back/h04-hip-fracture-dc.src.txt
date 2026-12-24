@@ -1,0 +1,22 @@
+@ Going home after a broken hip | Discharge note | 2026-11-28 | messy: copied-forward text, a stopped medicine still in the list, two values on two dates
+DISCHARGE SUMMARY 11/28/2026
+Admit 11/22/2026 after a [fall](p past/pres) at home. Dx: right [intertrochanteric hip fracture](p). [Cephalomedullary nail](r past/pres) 11/23.
+Secondary: [osteoporosis](p), [atrial fibrillation](p), [hypothyroidism](p), [acute blood loss anemia](p)
+
+Course: [delirium](p past) on nights 1 and 2, cleared. [Haloperidol](m past/stop; s=0.5 mg) 0.5 mg used once. Had [urinary retention](p past), [Foley](r past) out 11/26.
+[Hgb](l past; v=7.2; t=11/24) 7.2 on 11/24, [transfused](?r), 9.4 on 11/27. [INR](l; v=1.1) 1.1. [Na](l; v=136; u=mEq/L) 136 mEq/L.
+[Vitamin D](l; v=14; u=ng/mL) level 14 ng/mL.
+
+Home meds (copied from admission)
+- [warfarin](m stop/uns; s=3 mg; w=daily) 3 mg daily
+- [levothyroxine](m; s=88 mcg; w=qAM) 88 mcg qAM
+- [zolpidem](m stop/uns; s=5 mg; w=qhs prn) 5 mg qhs prn
+- [metoprolol succinate](m; s=50 mg; w=daily) 50 mg daily
+
+Changes
+STOP [warfarin](m stop). Start [apixaban](m plan/pres; s=2.5 mg; w=BID) 2.5 mg BID.
+STOP [zolpidem](m stop), it can cause [falls](?p).
+NEW [acetaminophen](m plan/pres; s=1000 mg; w=TID) 1000 mg TID, [oxycodone](m plan/pres; s=2.5 mg; w=q6h prn) 2.5 mg q6h prn
+Allergy: [morphine](a; x=itching) (itching)
+[Hip x-ray](r plan) in 2 weeks. [Zoledronic acid](m plan) infusion to be arranged by PCP. No [DVT](p den) on [duplex](r past/pres).
++ Hgb | l | v=9.4; t=11/27

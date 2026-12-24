@@ -1,0 +1,10 @@
+@ Phone call about a refill | Phone note | 2026-12-10 | messy: spelling mistakes, sound-alike medicines
+Phone note 12/10/2026 9:40 am. Daughter called for pt.
+Pt out of [hydroxizine](m; s=25 mg) 25 mg since Sunday, takes it for [itching](p). Daughter first said [hydralazine](?m hyp) but read the label again, it is [hydroxyzine](m).
+Also takes [amlodapine](m; s=5 mg; w=every morning) 5 mg every morning and [levothyroxin](m; s=75 mcg; w=daily) 75 mcg daily.
+No [dizzyness](p den), no [swelling](p den) in the legs. Had a [headache](p past) last week, gone now.
+Home [blood pressure](l; v=134/80; t=this morning) 134/80 this morning, [sugar](l; v=118) 118.
+She is alergic to [codiene](a; x=vomiting) - vomiting.
+Daughter takes [sertraline](m fam) herself and asked if pt could have it too for [anxiety](p uns/pres). Told her pt needs a visit first.
+Not taking the [trazadone](m stop/den) any more, it made her too [sleepy](?p past).
+Refill for [hydroxyzine](m plan/pres) sent. [TSH](l plan) due in January.

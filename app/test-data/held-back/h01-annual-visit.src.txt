@@ -1,0 +1,30 @@
+@ Yearly visit | Clinic note | 2026-12-01 | clean
+Clinic note 12/01/2026
+63 year old man here for his yearly visit. He feels well. He denies [chest pain](p den), [palpitations](p den) and [blood in the stool](p den).
+
+Problem list
+1. [Hypertension](p)
+2. [Gout](p), last [flare](?p past) in 2024
+3. [Benign prostatic hyperplasia](p)
+4. [Melanoma](p past) of the back, removed in 2015
+
+Medicines
+[Losartan](m; s=100 mg; w=once a day) 100 mg once a day
+[Allopurinol](m; s=300 mg; w=once a day) 300 mg once a day
+[Tamsulosin](m; s=0.4 mg; w=at night) 0.4 mg at night
+[Colchicine](m; s=0.6 mg; w=as needed) 0.6 mg as needed for a [flare](?p)
+
+Allergies: [aspirin](a; x=wheezing) (wheezing)
+Family: father had [prostate cancer](p fam), mother had [Alzheimer disease](p fam).
+
+[Blood pressure](l; v=128/76; u=mmHg) 128/76 mmHg, [pulse](l; v=66) 66, [weight](l; v=88.5; u=kg) 88.5 kg, [BMI](l; v=27.9) 27.9.
+Exam: heart regular, no [murmur](p den). Skin without [new moles](p den).
+
+Results
+[PSA](l; v=2.1; u=ng/mL) 2.1 ng/mL
+[Uric acid](l; v=5.6; u=mg/dL) 5.6 mg/dL
+[Total cholesterol](l; v=188; u=mg/dL) 188 mg/dL
+
+Plan
+[Colonoscopy](r plan) is due in April 2027. [Flu shot](?m) given today.
+Continue [losartan](m).

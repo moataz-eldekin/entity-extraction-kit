@@ -1,0 +1,21 @@
+@ COPD check by video | Phone note | 2026-12-07 | clean
+Video visit, December 7, 2026
+Reason: worse [cough](p) for 5 days with yellow [sputum](p).
+66 year old with [COPD](p) and [osteoporosis](p). [Smoked](?p) until 2019.
+Had [pneumonia](p past) in 2023. [Colonoscopy](r past) in 2024 was normal.
+Denies [chest pain](p den), [leg swelling](p den) and [fever](p den).
+Her husband has the [flu](p fam).
+
+Current medicines
+[Trelegy Ellipta](m; d=1 puff; w=every morning) 1 puff every morning
+[Albuterol](m; w=as needed) nebulizer as needed, now 4 times a day
+[Alendronate](m; s=70 mg; w=once a week) 70 mg once a week
+[Vitamin D](m; s=2000 units; w=daily) 2000 units daily
+[Theophylline](m stop) - discontinued in 2025
+
+Allergies: [levofloxacin](a; x=tendon pain) ([tendon pain](?p past)). No known [food](?a den) allergies.
+
+Home readings: [oxygen saturation](l; v=91; u=%) 91%, [temperature](l; v=99.0; u=F) 99.0 F.
+Impression: [COPD flare](p).
+Plan: [prednisone](m plan; s=40 mg; w=daily) 40 mg daily for 5 days, [doxycycline](m plan; s=100 mg; w=twice a day) 100 mg twice a day for 5 days.
+[Spirometry](r plan) in February. [DEXA scan](r plan) is due in 2027.

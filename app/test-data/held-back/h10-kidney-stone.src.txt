@@ -1,0 +1,17 @@
+@ Kidney stone in the emergency room | Emergency visit | 2026-11-30 | clean
+Emergency visit 11/30/2026
+41 year old woman with sudden left [flank pain](p) and [vomiting](p) since 3 am. She denies [fever](p den), [burning with urination](p den) and [vaginal bleeding](p den).
+History of [kidney stones](p past/pres), last one in 2021. [Lithotripsy](r past) in 2019.
+Medicines at home: [sertraline](m; s=100 mg; w=daily) 100 mg daily. [Potassium citrate](m past/stop) in the past, she stopped it herself.
+Allergy: [iodine contrast](a; x=hives) (hives).
+
+[Temperature](l; v=36.9; u=C) 36.9 C, [pulse](l; v=102) 102, [blood pressure](l; v=144/88) 144/88
+Left side [tenderness](p) over the kidney. No [guarding](p den).
+
+[Creatinine](l; v=0.9; u=mg/dL) 0.9 mg/dL, [white blood cells](l; v=9.8; u=K/uL) 9.8 K/uL, [calcium](l; v=10.9; u=mg/dL) 10.9 mg/dL
+[Urinalysis](l) with blood, no [nitrites](?l). [Pregnancy test](l; v=negative) negative.
+[CT without contrast](r): 5 mm [stone](p) in the left ureter, mild [hydronephrosis](p).
+
+Given in the ER: [ketorolac](m; s=30 mg; w=IV) 30 mg IV, [ondansetron](m; s=4 mg; w=IV) 4 mg IV.
+Home with [tamsulosin](m plan; s=0.4 mg; w=daily) 0.4 mg daily for 2 weeks and [ibuprofen](m plan; s=600 mg; w=every 8 hours) 600 mg every 8 hours.
+[Parathyroid hormone](l plan) to be checked by her doctor. Possible [hyperparathyroidism](p uns).

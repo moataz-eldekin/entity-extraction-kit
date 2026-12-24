@@ -1,0 +1,20 @@
+@ Teenager with asthma | Clinic note | 2026-11-24 | clean
+Clinic visit, November 24, 2026
+15 year old girl with [asthma](p) and [eczema](p). She wakes with [cough](p) two nights a week. No [emergency visits](?p den) since spring.
+She used [montelukast](m past/stop) for a year. It was stopped in May because of [low mood](p past), which went away.
+
+Medicines
+[Fluticasone](m; s=110 mcg; d=2 puffs; w=twice a day) inhaler 110 mcg, 2 puffs twice a day
+[Albuterol](m; d=2 puffs; w=as needed) inhaler 2 puffs as needed, about 5 times a week
+[Triamcinolone](m; s=0.1%; w=twice a day) cream 0.1% twice a day on the elbows
+
+Allergies: [tree nuts](a; x=throat swelling) (throat swelling), [cats](a; x=sneezing) (sneezing). Tolerates [amoxicillin](a den).
+
+Mother has [asthma](p fam), brother has [hay fever](p fam).
+
+[Peak flow](l; v=310; u=L/min) 310 L/min, was 380 L/min in August. [Oxygen saturation](l; v=98; u=%) 98%. [Pulse](l; v=80) 80.
+Lungs with mild [wheezing](p) at the end of the breath, no [crackles](p den).
+
+Assessment: [asthma](p) not well controlled.
+Plan: stop [fluticasone](m stop) alone. Start [budesonide-formoterol](m plan; s=160/4.5 mcg; d=2 puffs; w=twice a day) 160/4.5 mcg, 2 puffs twice a day. [Spirometry](r plan) at the next visit in January.
++ Peak flow | l past | v=380; u=L/min; t=August

@@ -1,0 +1,26 @@
+@ Diabetes and blood pressure visit | Clinic note | 2026-12-08 | clean
+Clinic note, December 8, 2026
+58 year old here for follow-up of [type 2 diabetes](p) and [hypertension](p).
+Reports [numbness](p) in both feet for about two months. Denies [chest pain](p den), [shortness of breath](p den) or [blurry vision](p den).
+[Diabetic eye exam](r past) was done in March 2026.
+
+Medicines:
+- [metformin](m s=1000 mg; w=by mouth twice a day) 1000 mg by mouth twice a day
+- [lisinopril](m s=10 mg; w=by mouth daily) 10 mg by mouth daily
+- [atorvastatin](m s=40 mg; w=at bedtime) 40 mg at bedtime
+- [glipizide](m stop; s=5 mg) 5 mg, stopped in September because of [low blood sugar](p past)
+
+Allergies: [penicillin](a; x=hives) (hives)
+
+Family history: father had a [heart attack](p fam) at 61. Mother has [type 2 diabetes](p fam).
+
+Vitals: [BP](l v=148/92; u=mmHg) 148/92 mmHg, [pulse](l v=78) 78, [weight](l v=94.2; u=kg) 94.2 kg
+Labs: [A1c](l v=8.1; u=%; t=12/01/2026) 8.1% on 12/01/2026, was 7.4% in June. [Creatinine](l v=1.1; u=mg/dL) 1.1 mg/dL. [LDL](l v=96; u=mg/dL) 96 mg/dL.
+
+Exam: feet with reduced feeling to monofilament on both sides, no [ulcers](p den).
+
+Plan:
+1. Raise [lisinopril](m pres/plan; s=20 mg; w=daily) to 20 mg daily.
+2. Repeat [A1c](l plan; t=in 3 months) in 3 months.
+3. Start [gabapentin](m plan; s=100 mg; w=at bedtime) 100 mg at bedtime for [diabetic neuropathy](p).
++ A1c | l past | v=7.4; u=%; t=June

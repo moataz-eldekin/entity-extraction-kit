@@ -1,0 +1,11 @@
+@ Parent calls about a child | Phone note | 2026-11-18 | clean
+Phone note, November 18, 2026
+Mother calls about her 6 year old daughter. She has [pain when passing urine](p) since yesterday and went to the toilet 10 times today. [Temperature](l; v=37.4; u=C) 37.4 C at home. No [vomiting](p den) and no [back pain](p den).
+She had one [urinary tract infection](p past) last year. She has [constipation](p) and takes [polyethylene glycol](m; d=half a cap; w=every day) half a cap every day.
+She took [acetaminophen](m; s=240 mg) 240 mg at noon.
+Allergy: [cefaclor](a; x=joint swelling) (joint swelling, 2024).
+The mother has [kidney reflux](p fam) and took [trimethoprim](m fam) as a child.
+Last [weight](l past; v=20.5; u=kg; t=October) 20.5 kg in October.
+Dr. Lindqvist: come in today. [Urine culture](l plan) and [urinalysis](l plan) before any medicine. If positive, she will start [nitrofurantoin](m plan). [Kidney ultrasound](r plan) after this one.
+Mother asked about [cranberry juice](?m), no need.
+Call back at once for [fever](?p hyp) or [back pain](?p hyp).

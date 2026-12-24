@@ -1,0 +1,13 @@
+@ Dialysis chair note | Nurse note | 2026-12-10 | messy: short forms, copied-forward text, missing units, a stopped medicine still in the list
+HD RN note 12/10/26 pt #14
+[ESRD](p) on [HD](r) MWF via L arm [AVF](r past/pres). Pre [wt](l; v=81.4; u=kg) 81.4 kg, dry wt 78.0. Pre [BP](l; v=168/92) 168/92, post 134/78. [HR](l; v=74) 74.
+Had [cramping](p past/pres) last hr, [UF](?r) lowered. No [CP](p den) no [SOB](p den). Access: no [redness](p den), + thrill.
+Missed Monday tx d/t [flu](p past/pres).
+*** from last month's note 11/12/26 *** [Phos](l past; v=7.1) 7.1 [Ca](l past; v=8.2) 8.2 [PTH](l past; v=612) 612 [Hgb](l past; v=9.0) 9.0
+Dec labs: [phos](l; v=5.8; u=mg/dL) 5.8 mg/dL, [Ca](l; v=8.9; u=mg/dL) 8.9 mg/dL, [K](l; v=6.1; u=mEq/L) 6.1 mEq/L, [Hgb](l; v=10.7; u=g/dL) 10.7 g/dL, [Kt/V](l; v=1.3) 1.3
+[Epogen](m; s=8000 units; w=IV) 8000 units IV given, [Venofer](m stop) d/c'd, [ferritin](?l) high
+Meds: [sevelamer](m; s=800 mg; d=3 tabs; w=w meals) 800 mg 3 tabs w meals, [cinacalcet](m; s=30 mg; w=daily) 30 mg daily, [amlodipine](m; s=10 mg; w=qhs) 10 mg qhs, [hydralazine](m stop/uns; s=25 mg; w=tid) 25 mg tid, [clonidine](m; s=0.1 mg; w=patch weekly) 0.1 mg patch weekly
+Neph MD Ruiz rounded: [hydralazine](m stop) was dc'd 12/3 for [dizziness](p past/pres), [Lokelma](m plan; s=10 g; w=on non HD days) 10 g on non HD days. repeat [K](l plan; t=Mon) Mon. [fistulogram](r plan) 12/17. [transplant](?r plan) eval pending.
+[Vanco](a; x=red man) allergy red man, [heparin](m den) free d/t old [HIT](p past)
++ BP | l | v=134/78; t=post
++ wt | ?l | v=78.0; t=dry

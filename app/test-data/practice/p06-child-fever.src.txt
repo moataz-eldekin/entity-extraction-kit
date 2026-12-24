@@ -1,0 +1,12 @@
+@ Child with an ear infection | Clinic note | 2026-12-09 | clean
+Clinic note 12/09/2026
+4 year old boy with [ear pain](p) and [fever](p) for two days. Mother has given [ibuprofen](m; s=100 mg/5 mL; d=7.5 mL; w=every 6 hours) 100 mg/5 mL, 7.5 mL every 6 hours.
+No [rash](p den), no [diarrhea](p den). [Eating less](?p), drinking well.
+Past: [asthma](p), [ear tubes](r past) at age 2.
+Medicines: [albuterol](m; s=90 mcg; d=2 puffs; w=every 4 hours as needed) inhaler 90 mcg, 2 puffs every 4 hours as needed. [Montelukast](m stop) was stopped last winter because of [nightmares](p past).
+Allergy: [amoxicillin](a uns) possible, mother is not sure. Older sister is allergic to [peanuts](a fam).
+[Temperature](l; v=38.6; u=C) 38.6 C, [heart rate](l; v=120) 120, [weight](l; v=17.4; u=kg) 17.4 kg.
+Right eardrum [red](?p) and [bulging](p). Left ear normal. Lungs clear, no [wheezing](p den).
+[Rapid strep test](l; v=negative) negative.
+Assessment: [acute otitis media](p), right.
+Plan: [cefdinir](m plan; s=250 mg/5 mL; d=5 mL; w=once a day) 250 mg/5 mL, 5 mL once a day for 10 days. [Hearing test](r plan) in 2 months. Come back if the [fever](?p hyp) lasts more than 48 hours.
