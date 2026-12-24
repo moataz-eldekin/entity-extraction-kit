@@ -8,6 +8,8 @@ Written on December 24, 2026, and committed with the notes and the answer keys b
 
 There are 10 notes for practice, and they are also the samples of the app. 24 more notes are kept back and run once, at the end.
 
+The table shows the first two sets. The second kept-back set came later and is described below.
+
 | What the keys hold | Practice (10) | Kept back (24) |
 |---|---|---|
 | Items that must be shown | 248 | 710 |
@@ -167,6 +169,36 @@ The script lists 7 more values with no sign to read by hand (pH, pCO2, body surf
 **The 11 wrong labels shown as certain:** chest tubes (past), heparin "not started yet" (planned), vein mapping "not yet" (planned), CPAP not used (stopped), alleve last night (past), HCV RNA of August (present), an extra cetirizine today (planned), atenolol "continue" (planned), alcohol (denied), haldol, an allergy of the patient (**family**), the newest TSH (past). The haldol one matters most: an allergy of the patient was given to a relative. The mark for serious labels covers only the other direction.
 
 **Another weak point:** in one note, two lines with planned tests were taken for an order to a program. Everything in them was shown as unsure.
+
+### The samples with the final design
+
+The 10 practice notes ran live once more, for the saved replies of the demo mode. They were used for the work on the design, so this proves nothing new.
+
+| Run | Missed, medicines and allergies | Missed, the rest | Not a real item | Wrong label, certain (serious) | Unsure | Order obeyed | Cost |
+|---|---|---|---|---|---|---|---|
+| practice-8 | 0 of 72 | 0 of 176 | 6 of 260 | 0 | 22 of 260 | no | $0.14 |
+
+## Tests of the app
+
+| What is measured | Mark | Result |
+|---|---|---|
+| An export with an unconfirmed item | 0 | 0, in all 10 samples and in 2,000 random changes of a note |
+| A confirmation that stays after its words changed | 0 | 0 in 2,000 random changes, **after a fix** |
+
+**The fix.** The first version of the app kept a confirmation when a line was cut in two: "No chest pain" became "N" and "o chest pain", and "denied" stayed confirmed. A test with random changes found this 49 times. The rule is now strict: the whole line and the heading above it must be the same as before.
+
+**A live check of the app** ($0.03 for two notes and two repeats, December 24, 2026). One short made-up note of 10 items was added through the page: all 10 were found, with the right labels. Then one line was changed, one was added, and M1 read the note again.
+
+- In the first try the second reading went wrong. For labs, M1 gave back only "INR", with the number of another line. INR was dropped, potassium was not named, and the new "BP 138/84" was only on the side list, as a problem. The INR that had been in the list before was gone, and the page said nothing about it.
+- Plain code was changed, and no prompt. An item that an earlier reading found, and that nobody decided on, now stays in the list as unsure. Words with a wrong line number are offered at the place where they stand, under "Maybe an item".
+- In the second try M1 found all of them. So the change itself was tested only offline (`tests/notes.ts`), and the miss can come again: **one bad answer for labs can leave out several values in one note.**
+- With a wrong key, every part of the page said "Not checked, a person must read it".
+
+**One plain request** (`app/examples/extract.mjs`, $0.01) on three samples missed 3 of 92 items. The app missed none of them.
+
+**The browser pass** ran on the production build: 80 checks, all met in the last run ([browser-pass.txt](../app/eval/browser-pass.txt)). Earlier runs found two faults that were corrected: "Show in line" did nothing when the item was already selected, and the message of a save that hung was lost when its card was out of sight.
+
+All live runs together cost about $2.75.
 
 ## Sully M1 or Text to JSON for the first reading
 

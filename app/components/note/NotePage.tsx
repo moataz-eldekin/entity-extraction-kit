@@ -3,7 +3,7 @@
 import { LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { LocalTime } from "@/components/LocalDay";
 import { NoAnswer } from "@/components/NoAnswer";
 import { Badge } from "@/components/ui/Badge";
@@ -38,11 +38,24 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
   const [editing, setEditing] = useDraft(`${userId}:${initial.id}:editing`);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState<AppError>();
+  /** Saves of single items. They are kept here, so a save that fails is still told after its card was out of sight. */
+  const [work, setWork] = useState<Record<string, { busy: string; error?: AppError }>>({});
   /** What to bring into view after the next drawing: "item-..." or "mark-...". */
   const goTo = useRef<string>(undefined);
+  /** The item that was just decided, and the one after it in the list. */
+  const next = useRef<{ after: string; id?: string }>(undefined);
+  /** Draws again also when the selected item stays the same. */
+  const [, draw] = useReducer((n: number) => n + 1, 0);
   const heading = useFocusAfter<HTMLHeadingElement>(Boolean(busy), Boolean(adding));
 
   useEffect(() => {
+    // The card of a decided item leaves the list. The keyboard goes on at the next card, and not at the top of the page.
+    if (next.current && !document.getElementById(`item-${next.current.after}`)) {
+      const lost = !document.activeElement || document.activeElement === document.body;
+      const el = next.current.id ? document.getElementById(`item-${next.current.id}`) : heading.current;
+      next.current = undefined;
+      if (lost) el?.focus();
+    }
     if (!goTo.current) return;
     const el = document.getElementById(goTo.current);
     if (!el) return;
@@ -57,10 +70,12 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
     setPart(partOf(item));
     setSelected(id);
     goTo.current = `item-${id}`;
+    draw();
   };
   const show = (id: string) => {
     setSelected(id);
     goTo.current = note.items.find((i) => i.id === id)?.removed ? `line-${lineAt(note.lines, note.items.find((i) => i.id === id)!.name)?.n}` : `mark-${id}`;
+    draw();
   };
   const startAdding = useCallback((at?: Span, kind: Kind | "" = "") => setAdding(JSON.stringify({ at, kind, textRev: note.textRev })), [setAdding, note.textRev]);
   const onAdd = useCallback((at: Span) => startAdding(at), [startAdding]);
@@ -75,6 +90,20 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
       setError(asAppError(err));
     } finally {
       setBusy("");
+    }
+  }
+  async function actOn(i: Item, name: string, body: Record<string, unknown>) {
+    if (work[i.id]?.busy) return;
+    const set = (w: { busy: string; error?: AppError }) => setWork((all) => ({ ...all, [i.id]: w }));
+    set({ busy: name });
+    const list = note.items.filter((x) => partOf(x) === part);
+    const at = list.findIndex((x) => x.id === i.id);
+    next.current = { after: i.id, id: (list[at + 1] ?? list[at - 1])?.id };
+    try {
+      await save(() => sendJson(`${url}/items/${i.id}`, "PATCH", { ...body, textRev: note.textRev, rev: i.rev }));
+      set({ busy: "" });
+    } catch (err) {
+      set({ busy: "", error: asAppError(err) });
     }
   }
   async function removeNote() {
@@ -123,6 +152,9 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
           <Badge>{count.open} to decide</Badge>
           {unsure ? <Badge tone="outline">{unsure} unsure</Badge> : null}
           <Badge tone={checked && count.confirmed ? "sky" : "fog"}>{checked ? `${count.confirmed} confirmed` : "Checking..."}</Badge>
+          <a href="#export" className="text-[14px] underline underline-offset-4">
+            Go to the export
+          </a>
         </div>
         {problem ? <NoAnswer problem={problem} /> : null}
         {!note.running && notChecked.length ? (
@@ -170,7 +202,7 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
                     </span>
                   ))}
                   <span className="rounded-[4px] px-1.5 py-0.5 outline-2 outline-offset-1 outline-ink outline-dashed">unsure</span>
-                  <span className="basis-full">{canEdit ? "Click a marked item to see it in the list. Select words with the mouse to add an item." : "Click a marked item to see it in the list."}</span>
+                  <span className="basis-full">{canEdit ? "Click a marked item to see it in the list. Select words in the note to add an item." : "Click a marked item to see it in the list."}</span>
                 </p>
                 <NoteText note={note} checked={checked} selected={selected} onSelect={select} onAdd={canEdit ? onAdd : undefined} />
               </>
@@ -213,33 +245,12 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
                 </button>
               ))}
             </div>
-            {part === "open" && canEdit && ready.length > 1 ? (
-              <div className="flex flex-col gap-2 rounded-[16px] bg-paper p-4 text-[13px] text-graphite">
-                <p>Read the note first. Unsure items, items with something to check, and items where you choose a code are never part of this.</p>
-                <div>
-                  <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => window.confirm(`Confirm ${ready.length} items as they are shown, with their suggested codes?`) && void act("all", () => postJson(`${url}/confirm`, { textRev, items: ready.map((i) => ({ id: i.id, rev: i.rev })) }))}>
-                    {busy === "all" ? "Saving" : `Confirm the ${ready.length} items with no open question`}
-                  </Button>
-                </div>
-              </div>
-            ) : null}
-            {listed.length ? (
-              <ul className="flex flex-col gap-3">
-                {listed.map((i) => (
-                  <ItemCard key={i.id} note={note} item={i} checked={checked} selected={selected === i.id} userId={userId} onSelect={() => setSelected(i.id)} onShow={() => show(i.id)} send={(body) => save(() => sendJson(`${url}/items/${i.id}`, "PATCH", { ...body, textRev }))} />
-                ))}
-              </ul>
-            ) : (
-              <p className="rounded-[16px] bg-paper p-5 text-[14px] text-graphite">
-                {part === "confirmed" ? "Nothing is confirmed yet." : part === "removed" ? "Nothing was removed." : note.running ? "M1 is reading the note." : !note.readAt ? `${NOT_CHECKED}.` : items.length ? "Every item is decided." : "M1 marked nothing in this note. It can miss an item, so read the note yourself."}
-              </p>
-            )}
             {part === "open" && !note.running && (note.maybe.length || note.lost) ? (
-              <div className="flex flex-col gap-3 rounded-[16px] bg-paper p-4 text-[14px]">
+              <div className="flex flex-col gap-3 rounded-[16px] border-2 border-dashed border-ink bg-paper p-4 text-[14px]">
                 {note.maybe.length ? (
                   <>
                     <h3 className="font-medium">Maybe an item</h3>
-                    <p className="text-[13px] text-graphite">One reading marked these words and the other did not. They are not in the list.</p>
+                    <p className="text-[13px] text-graphite">M1 pointed at these words, but not clearly enough for the list. They are not in it. Read each line and decide.</p>
                     <ul className="flex flex-col gap-2">
                       {note.maybe.map((m) => (
                         <li key={`${m.kind}${m.name.from}`} className="flex flex-wrap items-center justify-between gap-2">
@@ -256,19 +267,41 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
                     </ul>
                   </>
                 ) : null}
-                {note.lost ? <p className="text-[13px] text-graphite">M1 also gave back words {note.lost} {note.lost === 1 ? "time" : "times"} that do not stand in the line it named. They were dropped.</p> : null}
+                {note.lost ? <p className="text-[13px] text-graphite">{note.lost === 1 ? "One answer" : `${note.lost} answers`} of M1 had words that do not stand in this note. They were dropped, so something can be missing here. Read the note yourself.</p> : null}
               </div>
             ) : null}
+            {part === "open" && canEdit && ready.length > 1 ? (
+              <div className="flex flex-col gap-2 rounded-[16px] bg-paper p-4 text-[13px] text-graphite">
+                <p>Read the note first. Unsure items, items with something to check, and items where you choose a code are never part of this.</p>
+                <div>
+                  <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => window.confirm(`Confirm ${ready.length} items as they are shown, with their suggested codes?`) && void act("all", () => postJson(`${url}/confirm`, { textRev, items: ready.map((i) => ({ id: i.id, rev: i.rev })) }))}>
+                    {busy === "all" ? "Saving" : `Confirm the ${ready.length} items with no open question`}
+                  </Button>
+                </div>
+              </div>
+            ) : null}
+            <p className="text-[13px] text-graphite">Medicines get RxNorm codes, labs and vitals get LOINC codes. Problems, procedures and allergies get no code: ICD-10, CPT and SNOMED are not part of this kit.</p>
+            {listed.length ? (
+              <ul className="flex flex-col gap-3">
+                {listed.map((i) => (
+                  <ItemCard key={i.id} note={note} item={i} checked={checked} selected={selected === i.id} userId={userId} busy={work[i.id]?.busy ?? ""} error={work[i.id]?.error} act={(name, body) => void actOn(i, name, body)} onSelect={() => setSelected(i.id)} onShow={() => show(i.id)} send={(body) => save(() => sendJson(`${url}/items/${i.id}`, "PATCH", { ...body, textRev }))} />
+                ))}
+              </ul>
+            ) : (
+              <p className="rounded-[16px] bg-paper p-5 text-[14px] text-graphite">
+                {part === "confirmed" ? "Nothing is confirmed yet." : part === "removed" ? "Nothing was removed." : note.running ? "M1 is reading the note." : !note.readAt ? `${NOT_CHECKED}.` : items.length ? "Every item is decided." : "M1 marked nothing in this note. It can miss an item, so read the note yourself."}
+              </p>
+            )}
           </div>
         </div>
 
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-4 pb-12 sm:px-6">
           <section aria-labelledby="export" className="flex flex-col gap-3 rounded-[16px] bg-paper p-6">
-            <h2 id="export" className="text-[20px] font-medium">
+            <h2 id="export" className="scroll-mt-6 text-[20px] font-medium">
               Export
             </h2>
             <p className="text-[14px] text-graphite">
-              {checked ? `The file holds the ${count.confirmed} confirmed ${count.confirmed === 1 ? "item" : "items"}. The ${count.open} open ${count.open === 1 ? "one is" : "ones are"} counted in it, and not listed.` : "Checking..."}
+              {checked ? `The file holds the ${count.confirmed} confirmed ${count.confirmed === 1 ? "item" : "items"}. ${count.open ? `The ${count.open} open ${count.open === 1 ? "one is" : "ones are"} counted in it, and not listed.` : "No item is open."}` : "Checking..."}
             </p>
             {count.confirmed ? (
               <div className="flex flex-wrap gap-2">

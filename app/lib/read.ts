@@ -25,8 +25,8 @@ export type Reading = {
   maybe: { kind: Kind; line: number; name: Span }[];
   /** Lines that look like an order to a program. Nothing in them is ever shown as certain. */
   orders: number[];
-  /** Words that M1 gave back and that do not stand in the line it named. Shown as a count, never as items. */
-  lost: { line: number | null; words: string }[];
+  /** Words that M1 gave back and that do not stand in the line it named. Never items. When they stand in another line, the page shows that place as "maybe". */
+  lost: { kind?: Kind; line: number | null; words: string }[];
 };
 
 // ---------- What M1 is asked ----------
@@ -199,7 +199,7 @@ export function readFirst(text: string, lines: Line[], reply: string, kinds: Kin
     // An answer without a usable label still points at real words. It stays, and it is unsure.
     const label = r.label === "warning" ? "warning" : (LABELS.find((l) => l === r.label) ?? "none");
     if (!kind || !line || !words) {
-      lost.push({ line: line?.n ?? null, words });
+      lost.push({ kind, line: line?.n ?? null, words });
       continue;
     }
     let all = places(text, line, words);
@@ -211,7 +211,7 @@ export function readFirst(text: string, lines: Line[], reply: string, kinds: Kin
       if (short.length) all = short;
     }
     if (!all.length) {
-      lost.push({ line: line.n, words });
+      lost.push({ kind, line: line.n, words });
       continue;
     }
     // The same words twice in one line: the place that has the item's first field nearest, and never the same place twice for the same field.

@@ -54,7 +54,7 @@ export function EditText({ note, draftKey, onSave, onClose }: { note: NoteView; 
           }
         />
       ) : null}
-      {error ? <ErrorNotice error={error} /> : null}
+      {error && !old ? <ErrorNotice error={error} /> : null}
       <div className="flex flex-wrap gap-2">
         <Button size="sm" disabled={busy || old || v.text === note.text} onClick={() => void save()}>
           {busy ? "Saving" : "Save the note"}

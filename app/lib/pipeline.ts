@@ -8,8 +8,8 @@ import { isDemoMode, RUN_TIMEOUT_MS } from "./config";
 import { refuse, sortItems } from "./decide";
 import { toAppError } from "./errors";
 import { codeFor, type Coded, extract } from "./extract";
-import { sameItem } from "./items";
-import { overlap } from "./place";
+import { lineAt, sameItem } from "./items";
+import { overlap, repeats } from "./place";
 import type { Ask, Reading } from "./read";
 import { savedAnswers } from "./samples";
 import { getNote, updateNote } from "./store";
@@ -112,12 +112,25 @@ export function finish(n: Note, out: (Omit<Reading, "items"> & { items: Coded[] 
   const fresh = out.items.filter((f) => !kept.some((k) => sameItem(k, f) || (k.kind === f.kind && overlap(k.name, f.name) && !f.fields.value))).map(
     (f): Item => ({ id: randomUUID(), rev: 1, from: "m1", kind: f.kind, name: f.name, fields: f.fields, label: f.label, ...(f.why ? { why: f.why } : {}), ...(f.check ? { check: f.check } : {}), ...(f.code ? { code: f.code } : {}) }),
   );
-  n.items = [...kept, ...fresh];
+  // Two readings of one note are not always the same. An item that an earlier one found never goes away without a word: it is unsure.
+  const missing = n.items
+    .filter((i) => !kept.includes(i) && ![...kept, ...fresh].some((x) => overlap(x.name, i.name)))
+    .map((i): Item => ({ ...i, rev: i.rev + 1, label: "unsure", why: "An earlier reading found this, and the newest one did not." }));
+  n.items = [...kept, ...missing, ...fresh];
   sortItems(n);
   const used = (s: Span) => n.items.some((i) => overlap(i.name, s));
   n.maybe = out.maybe.filter((m) => !used(m.name)).map(({ kind, name }) => ({ kind, name }));
+  // M1 named a wrong line. When its words stand somewhere else in the note, a person looks at that place.
+  let lost = 0;
+  for (const l of out.lost) {
+    const all = l.kind && l.words.trim().length > 1 ? repeats(n.text, l.words).filter((s) => lineAt(n.lines, s)) : [];
+    const name = all.find((s) => !used(s) && !n.maybe.some((m) => overlap(m.name, s)));
+    if (name) n.maybe.push({ kind: l.kind!, name });
+    else if (!all.length) lost++;
+  }
+  n.maybe.sort((a, b) => a.name.from - b.name.from);
   n.orders = out.orders;
-  n.lost = out.lost.length;
+  n.lost = lost;
   n.notChecked = out.notChecked.map((c) => (c.what === "medicines, the second look for names" ? { ...c, what: "medicines, in the second look for missed names" } : c));
   // All parts of the first reading failed: M1 has not read this note.
   if (out.notChecked.filter((c) => /^(medicines and allergies|labs and vitals|problems, symptoms and procedures)$/.test(c.what)).length < 3) {

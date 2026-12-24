@@ -7,17 +7,14 @@ import { LocalTime } from "@/components/LocalDay";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
-import { asAppError } from "@/lib/client";
 import { FIELD_NAME, fieldsOf, hasCodes, isUnsure, itemWords, KIND_NAME, LABEL_HELP, LABEL_NAME, lineAt, NO_CODE, questions, UNSURE } from "@/lib/items";
 import { type AppError, type CodeOption, type FieldName, type Item, LABELS, type NoteView } from "@/lib/types";
 import { ItemForm } from "./ItemForm";
 import { TINT } from "./kinds";
 
-type Props = { note: NoteView; item: Item; checked: boolean; selected: boolean; userId: string; onSelect: () => void; onShow: () => void; send: (body: Record<string, unknown>) => Promise<unknown> };
+type Props = { note: NoteView; item: Item; checked: boolean; selected: boolean; userId: string; onSelect: () => void; onShow: () => void; send: (body: Record<string, unknown>) => Promise<unknown>; busy: string; error?: AppError; act: (name: string, body: Record<string, unknown>) => void };
 
-export function ItemCard({ note, item: i, checked, selected, userId, onSelect, onShow, send }: Props) {
-  const [busy, setBusy] = useState("");
-  const [error, setError] = useState<AppError>();
+export function ItemCard({ note, item: i, checked, selected, userId, onSelect, onShow, send, busy, error, act }: Props) {
   const [correcting, setCorrecting] = useState(false);
   // What the person picked, for this version of the item only.
   const [pick, setPick] = useState<{ rev: number; label?: string; code?: string }>({ rev: i.rev });
@@ -28,19 +25,6 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
   const fields = fieldsOf(note.text, i);
   const line = lineAt(note.lines, i.name);
   const open = !i.confirmed && !i.removed;
-
-  async function act(name: string, body: Record<string, unknown>) {
-    if (busy) return;
-    setBusy(name);
-    setError(undefined);
-    try {
-      await send({ ...body, rev: i.rev });
-    } catch (err) {
-      setError(asAppError(err));
-    } finally {
-      setBusy("");
-    }
-  }
 
   return (
     <li id={`item-${i.id}`} tabIndex={-1} className={`scroll-mt-24 rounded-[16px] border bg-paper p-4 ${selected ? "border-ink outline-2 outline-ink" : "border-fog"}`} onClick={selected ? undefined : onSelect}>
@@ -90,7 +74,7 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
                 "Checking..."
               )}
             </p>
-            {i.confirmed.code ? <CodeText o={i.confirmed.code} /> : <p className="text-graphite">{hasCodes(i.kind) ? "No code" : "This kind gets no code in this kit"}</p>}
+            {i.confirmed.code ? <CodeText o={i.confirmed.code} /> : <p className="text-graphite">{hasCodes(i.kind) ? "No code" : "No code for this kind"}</p>}
           </div>
         ) : null}
         {i.removed ? (
@@ -115,7 +99,7 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
                 {mine.label ? <p className="text-[12px] text-graphite">{LABEL_HELP[mine.label as keyof typeof LABEL_HELP]}</p> : null}
               </fieldset>
             ) : null}
-            {hasCodes(i.kind) ? <Codes item={i} disabled={!note.canEdit} value={code} set={(c) => setPick({ ...mine, code: c })} /> : <p className="text-[13px] text-graphite">No code: ICD-10, CPT and SNOMED are not part of this kit.</p>}
+            {hasCodes(i.kind) ? <Codes item={i} disabled={!note.canEdit} value={code} set={(c) => setPick({ ...mine, code: c })} /> : null}
           </>
         ) : null}
 
@@ -133,23 +117,23 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
           <div className="flex flex-wrap gap-2">
             {open ? (
               <>
-                <Button size="sm" disabled={Boolean(busy) || (unsure && !mine.label) || (hasCodes(i.kind) && !code)} onClick={() => void act("confirm", { do: "confirm", ...(unsure ? { label: mine.label } : {}), code: hasCodes(i.kind) ? code : "none" })}>
+                <Button size="sm" disabled={Boolean(busy) || (unsure && !mine.label) || (hasCodes(i.kind) && !code)} onClick={() => act("confirm", { do: "confirm", ...(unsure ? { label: mine.label } : {}), code: hasCodes(i.kind) ? code : "none" })}>
                   {busy === "confirm" ? "Saving" : "Confirm"}
                 </Button>
                 <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => setCorrecting(true)}>
                   Correct
                 </Button>
-                <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => void act("remove", { do: "remove" })}>
+                <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => act("remove", { do: "remove" })}>
                   {busy === "remove" ? "Saving" : "Remove"}
                 </Button>
                 {hasCodes(i.kind) && (!i.code || i.code.state === "failed") ? (
-                  <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => void act("codes", { do: "codes" })}>
+                  <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => act("codes", { do: "codes" })}>
                     {busy === "codes" ? "Asking" : "Ask the code list again"}
                   </Button>
                 ) : null}
               </>
             ) : (
-              <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => void act("back", { do: "back" })}>
+              <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => act("back", { do: "back" })}>
                 {busy ? "Saving" : i.confirmed ? "Take the confirmation back" : "Put back"}
               </Button>
             )}
@@ -183,18 +167,33 @@ function Codes({ item: i, value, set, disabled }: { item: Item; value?: string; 
   const a = i.code;
   const none = !a || a.state === "none" || a.state === "failed";
   const title = !a || a.state === "failed" ? "Codes not checked: the list did not answer" : a.state === "none" ? NO_CODE : a.state === "one" ? "Suggested code" : a.state === "choose" ? "More than one code fits. Choose" : "No exact name found. These names are only similar";
+  // A long list of products with one strength is folded, and its length is told.
+  const first = a?.options.length === 5 ? a.options : (a?.options.slice(0, 4) ?? []);
+  const more = a?.options.slice(first.length) ?? [];
+  const choice = (id: string, o?: CodeOption) => (
+    <label key={id} className={`flex cursor-pointer gap-2 rounded-[8px] border p-2.5 has-focus-visible:outline-2 has-focus-visible:outline-ink ${value === id ? "border-ink bg-cream" : "border-fog"}`}>
+      <input type="radio" name={`code-${i.id}`} className="mt-1 h-4 w-4 shrink-0 accent-ink" checked={value === id} onChange={() => set(id)} />
+      {o ? <CodeText o={o} /> : <span className="text-[14px]">No code</span>}
+    </label>
+  );
   return (
     <fieldset disabled={disabled} className="flex flex-col gap-1.5">
       <legend className="mb-1.5 text-[13px] font-medium">{title}</legend>
       {a?.why ? <p className="text-[13px] text-graphite">{a.why}</p> : null}
-      {none
-        ? null
-        : [...a.options.map((o) => ({ id: o.code, o })), { id: "none", o: undefined }].map(({ id, o }) => (
-            <label key={id} className={`flex cursor-pointer gap-2 rounded-[8px] border p-2.5 has-focus-visible:outline-2 has-focus-visible:outline-ink ${value === id ? "border-ink bg-cream" : "border-fog"}`}>
-              <input type="radio" name={`code-${i.id}`} className="mt-1 h-4 w-4 shrink-0 accent-ink" checked={value === id} onChange={() => set(id)} />
-              {o ? <CodeText o={o} /> : <span className="text-[14px]">No code</span>}
-            </label>
-          ))}
+      {none ? null : (
+        <>
+          {first.map((o) => choice(o.code, o))}
+          {more.length ? (
+            <details open={more.some((o) => o.code === value) || undefined}>
+              <summary className="cursor-pointer py-1 text-[13px] underline-offset-4 hover:underline">
+                {more.length} more {more.length === 1 ? "code" : "codes"}
+              </summary>
+              <div className="mt-1.5 flex flex-col gap-1.5">{more.map((o) => choice(o.code, o))}</div>
+            </details>
+          ) : null}
+          {choice("none")}
+        </>
+      )}
     </fieldset>
   );
 }

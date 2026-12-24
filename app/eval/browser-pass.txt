@@ -1,0 +1,82 @@
+Browser pass on the production build, December 24, 2026, demo mode, Chromium. Run three scripts, all output lines:
+
+ok   export before: nothing listed, 28 counted
+ok   no download link before
+ok   confirm
+ok   click a mark goes to its card
+ok   and back to the note
+ok   a confirmed mark opens the confirmed part
+ok   words not in the note are refused, typed text stays
+ok   correct a label
+ok   removed: mark is gone
+ok   put back
+ok   selected with the mouse
+ok   added in place
+ok   over two lines: told
+ok   a tag is never part of the words
+ok   bulk confirm took only items without a question
+ok   the JSON file
+ok   the CSV file
+ok   after a reload the same
+ok   unsure: Confirm is off until a label is chosen
+ok   unsure item with a chosen label
+ok   login by keyboard
+ok   to Add a note
+ok   to the samples
+ok   to the button
+ok   to a mark
+ok   Enter goes to its card
+ok   to Confirm
+ok   focus goes to the next card
+ok   back to the note by keyboard
+ok   on the mark
+ok   to the labels
+ok   to a code
+ok   to Confirm (unsure)
+ok   same card
+ok   confirmed by keyboard
+ok   to Add an item
+ok   focus is in the form
+ok   to Add the item
+ok   375 px, home: no sideways scroll
+ok   375 px, new: no sideways scroll
+ok   375 px, dev: no sideways scroll
+ok   375 px, note: no sideways scroll
+ok   tap goes to the card
+ok   empty note
+ok   too long
+ok   file scan.pdf
+ok   file latin.txt
+ok   file empty.txt
+ok   file big.txt
+ok   M1 could not read it: not checked, never 'nothing found'
+ok   ask again: fails the same way, no lock
+ok   typed text is kept over a page change
+ok   three added by hand
+ok   three exported
+ok   changed line: its confirmation is gone, others stay
+ok   changed line is marked
+ok   and the item is unsure
+ok   other person sees the newest
+ok   stale decision is refused, with the name
+ok   no answer: confirmed is not shown as final
+ok   recovers
+ok   two people change the text: told, text kept
+ok   start again has the newest
+ok   failed save: form and choice stay
+ok   also after a reload
+ok   slow save: says Saving
+ok   slow save goes through
+ok   hanging save: the page still works
+ok   hanging save: given up, button is back
+ok   Back shows the newest
+ok   Forward too
+ok   reader: no decision buttons
+ok   reader can export
+ok   reader is refused by the server
+ok   reader cannot open Add a note
+ok   nor People
+ok   admin sees People
+ok   without a login: the login page, and then back
+ok   back to the note after login
+ok   deleted: the other page says so

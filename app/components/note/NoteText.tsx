@@ -131,7 +131,7 @@ function LineText({ text, line, items, checked, selected, onSelect }: { text: st
     out.push(
       <span key={`m${m.at.from}`} data-mark>
         {m.items.map((i, k) => (
-          <Mark key={i.id} item={i} checked={checked} selected={selected === i.id} onSelect={() => onSelect(i.id)}>
+          <Mark key={i.id} item={i} value={m.items.length > 1 && i.fields.value ? wordsAt(text, i.fields.value) : ""} checked={checked} selected={selected === i.id} onSelect={() => onSelect(i.id)}>
             {k === 0 ? <span data-from={m.at.from}>{text.slice(m.at.from, m.at.to)}</span> : null}
           </Mark>
         ))}
@@ -143,7 +143,7 @@ function LineText({ text, line, items, checked, selected, onSelect }: { text: st
   return out;
 }
 
-function Mark({ item: i, checked, selected, onSelect, children }: { item: Item; checked: boolean; selected: boolean; onSelect: () => void; children: React.ReactNode }) {
+function Mark({ item: i, value, checked, selected, onSelect, children }: { item: Item; value: string; checked: boolean; selected: boolean; onSelect: () => void; children: React.ReactNode }) {
   const label = isUnsure(i) ? "unsure" : i.label === "present" ? "" : LABEL_NAME[i.label].toLowerCase();
   const state = i.confirmed ? (checked ? "confirmed" : "checking...") : "";
   return (
@@ -158,11 +158,11 @@ function Mark({ item: i, checked, selected, onSelect, children }: { item: Item; 
         e.preventDefault();
         onSelect();
       }}
-      className={`scroll-mt-24 cursor-pointer rounded-[4px] box-decoration-clone px-1 py-0.5 ${TINT[i.kind]} ${selected ? "outline-3 outline-offset-1 outline-ink" : isUnsure(i) && isOpen(i) ? "outline-2 outline-offset-1 outline-ink outline-dashed" : ""}`}
+      className={`scroll-mt-24 mx-0.5 cursor-pointer rounded-[4px] box-decoration-clone px-1 py-0.5 ${TINT[i.kind]} ${selected ? "outline-3 outline-offset-1 outline-ink" : isUnsure(i) && isOpen(i) ? "outline-2 outline-offset-1 outline-ink outline-dashed" : ""}`}
     >
       {children}
       <span className="ml-1 text-[11px] font-medium whitespace-nowrap select-none">
-        {[KIND_TAG[i.kind], label, state].filter(Boolean).join(", ")}
+        {[`${KIND_TAG[i.kind]}${value ? ` ${value}` : ""}`, label, state].filter(Boolean).join(", ")}
       </span>
     </mark>
   );

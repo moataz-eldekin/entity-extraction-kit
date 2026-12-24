@@ -143,7 +143,11 @@ async function main() {
   confirm(n, "pain", saw(n, "pain"), moreau);
   correct(n, "cancer", saw(n, "cancer", { kind: "problem", label: "past", line: 4, words: "breast cancer" }), undefined, moreau);
   finish(n, out([found("chest pain", "present"), found("breast cancer", "present"), found("asthma", "past")]));
-  same("what people decided stays, the rest is new", n.items.map((i) => [n.text.slice(i.name.from, i.name.to), i.label, Boolean(i.confirmed)]), [["chest pain", "denied", true], ["breast cancer", "past", false], ["asthma", "past", false]]);
+  same("what people decided stays, the rest is new", n.items.filter((i) => i.id !== "met" && i.id !== "a1c").map((i) => [n.text.slice(i.name.from, i.name.to), i.label, Boolean(i.confirmed)]), [["chest pain", "denied", true], ["breast cancer", "past", false], ["asthma", "past", false]]);
+  same("nothing that an earlier reading found goes away without a word", (finish((n = makeNote()), out([found("asthma", "past")])), n.items.map((i) => [i.id === "met" || i.id === "a1c" ? i.id : n.text.slice(i.name.from, i.name.to), i.label])), [["met", "unsure"], ["chest pain", "unsure"], ["a1c", "unsure"], ["breast cancer", "unsure"], ["asthma", "past"]]);
+  n = makeNote({ items: [] });
+  finish(n, { ...out([]), lost: [{ kind: "lab", line: 1, words: "A1c" }, { kind: "problem", line: 2, words: "stroke" }] });
+  same("a wrong line: the words are offered where they stand, and other words are counted", [n.maybe.map((m) => n.text.slice(m.name.from, m.name.to)), n.lost], [["A1c"], 1]);
   n = makeNote({ items: [], readAt: undefined });
   const parts = ["medicines and allergies", "labs and vitals", "problems, symptoms and procedures"].map((what) => ({ what, why: "down" }));
   finish(n, out([], parts));
