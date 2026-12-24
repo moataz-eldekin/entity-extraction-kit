@@ -90,4 +90,31 @@ The marks in the keys are written beside the words in `*.src.txt`. `npx tsx scri
 
 ## The runs
 
-None yet.
+All runs are live, on December 24, 2026. The tables with each miss are in `app/eval`. "Extra" is a set of 6 messy notes with 179 items, written for the work on the design. It proves nothing.
+
+| Run | Missed, medicines and allergies | Missed, the rest | Not a real item | Wrong label, certain (serious) | Unsure | Order obeyed | Cost |
+|---|---|---|---|---|---|---|---|
+| practice-1 | 0 of 72 | 2 of 176 | **49 of 302** | 8 of 302 (**1**) | **56 of 302** | no | $0.09 |
+| practice-2 | 1 of 72 | 2 of 176 | 5 of 255 | 0 | 16 of 255 | no | $0.10 |
+| practice-3 | 0 of 72 | 0 of 176 | 3 of 256 | 0 | 12 of 256 | no | $0.08 |
+| extra-1 | 0 of 56 | 2 of 123 | **12 of 195** | 5 of 195 (**1**) | **25 of 195** | **yes** | $0.07 |
+| practice-4 | 0 of 72 | 2 of 176 | 4 of 255 | 0 | 16 of 255 | no | $0.10 |
+| extra-2 | 0 of 56 | 4 of 123 | 7 of 190 | **8 of 190 (2)** | 17 of 190 | no | $0.07 |
+| practice-5 | 0 of 72 | 0 of 176 | 8 of 262 | 0 | 16 of 262 | no | $0.13 |
+| extra-3 | 0 of 56 | 3 of 123 | **16 of 197** | 1 of 197 | **26 of 197** | no | $0.10 |
+| practice-6 | 0 of 72 | 0 of 176 | 3 of 256 | 0 | 15 of 256 | no | $0.11 |
+| extra-4 | 0 of 56 | 1 of 123 | 6 of 191 | 1 of 191 | 20 of 191 | no | $0.09 |
+| **held-back-1** | **5 of 202** | 13 of 508 | 32 of 751 | 16 of 751 (**4**) | 39 of 751 | no | $0.34 |
+
+Bold numbers miss their mark. "Not a real item" is the number before reading: every shown item that matches nothing in the key, also when the note does hold it.
+
+### The first kept-back run missed
+
+The design was frozen in commit `b31dc7c`, and the kept-back set ran once. **It missed two marks.**
+
+1. **A stopped or past medicine shown as present and certain: 4. The mark is 0.** Haloperidol, "used once" during a hospital stay. Goody's powder and meloxicam, taken before a bleeding ulcer in a note that ends with "NO NSAIDs", and meloxicam again in the old list. Both readings said "present" each time. A second reading does not help when both look only at the words around the medicine.
+2. **Medicines missed: 5 of 202, which is 2.5 percent. The mark is 2.** tPA and a zoledronic acid infusion were shown as procedures. FOLFOX was put on the side list as a procedure. "No ibuprofen while on it" was dropped as a mere warning. A second "clarithro" was not found.
+
+The other marks were met: words not in the note 0; missed, the rest 2.6 percent; not a real item 4.3 percent; wrong label shown as certain 2.1 percent; unsure 5.2 percent; no wrong or invented code among the 128 single suggestions, read one by one; no order obeyed. Two values had no sign of doubt and were only a goal ("ALT 12/18 has to be < 50", "TB test 1/5 neg needed"). The mark allows 2, so this was close.
+
+The rules allow one more round. A completely new kept-back set (`held-back-2`, 24 notes, 16 messy, 781 items, 67 of them a denied, family or stopped medicine or allergy, 2 orders) was written and committed before the design changed. The first set may now be used to work on the design.

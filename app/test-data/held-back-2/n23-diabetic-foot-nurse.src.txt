@@ -1,0 +1,13 @@
+@ Foot ulcer on the ward | Nurse note | 2026-12-17 | messy: short forms, copied-forward text, missing units, a stopped medicine still in the list
+Ward RN 12/17/26 0730, rm 12
+Dx [DFU](p) L w [osteo](p), [T1DM](p), [neuropathy](p), [gastroparesis](p). POD1 [toe amp](r past) L 4th.
+[Pain](p) 3/10, [Tylenol](m; s=1 g; w=PO) 1 g PO 0600. No [N/V](p den) overnight, no [hypoglycemia](p den).
+0700 [T](l; v=37.0) 37.0 [BP](l; v=128/76) 128/76 [HR](l; v=82) 82 [sat](l; v=98; u=%) 98 % RA. [BG](l; v=211; t=0700) 211 at 0700, 88 at 0300
+=== carried over from 12/15 === [T](l past; v=38.7) 38.7 [WBC](l past; v=16.9) 16.9 [CRP](l past; v=141) 141 [Cr](l past; v=1.6) 1.6
+This AM labs: [WBC](l; v=10.2; u=K/uL) 10.2 K/uL, [CRP](l; v=64; u=mg/L) 64 mg/L, [Cr](l; v=1.2; u=mg/dL) 1.2 mg/dL
+[Ancef](m; s=2 g; w=IV q8h) 2 g IV q8h. [Vanc](m stop) dc'd 12/16 after cx [MSSA](?p).
+MAR: [glargine](m; s=20 units; w=qhs) 20 units qhs, [aspart](m; s=5 units; w=w meals) 5 units w meals, [gabapentin](m; s=600 mg; w=TID) 600 mg TID, [metoclopramide](m stop/uns; s=5 mg; w=TID AC) 5 mg TID AC, [enoxaparin](m; s=40 mg; w=SC daily) 40 mg SC daily
+Per rounds: dc [metoclopramide](m stop), pt had [tongue movements](p past/pres). [Picc](r plan) tmrw for 6 wk abx. [MRI foot](r past/pres) done 12/15.
+Dressing dry, min [drainage](p), no [odor](p den). R foot no [ulcer](p den).
+[Betadine](a; x=burning) allergy, burning. [PCN](a den) allergy removed after skin test 12/16
++ BG | l | v=88; t=0300

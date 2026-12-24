@@ -1,0 +1,17 @@
+@ Belly pain in the emergency room | Emergency visit | 2026-12-12 | clean
+Emergency visit 12/12/2026
+52 year old man with [upper belly pain](p) going to the back since last night, with [nausea](p) and [vomiting](p). He denies [fever](p den), [black stools](p den), [chest pain](p den) and [jaundice](p den).
+Medical history: [high triglycerides](p), [type 2 diabetes](p), [gout](p). [Appendectomy](r past) in 1990.
+Medicines at home: [fenofibrate](m; s=145 mg; w=daily) 145 mg daily, [metformin](m; s=850 mg; w=twice a day) 850 mg twice a day, [allopurinol](m; s=100 mg; w=daily) 100 mg daily. He stopped [insulin glargine](m stop) by himself two months ago.
+Allergies: [lisinopril](a; x=cough) (cough), [shellfish](a; x=hives) (hives)
+His brother had [pancreatitis](p fam).
+
+[Temperature](l; v=37.6; u=C) 37.6 C, [pulse](l; v=108) 108, [blood pressure](l; v=142/86) 142/86, [oxygen saturation](l; v=97; u=%) 97%
+Upper belly [tenderness](p), no [rebound](p den).
+
+[Lipase](l; v=1840; u=U/L) 1840 U/L, [triglycerides](l; v=2210; u=mg/dL) 2210 mg/dL, [glucose](l; v=318; u=mg/dL) 318 mg/dL, [calcium](l; v=8.1; u=mg/dL) 8.1 mg/dL, [white blood cells](l; v=14.9; u=K/uL) 14.9 K/uL
+[CT abdomen](r): [swollen pancreas](p), no [necrosis](p den), no [gallstones](p den).
+
+Given: [morphine](m; s=4 mg; w=IV) 4 mg IV, [ondansetron](m; s=4 mg; w=IV) 4 mg IV, fluids. An [insulin](m; w=drip) drip was started.
+Assessment: [acute pancreatitis](p) from [high triglycerides](p). [Infection](?p) not likely.
+Plan: admit. Hold [metformin](m stop). [Triglycerides](l plan) again in 12 hours. [Ultrasound of the gallbladder](r plan) tomorrow.

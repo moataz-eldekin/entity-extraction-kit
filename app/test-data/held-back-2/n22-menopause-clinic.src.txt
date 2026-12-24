@@ -1,0 +1,19 @@
+@ Hot flashes and bones | Clinic note | 2026-12-11 | clean
+Clinic visit, December 11, 2026
+56 year old woman with [hot flashes](p) and [poor sleep](p) for one year. Last period at 54. No [bleeding](p den) since then. No [breast lump](p den), no [leg swelling](p den).
+Past: [endometriosis](p past/pres), [wrist fracture](p past) in 2023, [tubal ligation](r past) in 2004.
+Medicines: [calcium](m; s=600 mg; w=twice a day) 600 mg twice a day, [losartan](m; s=25 mg; w=daily) 25 mg daily for [hypertension](p), [black cohosh](m; w=daily) daily. She took [raloxifene](m past/stop) for three months in 2024 and stopped because of [leg cramps](p past).
+Allergies: [nitrofurantoin](a; x=fever) (fever), [nickel](a; x=rash) (rash)
+Her mother had a [hip fracture](p fam) and [osteoporosis](p fam). Her aunt had [breast cancer](p fam).
+
+[Blood pressure](l; v=132/84) 132/84, [heart rate](l; v=74) 74, [height](l; v=161; u=cm) 161 cm, [weight](l; v=64; u=kg) 64 kg
+[Vitamin D](l; v=19; u=ng/mL) 19 ng/mL (low), [calcium](l; v=9.6; u=mg/dL) 9.6 mg/dL, [TSH](l; v=2.0; u=mIU/L) 2.0 mIU/L, [creatinine](l; v=0.7; u=mg/dL) 0.7 mg/dL
+[DEXA](r past/pres) on December 1: [osteoporosis](p) of the spine.
+[Mammogram](r past) in August was normal.
+
+Plan
+1. Start [alendronate](m plan; s=70 mg; w=once a week) 70 mg once a week.
+2. Start [estradiol patch](m plan; s=0.05 mg; w=twice a week) 0.05 mg twice a week with [progesterone](m plan; s=100 mg; w=at night) 100 mg at night.
+3. Stop [black cohosh](m stop).
+4. [Vitamin D](m plan; s=1000 units; w=daily) 1000 units daily. Repeat the [level](?l plan) in 3 months.
+5. Next [DEXA](r plan) in 2028.

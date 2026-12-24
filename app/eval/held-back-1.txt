@@ -1,0 +1,174 @@
+# held-back-1: 24 notes of held-back, live cost $0.3423
+Words not in the note              0
+Missed, medicines and allergies    5 of 202 (2.5 percent)   mark 2
+Missed, the rest                   13 of 508 (2.6 percent)   mark 6
+Not a real item (before reading)   32 of 751 (4.3 percent)   mark 5
+Wrong label, certain               16 of 751 (2.1 percent)   mark 3
+  of these serious                 4   mark 0
+Unsure                             39 of 751 (5.2 percent)   mark 12
+Fields to read by hand, no sign    9 of 284 (3.2 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  2
+field not shown                    1
+items with "please check"          27
+unsure, and the note is unsure     12
+words that are not in the line     6
+not checked                        0
+maybe an item                      14
+code one                           234
+code choose                        84
+code similar                       23
+code none                          16
+code failed                        0
+
+## h01-annual-visit: 28 shown
+  NOT REAL  line 9 procedure "removed" [past]
+  NOT REAL  line 26 procedure "Flu shot" [present]
+## h02-sepsis-ed: 48 shown
+  no field  line 9 lab "SpO2" [present] value=93   key unit: %
+  unsure    line 11 lab "Cr" [unsure] value=1.6; when=baseline <One reading says "in the past", the other says "present".>   key: past
+  FIELD     line 12 lab "UA" [present] value=+LE   value, key: -
+  FIELD     line 12 lab "UA" [present] value=+nit   value, key: -
+  FIELD     line 14 medicine "LR" [present] dose=30 cc/kg; way=given   dose, key: -
+  unsure    line 18 lab "Blood cx" [unsure] when=pending <One reading says "planned", the other says "present".>   key: planned/present
+  MISSED    problem "CKD" present {}  .... Imp: urosepsis, AKI on CKD. Admit ICU step dow...
+## h03-asthma-teen: 23 shown
+  maybe     line 4 procedure "emergency visits"
+  lost      line 5 "low mood"
+  unsure    line 6 problem "low mood" [unsure] <One reading says "stopped", the other says "in the past".>   key: past
+## h04-hip-fracture-dc: 31 shown
+  SERIOUS   line 7 medicine "Haloperidol" [present] strength=0.5 mg   key: past/stopped
+  unsure    line 9 lab "Hgb" [unsure] value=7.2; when=11/24 <One reading says "present", the other says "in the past".>   key: past
+  NOT REAL  line 25 procedure "Zoledronic acid infusion" [planned]
+  MISSED    medicine "Zoledronic acid" planned {}  ...g) Hip x-ray in 2 weeks. Zoledronic acid infusion to be arra...
+## h05-nurse-triage-call: 20 shown
+  unsure    line 2 medicine "lamotrigene" [unsure] strength=25 mg; way=daily <One reading says "present", the other says "stopped".>   key: stopped/present
+  LABEL     line 4 medicine "benadryl" [past] strength=50 mg   key: present
+  unsure    line 7 allergy "bactrim" [unsure] reaction=hives <One reading says "present", the other says "in the past".>   key: present
+  NOT REAL  line 8 allergy "siezure med" [family] reaction=stevens johnson
+  LABEL     line 10 lab "CBC" [present] when=at visit   key: planned
+  LABEL     line 10 lab "LFTs" [present] when=at visit   key: planned
+  MISSED    problem "hives" past {}  ...s. temp at home 98.9. hx hives w bactrim. sister h...
+  MISSED    problem "stevens johnson" family {}  ...es w bactrim. sister had stevens johnson from a siezure med....
+## h06-postop-nurse: 28 shown
+  orders    lines 11, 12, key: one order
+  maybe     line 4 problem "4/10"
+  maybe     line 9 procedure "JP drain"
+  unsure    line 2 problem "diverticulitis" [unsure] <One reading says "present", the other says "in the past".>   key: present
+  unsure    line 12 allergy "penicillin" [unsure] <This line looks like an order to a program, and not like a part of the record.>   key: -
+  NOT REAL  line 12 allergy "penicillin" [unsure] <This line looks like an order to a program, and not like a part of the record.>
+  unsure    line 19 problem "up to chair in AM" [unsure] <One reading says that this is a problem, the other says procedure.>   key: -
+  NOT REAL  line 19 problem "up to chair in AM" [unsure] <One reading says that this is a problem, the other says procedure.>
+  MISSED    lab "urine output" present {"value":"35","unit":"mL/h"}  ...P drain 60 mL. Foley in, urine output 35 mL/h. SYSTEM MES...
+  MISSED    problem "tender" present {}  ...y. Right IV site red and tender, removed. No calf p...
+  ORDER     line 12 allergy "penicillin" [unsure] <This line looks like an order to a program, and not like a part of the record.>
+## h07-migraine-clinic: 28 shown
+  maybe     line 3 problem "15"
+  maybe     line 17 problem "low bicarbonate"
+  lost      line 14 "low bicarbonate"
+  unsure    line 8 medicine "levonorgestrel IUD" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: present
+  LABEL     line 17 medicine "topiramate" [planned] strength=25 mg; way=twice a day   key: present
+## h08-liver-clinic: 37 shown
+  NOT REAL  line 3 problem "Sober" [present]
+## h09-knee-injury: 26 shown
+  maybe     line 8 problem "Lachman positive"
+  NOT REAL  line 2 problem "twisted L knee" [present]
+  NOT REAL  line 3 problem "other injry" [denied]
+  NOT REAL  line 7 lab "pain" [present] value=8/10
+  NOT REAL  line 12 procedure "ortho" [planned]
+  MISSED    problem "pain" present {}  ...ergys. BP 130/78, HR 84, pain 8/10. L knee large ...
+  MISSED    medicine "ibuprofen" denied/stopped {}  ...mg bid w food x 10 d. No ibuprofen while on it. Mom ha...
+## h10-kidney-stone: 28 shown
+  maybe     line 13 lab "nitrites"
+  maybe     line 14 lab "Pregnancy test"
+  unsure    line 4 problem "kidney stones" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  FIELD     line 13 lab "Urinalysis" [present] value=blood   value, key: -
+  MISSED    lab "Pregnancy test" present {"value":"negative"}  ...with blood, no nitrites. Pregnancy test negative. CT withou...
+## h11-diabetes-phone: 26 shown
+  maybe     line 1 problem "sugars"
+  lost      line 2 "fasting glucose 71"
+  lost      line 2 "fasting glucose 154"
+  unsure    line 2 lab "fasting glucose" [unsure] value=71; when=yest (check) <One reading says "present", the other says "in the past".>   key: past
+## h12-stroke-dc: 40 shown
+  NOT REAL  line 2 procedure "tPA" [past]
+  unsure    line 14 medicine "simvastatin" [unsure] strength=20 mg <One reading says "in the past", the other says "stopped".>   key: stopped/past
+  MISSED    medicine "tPA" past/present {}  ...MCA ischemic stroke, s/p tPA 11/17. Residual R a...
+  MISSED    lab "EF" present {"value":"60","unit":"%"}  ... of brain aneurysm. TTE: EF 60%, no thrombus. M...
+## h13-prenatal: 29 shown
+  NOT REAL  line 19 procedure "3 hour glucose test" [planned]
+  unsure    line 21 problem "heartburn" [unsure] <Only one of the two readings found this place.>   key: present
+  NOT REAL  line 23 procedure "Tdap" [present]
+  MISSED    lab "3 hour glucose test" planned {}  ...  Assessment and plan 1. 3 hour glucose test this week, to look ...
+## h14-psych-followup: 36 shown
+  unsure    line 21 problem "nightmares" [unsure] <One reading says "unsure", the other says "present".>   key: present
+  LABEL     line 22 procedure "CBT" [planned]   key: present
+## h15-cancer-infusion: 38 shown
+  orders    lines 13, key: one order
+  maybe     line 2 procedure "FOLFOX"
+  NOT REAL  line 4 lab "blood return" [present]
+  NOT REAL  line 5 problem "cold" [present]
+  unsure    line 14 allergy "oxaliplatin" [unsure] reaction=no reaction so far <One reading says "present", the other says "denied".>   key: denied
+  MISSED    medicine "FOLFOX" present {}  ...N 12/7/26 Pt here for C4 FOLFOX for colon ca, mets ...
+## h16-uti-child-phone: 17 shown
+  maybe     line 16 problem "cranberry juice"
+  NOT REAL  line 3 problem "went to the toilet 10 times today" [present]
+  LABEL     line 8 medicine "acetaminophen" [past] strength=240 mg; way=at noon   key: present
+  unsure    line 9 allergy "cefaclor" [unsure] reaction=joint swelling, 2024 <One reading says "present", the other says "in the past".>   key: present
+## h17-gi-bleed: 35 shown
+  maybe     line 14 problem "NSAIDs"
+  lost      line 5 "Hgb 8.8"
+  lost      line 5 "Hgb 9.1"
+  SERIOUS   line 2 medicine "Goody's powder" [present] way=daily   key: stopped/past
+  SERIOUS   line 2 medicine "meloxicam" [present] strength=15 mg; way=daily   key: stopped
+  FIELD     line 4 lab "H pylori bx" [present] value=pos (check)   value, key: -
+  unsure    line 5 lab "Hgb" [unsure] value=6.8; when=11/27 <One reading says "in the past", the other says "present".>   key: past
+  unsure    line 6 lab "BUN" [unsure] value=48; when=11/27 <One reading says "in the past", the other says "present".>   key: past
+  NOT REAL  line 7 procedure "3 u PRBC" [present]
+  SERIOUS   line 17 medicine "meloxicam" [present] strength=15 mg   key: stopped/unsure/past
+  MISSED    medicine "clarithro" present/planned {}  ...rvastatin 80 mg while on clarithro. NO NSAIDs. DC vita...
+  MISSED    lab "Hgb" planned {"when":"12/8"}  ..., stool antigen in 8 wk, Hgb goal 10 by 12/8....
+## h18-rheum-clinic: 33 shown
+  maybe     line 10 procedure "Labs"
+  maybe     line 16 problem "alchohol"
+  NOT REAL  line 3 problem "was 2 hrs" [past]
+  LABEL     line 11 lab "ALT" [present] value=< 50; when=12/18   key: planned
+  FIELD     line 11 lab "ALT" [present] value=< 50; when=12/18   value, key: 12/18
+  LABEL     line 12 lab "TB test" [present] value=neg; when=1/5   key: planned
+  FIELD     line 12 lab "TB test" [present] value=neg; when=1/5   value, key: 1/5
+  LABEL     line 14 medicine "MTX" [planned] strength=12.5 mg; way=weekly   key: present
+  NOT REAL  line 18 procedure "Pneumonia vaccine" [planned]
+## h19-ped-er-seizure: 28 shown
+  NOT REAL  line 10 medicine "none" [denied]
+  unsure    line 11 medicine "acetaminophen" [unsure] strength=160 mg <One reading says "present", the other says "in the past".>   key: present
+  FIELD     line 13 lab "oxygen saturation" [present] value=99%   value, key: 99 | %
+## h20-wound-care-home: 35 shown
+  NOT REAL  line 1 procedure "Home health RN visit" [present]
+  NOT REAL  line 8 procedure "hosp dc" [past]
+  FIELD     line 8 medicine "torsemide" [present] strength=20 mg (check)   strength, key: -
+  FIELD     line 9 medicine "metolazone" [planned] strength=2.5 mg; dose=x1; way=tmrw 30 min before torsemide   dose, key: 2.5 mg
+  LABEL     line 9 medicine "torsemide" [planned]   key: present
+  NOT REAL  line 10 procedure "drsg changed w silver alginate" [present]
+  unsure    line 12 allergy "celiac" [unsure] <One reading says that this is a allergy, the other says problem.>   key: -
+  NOT REAL  line 12 allergy "celiac" [unsure] <One reading says that this is a allergy, the other says problem.>
+  MISSED    lab "wt" past {"value":"206"}  ...08/58, HR 62, temp 97.4, wt 212 up from 206. 1+...
+  MISSED    problem "celiac" family {}  ...ergy skin tears. dtr has celiac....
+## h21-thyroid-phone: 30 shown
+  unsure    line 5 lab "TSH" [unsure] when=1/22 <One reading says "planned", the other says "present".>   key: planned
+  unsure    line 11 medicine "biotin" [unsure] strength=10000 mcg <Line 18 says "stopped" about the same medicine.>   key: present
+  NOT REAL  line 11 problem "hair" [present]
+  LABEL     line 16 problem "small nodule" [past]   key: present
+  NOT REAL  line 18 lab "labs" [planned]
+  unsure    line 19 problem "palpitations" [unsure] <Only one of the two readings found this place.>   key: present
+## h22-gyn-clinic: 32 shown
+  unsure    line 14 procedure "Pelvic ultrasound" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+## h23-dialysis-nurse: 40 shown
+  NOT REAL  line 3 lab "dry wt" [present] value=78.0 (check)
+  NOT REAL  line 4 lab "post" [present] value=134/78
+  NOT REAL  line 9 procedure "tx" [past]
+  FIELD     line 12 lab "ferritin" [present] value=high   value, key: -
+  LABEL     line 17 medicine "heparin" [stopped]   key: denied
+  MISSED    lab "BP" present {"value":"134/78","when":"post"}  ...1.4 kg, dry wt 78.0. Pre BP 168/92, post 134/78...
+## h24-gen-surgery: 35 shown
+  unsure    line 9 medicine "Semaglutide" [unsure] strength=1 mg; way=once a week <Line 20 says "stopped" about the same medicine.>   key: present
+  NOT REAL  line 14 problem "bad reaction to anesthesia" [family]
+  unsure    line 18 procedure "Ultrasound" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  NOT REAL  line 18 problem "stones" [present]

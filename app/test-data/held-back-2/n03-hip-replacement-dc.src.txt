@@ -1,0 +1,23 @@
+@ Going home with a new hip | Discharge note | 2026-12-11 | messy: copied-forward text, a stopped medicine still in the list, two values on two dates
+DISCHARGE SUMMARY 12/11/2026
+Elective admission 12/8/2026 for right hip [osteoarthritis](p). [Right total hip arthroplasty](r past/pres) 12/8 without problems.
+Medical history: [rheumatoid arthritis](p), [GERD](p), [DVT](p past) in 2014 after a flight.
+
+Stay: [Nausea](p past) on day 1, gone with [ondansetron](m past). [Hypotension](p past) on day 2, treated with fluids, [amlodipine](m stop) held. [Cefazolin](m past; s=2 g) 2 g was given for 24 hours only.
+[Hgb](l past; v=12.8; t=before surgery) 12.8 before surgery, 9.9 on 12/10. [Creatinine](l; v=0.8; u=mg/dL) 0.8 mg/dL, [potassium](l; v=4.1; u=mmol/L) 4.1 mmol/L.
+Wound dry, no [redness](p den). Walks 50 m with a walker.
+
+HOME MEDICINES (list from 12/8, not updated)
+[amlodipine](m stop/uns; s=5 mg; w=daily) 5 mg daily
+[methotrexate](m stop/uns; s=15 mg; w=weekly) 15 mg weekly
+[esomeprazole](m; s=20 mg; w=daily) 20 mg daily
+[folic acid](m; s=1 mg; w=daily) 1 mg daily
+
+CHANGES
+Hold [methotrexate](m stop) until the wound check on 12/22.
+Do not take [amlodipine](m stop/den) until seen by the family doctor.
+New: [rivaroxaban](m plan/pres; s=10 mg; w=daily) 10 mg daily for 35 days, [celecoxib](m plan/pres; s=200 mg; w=daily) 200 mg daily for 2 weeks, [oxycodone](m plan/pres; s=5 mg; w=every 6 hours as needed) 5 mg every 6 hours as needed
+Allergies: [sulfa antibiotics](a; x=rash) (rash), [latex](a; x=blisters) (blisters)
+[Hip x-ray](r plan) on 1/19. [CBC](l plan) on 12/15.
+Call for [calf pain](?p hyp), [chest pain](?p hyp) or [fever](?p hyp).
++ Hgb | l | v=9.9; t=12/10

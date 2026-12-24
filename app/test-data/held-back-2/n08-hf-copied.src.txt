@@ -1,0 +1,10 @@
+@ Heart clinic after a hospital stay | Clinic note | 2026-12-16 | messy: copied-forward text with old values, short forms
+Cards post-hosp f/u 12/16/26
+81F [HFpEF](p), [AF](p) s/p [ablation](r past) 2024, [CKD3](p), [OSA](p) not using [CPAP](?r).
+"Hospital course copied from 12/2/26: admitted w [volume overload](p past), [wt](l past; v=79.8; u=kg) 79.8 kg, [BNP](l past; v=920) 920, [Cr](l past; v=1.9) 1.9, [K](l past; v=3.2) 3.2. IV [Lasix](m past; s=80 mg; w=BID) 80 mg BID x4 d. [CXR](r past) [effusions](p past)."
+Now: [DOE](p) better, no [orthopnea](p den), no [PND](p den), no [syncope](p den). [Wt](l; v=73.5; u=kg) 73.5 kg [BP](l; v=126/68) 126/68 [HR](l; v=68) 68 [O2 sat](l; v=96; u=%) 96 %
+Exam lungs clear, trace [edema](p), no [S3](p den).
+Labs 12/15: [Cr](l; v=1.5; u=mg/dL) 1.5 mg/dL, [K](l; v=4.4; u=mmol/L) 4.4 mmol/L, [Na](l; v=138; u=mmol/L) 138 mmol/L, [BNP](l; v=310) 310
+Taking [torsemide](m; s=20 mg; w=qd) 20 mg qd, [Farxiga](m; s=10 mg; w=qd) 10 mg qd, [Eliquis](m; s=2.5 mg; w=bid) 2.5 mg bid, [dilt](m; s=120 mg; w=qd) 120 mg qd. [Digoxin](m stop) dc'd in hosp for [bradycardia](p past).
+All [statins](a; x=myalgia) - myalgia
+A/P: [HFpEF](p) compensated. Add [spironolactone](m plan; s=12.5 mg; w=qd) 12.5 mg qd, [BMP](l plan) 1 wk. [Echo](r plan) 3/2027. Consider [Watchman](r uns/plan).

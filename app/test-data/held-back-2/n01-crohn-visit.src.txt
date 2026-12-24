@@ -1,0 +1,22 @@
+@ Crohn disease visit | Clinic note | 2026-12-15 | clean
+GI clinic note, December 15, 2026
+31 year old man with [Crohn disease](p) of the small bowel since 2019. He has two soft stools a day and no [blood in the stool](p den). He denies [fever](p den), [weight loss](p den) and [night sweats](p den). Some [joint pain](p) in the knees.
+Operation: [ileocecal resection](r past) in 2021.
+
+Medicines
+[Infliximab](m; s=400 mg; w=IV every 8 weeks) 400 mg IV every 8 weeks
+[Azathioprine](m; s=150 mg; w=once a day) 150 mg once a day
+[Vitamin B12](m; s=1000 mcg; w=injection every month) 1000 mcg injection every month
+[Mesalamine](m stop) was stopped in 2022 because it did not help.
+
+Allergy: [ciprofloxacin](a; x=hives) (hives)
+Family: his sister has [ulcerative colitis](p fam), his grandfather had [colon cancer](p fam).
+
+[Blood pressure](l; v=118/74) 118/74, [pulse](l; v=70) 70, [weight](l; v=72.4; u=kg) 72.4 kg
+Belly soft, no [tenderness](p den), no [mass](p den). No [fistula](p den).
+
+Results from December 8
+[CRP](l; v=4.1; u=mg/L) 4.1 mg/L, [hemoglobin](l; v=13.1; u=g/dL) 13.1 g/dL, [ferritin](l; v=22; u=ng/mL) 22 ng/mL, [ALT](l; v=38; u=U/L) 38 U/L
+[MR enterography](r past) in May 2026 showed a short [stricture](p) without [abscess](p den).
+
+Plan: continue [infliximab](m). [Colonoscopy](r plan) in March 2027. [TB blood test](l plan) next month. Start [iron](m plan; s=65 mg; w=every other day) 65 mg every other day.

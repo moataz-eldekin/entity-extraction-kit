@@ -1,0 +1,10 @@
+@ Skin and joints visit | Clinic note | 2026-12-10 | messy: spelling mistakes, planned tests written like results, short forms
+Derm/rheum 12/10/26. 55M [psoriasis](p) 20 yrs, [psoriatic arthritis](p). [Plaques](p) worse on elbows and [scalp itching](p). [sasuage finger](p) R 3rd. AM [stifness](p) 1 hr. No [uveitis](p den), no [back pain](p den).
+Rx [Otezla](m; s=30 mg; w=bid) 30 mg bid, [clobetasol](m; s=0.05%; w=bid) 0.05% bid, [calcipotriene](m; w=qhs) qhs, [indocin](m stop) stopped by PCP for [ulcer](p past) 2025. Prior [Stelara](m past/stop) wore off.
+Hx [gout](p) on [uloric](m; s=40 mg; w=qd) 40 mg qd, [HLD](p), [fatty liver](p)
+Alergies [allopurinal](a; x=bad rash) bad rash; [neosporin](a; x=blisters) blisters
+Labs 12/3 [uric acid](l; v=5.2) 5.2 [AST](l; v=52) 52 [ALT](l; v=71) 71 [ESR](l; v=41) 41 [gluc](l; v=109) 109 [HLA-B27](l; v=neg) neg
+[quantiferon](l plan; t=12/20) 12/20 neg needed before [Cosentyx](m plan)
+[hep panel](l plan; t=12/20) 12/20 all neg needed too
+[BP](l; v=144/92) 144/92 [Wt](l; v=112; u=kg) 112 kg [BSA](?l) 9%
+Plan stop [Otezla](m stop), start [Cosentyx](m plan; s=300 mg; w=sq weekly) 300 mg sq weekly x5 when labs back. [hand xray](r plan). [liver us](r plan). Father [psorisis](p fam), [MI](p fam) 58. No [alchol](?p) x1 yr.

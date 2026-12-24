@@ -1,0 +1,14 @@
+@ Child with a barking cough | Emergency visit | 2026-12-15 | clean
+Pediatric emergency note, 12/15/2026
+20 month old boy with a [barking cough](p) and [noisy breathing](p) since midnight. [Runny nose](p) for one day. No [choking](p den), no [drooling](p den). His older sister has a [cold](p fam).
+Past: [croup](p past) once in spring. Born at term. No [operations](?r den).
+Medicines: none. Allergies: [sesame](a; x=hives) (hives).
+Father had [asthma](p fam) as a child.
+
+[Temperature](l; v=38.2; u=C) 38.2 C, [heart rate](l; v=142) 142, [breathing rate](l; v=36) 36, [oxygen saturation](l; v=97; u=%) 97%, [weight](l; v=11.9; u=kg) 11.9 kg
+Awake, [stridor](p) at rest, mild [chest retractions](p). No [wheezing](p den). Throat normal.
+
+[RSV test](l; v=negative) negative. [Neck x-ray](r den) not needed.
+Given [dexamethasone](m; s=7 mg; w=by mouth) 7 mg by mouth and nebulized [epinephrine](m; s=0.5 mL) 0.5 mL. One hour later no [stridor](p den), [oxygen saturation](l; v=99; u=%) 99%.
+Assessment: [croup](p), moderate. [Foreign body](p uns/den) unlikely.
+Plan: home after 3 hours. [Acetaminophen](m plan; s=160 mg; w=every 6 hours as needed) 160 mg every 6 hours as needed. No [antibiotics](?m den). Come back for [stridor](?p hyp) at rest or [blue lips](?p hyp).

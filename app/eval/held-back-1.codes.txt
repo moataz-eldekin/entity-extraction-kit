@@ -1,0 +1,263 @@
+CHOOSE   lo a1c | no unit                             4548-4 Hemoglobin A1c/Hemoglobin.total in Blood || 59261-8 Hemoglobin A1c/Hemoglobin.total standardized per IFCC-RMP for CDT in Blood
+CHOOSE   lo alt | no unit                             1742-6 Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+CHOOSE   lo anc | no unit                             751-8 Neutrophils [#/volume] in Blood by Automated count || 26499-4 Neutrophils [#/volume] in Blood
+CHOOSE   lo b12 | no unit                             2132-9 Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma
+CHOOSE   lo bicarbonate | mmol/L                      1963-8 Bicarbonate [Moles/volume] in Serum or Plasma || 2028-9 Carbon dioxide, total [Moles/volume] in Serum or Plasma
+CHOOSE   lo bicarbonate | no unit                     1963-8 Bicarbonate [Moles/volume] in Serum or Plasma || 2028-9 Carbon dioxide, total [Moles/volume] in Serum or Plasma
+CHOOSE   lo bmp | no unit                             24321-2 Basic metabolic 2000 panel - Serum or Plasma || 51990-0 Basic metabolic panel - Blood
+CHOOSE   lo bs | no unit                              2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood
+CHOOSE   lo bun | no unit                             3094-0 Urea nitrogen [Mass/volume] in Serum or Plasma
+CHOOSE   lo ca | no unit                              17861-6 Calcium [Mass/volume] in Serum or Plasma || 2000-8 Calcium [Moles/volume] in Serum or Plasma
+CHOOSE   lo cbc | no unit                             58410-2 CBC panel - Blood by Automated count || 57021-8 CBC W Auto Differential panel - Blood
+CHOOSE   lo cr | no unit                              2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma
+CHOOSE   lo creatinine | no unit                      2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma
+CHOOSE   lo dry wt | no unit                          8340-2 Dry body weight Estimated
+CHOOSE   lo egfr | no unit                            98979-8 Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M || 33914-3 Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M || 62238-1 Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or
+CHOOSE   lo esr | no unit                             4537-7 Erythrocyte [Sedimentation Rate] in Blood by Westergren method || 30341-2 Erythrocyte [Sedimentation Rate] in Blood
+CHOOSE   lo fasting glucose | no unit                 1558-6 Fasting glucose [Mass/volume] in Serum or Plasma || 14771-0 Fasting glucose [Moles/volume] in Serum or Plasma
+CHOOSE   lo ferritin | no unit                        2276-4 Ferritin [Mass/volume] in Serum or Plasma
+CHOOSE   lo free t4 | no unit                         3024-7 Thyroxine (T4) free [Mass/volume] in Serum or Plasma
+CHOOSE   lo glu | no unit                             2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood
+CHOOSE   lo glucose | mg/dL                           2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer
+CHOOSE   lo glucose, | mg/dL                          2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer
+CHOOSE   lo hgb | no unit                             718-7 Hemoglobin [Mass/volume] in Blood
+CHOOSE   lo inr | no unit                             6301-6 INR in Platelet poor plasma by Coagulation assay || 34714-6 INR in Blood by Coagulation assay
+CHOOSE   lo lactate | mmol/L                          2524-7 Lactate [Moles/volume] in Serum or Plasma || 32693-4 Lactate [Moles/volume] in Blood
+CHOOSE   lo lactate | no unit                         2524-7 Lactate [Moles/volume] in Serum or Plasma || 32693-4 Lactate [Moles/volume] in Blood
+CHOOSE   lo ldl | no unit                             13457-7 Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation || 18262-6 Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay || 2089-1 Cholesterol in LDL [Mass/volume] in Serum or Plasma
+CHOOSE   lo na | no unit                              2951-2 Sodium [Moles/volume] in Serum or Plasma
+CHOOSE   lo o2 sat | %                                59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
+CHOOSE   lo oxygen saturation | %                     59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
+CHOOSE   lo oxygen saturation | no unit               59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
+CHOOSE   lo phos | no unit                            2777-1 Phosphate [Mass/volume] in Serum or Plasma || 14879-1 Phosphate [Moles/volume] in Serum or Plasma
+CHOOSE   lo plt | no unit                             777-3 Platelets [#/volume] in Blood by Automated count || 26515-7 Platelets [#/volume] in Blood
+CHOOSE   lo pth | no unit                             2731-8 Parathyrin.intact [Mass/volume] in Serum or Plasma
+CHOOSE   lo t bili | no unit                          1975-2 Bilirubin.total [Mass/volume] in Serum or Plasma || 14631-6 Bilirubin.total [Moles/volume] in Serum or Plasma
+CHOOSE   lo trop | no unit                            10839-9 Troponin I.cardiac [Mass/volume] in Serum or Plasma || 6598-7 Troponin T.cardiac [Mass/volume] in Serum or Plasma || 89579-7 Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method || 67151-1 Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method
+CHOOSE   lo ua | no unit                              24356-8 Urinalysis complete panel - Urine || 24357-6 Urinalysis macro (dipstick) panel - Urine
+CHOOSE   lo urinalysis | no unit                      24356-8 Urinalysis complete panel - Urine || 24357-6 Urinalysis macro (dipstick) panel - Urine
+CHOOSE   lo wbc | no unit                             6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
+CHOOSE   lo white blood cells | K/uL                  6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
+CHOOSE   rx 5-fu |                                    4492 fluorouracil
+CHOOSE   rx asa | 81                                  1191 aspirin
+CHOOSE   rx glucagon kit |                            310497 glucagon (rDNA) 1 MG Injection
+CHOOSE   rx hctz |                                    5487 hydrochlorothiazide
+CHOOSE   rx heparin |                                 235473 heparin, porcine || 5224 heparin
+CHOOSE   rx heparin | 5000 units                      235473 heparin, porcine || 5224 heparin
+CHOOSE   rx kcl | 20 mEq                              8591 potassium chloride || 1801295 Microencapsulated potassium chloride 20 MEQ Extended Release Oral Tablet [Klor-Con] || 1867547 potassium chloride 20 MEQ Powder for Oral Solution [Klor-Con] || 1801294 Microencapsulated potassium chloride 20 MEQ Extended Release Oral Tablet || 1867544 potassium chloride 20 MEQ Powder for Oral S
+CHOOSE   rx mtx | 12.5 mg                             6851 methotrexate
+CHOOSE   rx polyethylene glycol |                     8516 polyethylene glycols
+NONE     lo blood return | no unit                    
+NONE     lo fetal heart rate | no unit                
+NONE     lo flu test | no unit                        
+NONE     lo fundal height | cm                        
+NONE     lo h pylori bx | no unit                     
+NONE     lo kt/v | no unit                            
+NONE     lo labs | no unit                            
+NONE     lo pain | no unit                            
+NONE     lo post | no unit                            
+NONE     lo pre bp | no unit                          
+NONE     lo pre wt | kg                               
+NONE     lo stool antigen | no unit                   
+NONE     lo tb test | no unit                         
+NONE     lo vitamin d level | ng/mL                   
+NONE     rx ocp |                                     
+NONE     rx zofran | 8 mg                             
+ONE      lo afp | no unit                             1834-1 Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma
+ONE      lo alb | g/dL                                1751-7 Albumin [Mass/volume] in Serum or Plasma
+ONE      lo alkaline phosphatase | U/L                6768-6 Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma
+ONE      lo alt | U/L                                 1742-6 Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+ONE      lo bilirubin | mg/dL                         1975-2 Bilirubin.total [Mass/volume] in Serum or Plasma
+ONE      lo blood cx | no unit                        600-7 Bacteria identified in Blood by Culture
+ONE      lo blood pressure | mmHg                     85354-9 Blood pressure panel with all children optional
+ONE      lo blood pressure | no unit                  85354-9 Blood pressure panel with all children optional
+ONE      lo bmi | no unit                             39156-5 Body mass index (BMI) [Ratio]
+ONE      lo bp | no unit                              85354-9 Blood pressure panel with all children optional
+ONE      lo breathing rate | no unit                  9279-1 Respiratory rate
+ONE      lo ca | mg/dL                                17861-6 Calcium [Mass/volume] in Serum or Plasma
+ONE      lo calcium | mg/dL                           17861-6 Calcium [Mass/volume] in Serum or Plasma
+ONE      lo cea | ng/mL                               2039-6 Carcinoembryonic Ag [Mass/volume] in Serum or Plasma
+ONE      lo cr | mg/dL                                2160-0 Creatinine [Mass/volume] in Serum or Plasma
+ONE      lo creatinine | mg/dL                        2160-0 Creatinine [Mass/volume] in Serum or Plasma
+ONE      lo crp | mg/dL                               1988-5 C reactive protein [Mass/volume] in Serum or Plasma
+ONE      lo ferritin | ng/mL                          2276-4 Ferritin [Mass/volume] in Serum or Plasma
+ONE      lo gad-7 | no unit                           70274-6 Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]
+ONE      lo heart rate | no unit                      8867-4 Heart rate
+ONE      lo height | cm                               8302-2 Body height
+ONE      lo hemoglobin | g/dL                         718-7 Hemoglobin [Mass/volume] in Blood
+ONE      lo hgb | g/dL                                718-7 Hemoglobin [Mass/volume] in Blood
+ONE      lo hr | no unit                              8867-4 Heart rate
+ONE      lo k | mEq/L                                 2823-3 Potassium [Moles/volume] in Serum or Plasma
+ONE      lo k | no unit                               2823-3 Potassium [Moles/volume] in Serum or Plasma
+ONE      lo lfts | no unit                            24325-3 Hepatic function 2000 panel - Serum or Plasma
+ONE      lo lipase | U/L                              3040-3 Lipase [Enzymatic activity/volume] in Serum or Plasma
+ONE      lo na | mEq/L                                2951-2 Sodium [Moles/volume] in Serum or Plasma
+ONE      lo na | mmol/L                               2951-2 Sodium [Moles/volume] in Serum or Plasma
+ONE      lo parathyroid hormone | no unit             2731-8 Parathyrin.intact [Mass/volume] in Serum or Plasma
+ONE      lo peak flow | L/min                         33452-4 Maximum expiratory gas flow Respiratory system airway
+ONE      lo phos | mg/dL                              2777-1 Phosphate [Mass/volume] in Serum or Plasma
+ONE      lo phq-9 | no unit                           44261-6 Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]
+ONE      lo potassium | mmol/L                        2823-3 Potassium [Moles/volume] in Serum or Plasma
+ONE      lo psa | ng/mL                               2857-1 Prostate specific Ag [Mass/volume] in Serum or Plasma
+ONE      lo pulse | no unit                           8867-4 Heart rate
+ONE      lo rr | no unit                              9279-1 Respiratory rate
+ONE      lo sodium | mmol/L                           2951-2 Sodium [Moles/volume] in Serum or Plasma
+ONE      lo spo2 | no unit                            59408-5 Oxygen saturation in Arterial blood by Pulse oximetry
+ONE      lo t bili | mg/dL                            1975-2 Bilirubin.total [Mass/volume] in Serum or Plasma
+ONE      lo t | no unit                               8310-5 Body temperature
+ONE      lo temp | no unit                            8310-5 Body temperature
+ONE      lo temperature | C                           8310-5 Body temperature
+ONE      lo total cholesterol | mg/dL                 2093-3 Cholesterol [Mass/volume] in Serum or Plasma
+ONE      lo tsh | mIU/L                               3016-3 Thyrotropin [Units/volume] in Serum or Plasma
+ONE      lo tsh | no unit                             3016-3 Thyrotropin [Units/volume] in Serum or Plasma
+ONE      lo uric acid | mg/dL                         3084-1 Urate [Mass/volume] in Serum or Plasma
+ONE      lo urine culture | no unit                   630-4 Bacteria identified in Urine by Culture
+ONE      lo weight | kg                               29463-7 Body weight
+ONE      lo wt | kg                                   29463-7 Body weight
+ONE      lo wt | lb                                   29463-7 Body weight
+ONE      lo wt | no unit                              29463-7 Body weight
+ONE      rx acetaminophen | 1000 mg                   161 acetaminophen (+1 with this strength: acetaminophen 1000 MG Oral Tablet)
+ONE      rx acetaminophen | 160 mg                    161 acetaminophen (+9 with this strength: acetaminophen 160 MG Chewable Tablet [Mapap] / acetaminophen 160 MG Chewable Tablet [Tempra Quicklets])
+ONE      rx acetaminophen | 240 mg                    161 acetaminophen (+1 with this strength: acetaminophen 240 MG Rectal Suppository)
+ONE      rx allopurinol | 300 mg                      519 allopurinol (+2 with this strength: allopurinol 300 MG Oral Tablet [Zyloprim] / allopurinol 300 MG Oral Tablet)
+ONE      rx amitriptyline |                           704 amitriptyline
+ONE      rx amlodipine | 10 mg                        17767 amlodipine (+5 with this strength: amlodipine 10 MG Oral Tablet [Norvasc] / amlodipine 10 MG Powder for Oral Solution [Sdamlo])
+ONE      rx amoxicillin | 1 g                         723 amoxicillin
+ONE      rx apixaban | 2.5 mg                         1364430 apixaban (+2 with this strength: apixaban 2.5 MG Oral Tablet [Eliquis] / apixaban 2.5 MG Oral Tablet)
+ONE      rx armour thyroid |                          215407 Armour Thyroid
+ONE      rx aspirin | 81 mg                           1191 aspirin (+12 with this strength: aspirin 81 MG Delayed Release Oral Tablet [Miniprin] / aspirin 81 MG Delayed Release Oral Tablet [Ecotrin])
+ONE      rx atorvastatin | 80 mg                      83367 atorvastatin (+2 with this strength: atorvastatin 80 MG Oral Tablet [Lipitor] / atorvastatin 80 MG Oral Tablet)
+ONE      rx benadryl | 50 mg                          203457 Benadryl (+2 with this strength: diphenhydramine hydrochloride 50 MG Oral Capsule [Benadryl] / diphenhydramine hydrochloride 50 MG Oral Tablet [Benadryl])
+ONE      rx biotin |                                  1588 biotin
+ONE      rx biotin | 10000 mcg                        1588 biotin (+3 with this strength: biotin 10 MG Disintegrating Oral Tablet / biotin 10 MG Oral Tablet)
+ONE      rx budesonide-formoterol | 160/4.5 mcg       389132 budesonide / formoterol
+ONE      rx cefepime | 2 g                            20481 cefepime (+1 with this strength: cefepime 2000 MG Injection)
+ONE      rx celebrex | 200 mg                         215927 Celebrex (+1 with this strength: celecoxib 200 MG Oral Capsule [Celebrex])
+ONE      rx celexa |                                  215928 Celexa
+ONE      rx cetirizine | 10 mg                        20610 cetirizine (+12 with this strength: cetirizine hydrochloride 10 MG Disintegrating Oral Tablet [Zyrtec] / cetirizine hydrochloride 10 MG Chewable Tablet [Zyrtec])
+ONE      rx cinacalcet | 30 mg                        407990 cinacalcet (+2 with this strength: cinacalcet 30 MG Oral Tablet [Sensipar] / cinacalcet 30 MG Oral Tablet)
+ONE      rx clarithromycin | 500 mg                   21212 clarithromycin (+3 with this strength: clarithromycin 500 MG Oral Tablet [Biaxin] / clarithromycin 500 MG Oral Tablet)
+ONE      rx clonidine |                               2599 clonidine
+ONE      rx clonidine | 0.1 mg                        2599 clonidine (+3 with this strength: 12 HR clonidine hydrochloride 0.1 MG Extended Release Oral Tablet [Kapvay] / 12 HR clonidine hydrochloride 0.1 MG Extended Release Oral Tablet)
+ONE      rx clopidogrel | 75 mg                       32968 clopidogrel (+2 with this strength: clopidogrel 75 MG Oral Tablet [Plavix] / clopidogrel 75 MG Oral Tablet)
+ONE      rx colchicine | 0.6 mg                       2683 colchicine (+4 with this strength: colchicine 0.6 MG Oral Capsule [Mitigare] / colchicine 0.6 MG Oral Tablet [Colcrys])
+ONE      rx coreg | 6.25                              216221 Coreg
+ONE      rx depo-provera |                            202886 Depo-Provera
+ONE      rx dexamethasone | 10 mg                     3264 dexamethasone
+ONE      rx digoxin |                                 3407 digoxin
+ONE      rx donepezil | 10 mg                         135447 donepezil (+3 with this strength: donepezil hydrochloride 10 MG Oral Tablet [Aricept] / donepezil hydrochloride 10 MG Disintegrating Oral Tablet)
+ONE      rx eliquis | 5 mg                            1364436 Eliquis (+1 with this strength: apixaban 5 MG Oral Tablet [Eliquis])
+ONE      rx enbrel |                                  216891 Enbrel
+ONE      rx epogen | 8000 units                       203281 Epogen
+ONE      rx erenumab | 70 mg                          2045613 erenumab
+ONE      rx esomeprazole | 40 mg                      283742 esomeprazole (+9 with this strength: esomeprazole 40 MG Injection [Nexium] / esomeprazole 40 MG Delayed Release Oral Capsule [Nexium])
+ONE      rx famotidine | 20 mg                        4278 famotidine (+6 with this strength: famotidine 20 MG Oral Tablet [Pepcid] / famotidine 20 MG Oral Tablet [Calmicid])
+ONE      rx ferrous gluconate | 324 mg                24942 ferrous gluconate (+1 with this strength: ferrous gluconate 324 MG Oral Tablet)
+ONE      rx ferrous sulfate | 325 mg                  24947 ferrous sulfate (+4 with this strength: ferrous sulfate 325 MG Oral Tablet [Feosol] / ferrous sulfate 325 MG Extended Release Oral Tablet)
+ONE      rx fluticasone |                             41126 fluticasone
+ONE      rx folic acid | 1 mg                         4511 folic acid (+1 with this strength: folic acid 1 MG Oral Tablet)
+ONE      rx gabapentin | 300                          25480 gabapentin
+ONE      rx glimepiride |                             25789 glimepiride
+ONE      rx glimepiride | 4 mg                        25789 glimepiride (+1 with this strength: glimepiride 4 MG Oral Tablet)
+ONE      rx haloperidol | 0.5 mg                      5093 haloperidol (+2 with this strength: haloperidol 0.5 MG Oral Capsule / haloperidol 0.5 MG Oral Tablet)
+ONE      rx humira | 40 mg                            353484 Humira
+ONE      rx hydralazine |                             5470 hydralazine
+ONE      rx hydralazine | 25 mg                       5470 hydralazine (+1 with this strength: hydralazine hydrochloride 25 MG Oral Tablet)
+ONE      rx hydromorphone | 0.5 mg                    3423 hydromorphone
+ONE      rx ibuprofen | 120 mg                        5640 ibuprofen
+ONE      rx ibuprofen | 600 mg                        5640 ibuprofen (+2 with this strength: ibuprofen 600 MG Oral Tablet [Ibu] / ibuprofen 600 MG Oral Tablet)
+ONE      rx insulin glargine | 18 units               274783 insulin glargine
+ONE      rx iron |                                    90176 iron
+ONE      rx jardiance | 10 mg                         1545659 Jardiance (+1 with this strength: empagliflozin 10 MG Oral Tablet [Jardiance])
+ONE      rx ketorolac |                               35827 ketorolac
+ONE      rx ketorolac | 30 mg                         35827 ketorolac
+ONE      rx klonopin |                                202585 Klonopin
+ONE      rx klonopin | 0.5 mg                         202585 Klonopin (+1 with this strength: clonazepam 0.5 MG Oral Tablet [Klonopin])
+ONE      rx lactulose | 30 mL                         6218 lactulose
+ONE      rx lamisil |                                 217956 Lamisil
+ONE      rx lamotrigine |                             28439 lamotrigine
+ONE      rx lantus | 18                               261551 Lantus
+ONE      rx lantus | 24 units                         261551 Lantus
+ONE      rx lasix | 40 mg                             202991 Lasix (+1 with this strength: furosemide 40 MG Oral Tablet [Lasix])
+ONE      rx leucovorin |                              6313 leucovorin
+ONE      rx levothyroxine | 100 mcg                   10582 levothyroxine (+10 with this strength: levothyroxine sodium 0.1 MG Oral Tablet [Thyro-Tabs] / levothyroxine sodium 0.1 MG Oral Tablet [Euthyrox])
+ONE      rx levothyroxine | 88 mcg                    10582 levothyroxine (+8 with this strength: levothyroxine sodium 0.088 MG Oral Capsule [Tirosint] / levothyroxine sodium 0.088 MG Oral Tablet [Euthyrox])
+ONE      rx lisinopril |                              29046 lisinopril
+ONE      rx lisinopril | 5 mg                         29046 lisinopril (+2 with this strength: lisinopril 5 MG Oral Tablet [Zestril] / lisinopril 5 MG Oral Tablet)
+ONE      rx lithium |                                 6448 lithium
+ONE      rx lokelma | 10 g                            2047634 Lokelma (+1 with this strength: sodium zirconium cyclosilicate 10000 MG Powder for Oral Suspension [Lokelma])
+ONE      rx losartan |                                52175 losartan
+ONE      rx losartan | 100 mg                         52175 losartan (+2 with this strength: losartan potassium 100 MG Oral Tablet [Cozaar] / losartan potassium 100 MG Oral Tablet)
+ONE      rx meloxicam | 15 mg                         41493 meloxicam (+5 with this strength: meloxicam 15 MG Oral Tablet [Mobic] / meloxicam 15 MG Disintegrating Oral Tablet [Qmiiz])
+ONE      rx metformin | 1000 mg                       6809 metformin (+5 with this strength: metformin hydrochloride 1000 MG Oral Tablet [Glucophage] / Modified 24 HR metformin hydrochloride 1000 MG Extended Release Oral Tablet [Glumetza])
+ONE      rx metformin | 500 mg                        6809 metformin (+6 with this strength: 24 HR metformin hydrochloride 500 MG Extended Release Oral Tablet [Glucophage] / Modified 24 HR metformin hydrochloride 500 MG Extended Release Oral Tablet [Glumetza])
+ONE      rx methotrexate | 15 mg                      6851 methotrexate (+2 with this strength: methotrexate 15 MG Oral Tablet [Trexall] / methotrexate 15 MG Oral Tablet)
+ONE      rx metolazone | 2.5 mg                       6916 metolazone (+1 with this strength: metolazone 2.5 MG Oral Tablet)
+ONE      rx metoprolol succinate | 50 mg              221124 metoprolol succinate (+4 with this strength: 24 HR metoprolol succinate 50 MG Extended Release Oral Capsule [Kapspargo] / 24 HR metoprolol succinate 50 MG Extended Release Oral Tablet [Toprol])
+ONE      rx metoprolol tartrate | 25 mg               203191 metoprolol tartrate (+1 with this strength: metoprolol tartrate 25 MG Oral Tablet)
+ONE      rx montelukast |                             88249 montelukast
+ONE      rx nadolol | 20 mg                           7226 nadolol (+2 with this strength: nadolol 20 MG Oral Tablet [Corgard] / nadolol 20 MG Oral Tablet)
+ONE      rx neulasta |                                353501 Neulasta
+ONE      rx nitrofurantoin |                          7454 nitrofurantoin
+ONE      rx novolog |                                 284810 NovoLog
+ONE      rx omeprazole |                              7646 omeprazole
+ONE      rx ondansetron | 4 mg                        26225 ondansetron (+3 with this strength: ondansetron 4 MG Disintegrating Oral Tablet / ondansetron 4 MG Oral Tablet)
+ONE      rx oseltamivir | 30 mg                       260101 oseltamivir (+2 with this strength: oseltamivir 30 MG Oral Capsule [Tamiflu] / oseltamivir 30 MG Oral Capsule)
+ONE      rx oxaliplatin | 65 mg/m2                    32592 oxaliplatin
+ONE      rx oxycodone | 2.5 mg                        7804 oxycodone
+ONE      rx pantoprazole | 40 mg                      40790 pantoprazole (+6 with this strength: pantoprazole 40 MG Delayed Release Oral Tablet [Protonix] / pantoprazole 40 MG Oral Granules [Protonix])
+ONE      rx paxil |                                   114228 Paxil
+ONE      rx plavix |                                  174742 Plavix
+ONE      rx potassium citrate |                       54993 potassium citrate
+ONE      rx povidone-iodine |                         8611 povidone-iodine
+ONE      rx prazosin |                                8629 prazosin
+ONE      rx prednisone | 5 mg                         8640 prednisone (+3 with this strength: prednisone 5 MG Delayed Release Oral Tablet [Rayos] / prednisone 5 MG Delayed Release Oral Tablet)
+ONE      rx propranolol |                             8787 propranolol
+ONE      rx rifaximin | 550 mg                        35619 rifaximin (+2 with this strength: rifaximin 550 MG Oral Tablet [XIFAXAN] / rifaximin 550 MG Oral Tablet)
+ONE      rx rizatriptan | 10 mg                       88014 rizatriptan (+6 with this strength: rizatriptan 10 MG Oral Tablet [Maxalt] / rizatriptan 10 MG Oral Film [Rizafilm])
+ONE      rx rosuvastatin | 40 mg                      301542 rosuvastatin (+4 with this strength: rosuvastatin 40 MG Oral Capsule [Ezallor] / rosuvastatin calcium 40 MG Oral Tablet [Crestor])
+ONE      rx semaglutide |                             1991302 semaglutide
+ONE      rx semaglutide | 1 mg                        1991302 semaglutide
+ONE      rx sertraline |                              36437 sertraline
+ONE      rx sertraline | 100 mg                       36437 sertraline (+2 with this strength: sertraline 100 MG Oral Tablet [Zoloft] / sertraline 100 MG Oral Tablet)
+ONE      rx sevelamer | 800 mg                        214824 sevelamer (+6 with this strength: sevelamer carbonate 800 MG Oral Tablet [Renvela] / sevelamer hydrochloride 800 MG Oral Tablet [RenaGel])
+ONE      rx simvastatin | 20 mg                       36567 simvastatin (+3 with this strength: simvastatin 20 MG Oral Tablet [Zocor] / simvastatin 20 MG Oral Tablet)
+ONE      rx spironolactone | 100 mg                   9997 spironolactone (+2 with this strength: spironolactone 100 MG Oral Tablet [Aldactone] / spironolactone 100 MG Oral Tablet)
+ONE      rx synthroid | 112 mcg                       224920 Synthroid (+1 with this strength: levothyroxine sodium 0.112 MG Oral Tablet [Synthroid])
+ONE      rx synthroid | 137 mcg                       224920 Synthroid (+1 with this strength: levothyroxine sodium 0.137 MG Oral Tablet [Synthroid])
+ONE      rx tamsulosin | 0.4 mg                       77492 tamsulosin (+3 with this strength: tamsulosin hydrochloride 0.4 MG Oral Capsule [Flomax] / tamsulosin hydrochloride 0.4 MG Oral Capsule)
+ONE      rx topiramate | 25 mg                        38404 topiramate (+8 with this strength: 24 HR topiramate 25 MG Extended Release Oral Capsule [Trokendi] / Sprinkle 24 HR topiramate 25 MG Extended Release Oral Capsule [Qudexy])
+ONE      rx topiramate | 50 mg                        38404 topiramate (+7 with this strength: 24 HR topiramate 50 MG Extended Release Oral Capsule [Trokendi] / Sprinkle 24 HR topiramate 50 MG Extended Release Oral Capsule [Qudexy])
+ONE      rx torsemide |                               38413 torsemide
+ONE      rx torsemide | 20 mg                         38413 torsemide (+2 with this strength: torsemide 20 MG Oral Tablet [Soaanz] / torsemide 20 MG Oral Tablet)
+ONE      rx tranexamic acid | 1300 mg                 10691 tranexamic acid
+ONE      rx trazodone | 50 mg                         10737 trazodone (+2 with this strength: trazodone hydrochloride 50 MG Oral Tablet / trazodone hydrochloride 50 MG Oral Capsule)
+ONE      rx trimethoprim |                            10829 trimethoprim
+ONE      rx venofer |                                 136209 Venofer
+ONE      rx warfarin |                                11289 warfarin
+ONE      rx warfarin | 3 mg                           11289 warfarin (+3 with this strength: warfarin sodium 3 MG Oral Tablet [Coumadin] / warfarin sodium 3 MG Oral Tablet [Jantoven])
+ONE      rx zolpidem |                                39993 zolpidem
+ONE      rx zolpidem | 5 mg                           39993 zolpidem (+5 with this strength: zolpidem tartrate 5 MG Sublingual Tablet [Edluar] / zolpidem tartrate 5 MG Oral Tablet [Ambien])
+SIMILAR  rx aderall | 20 mg                           84815 Adderall || 1170620 Adderall Pill || 1170619 Adderall Oral Product || 577959 amphetamine / dextroamphetamine Oral Tablet [Adderall]
+SIMILAR  rx albuterol inhaler |                       2108226 albuterol Inhalation Solution || 2108233 albuterol Inhalation Powder || 1154602 albuterol Inhalant Product || 745678 albuterol Metered Dose Inhaler
+SIMILAR  rx aloxi | 0.25 mg                           17393 aloxiprin || 897049 Amoxi Drop || 1358969 Amoxi-tabs || 1358973 Amoxi-tabs Pill
+SIMILAR  rx atorva | 20                               2631862 Atorvaliq || 2631864 Atorvaliq Oral Product || 2631866 atorvastatin Oral Suspension [Atorvaliq] || 2631865 Atorvaliq Oral Liquid Product
+SIMILAR  rx birth control |                           2675583 birch triterpenes || 2675585 birch triterpenes Topical Product || 2675586 birch triterpenes Topical Gel || 2675591 birch triterpenes Topical Gel [Filsuvez]
+SIMILAR  rx bupropin | 150 mg                         42347 bupropion || 1151366 bupropion Pill || 378233 bupropion Oral Tablet || 1151365 bupropion Oral Product
+SIMILAR  rx busparone | 10 mg                         1827 buspirone || 1151373 buspirone Pill || 371164 buspirone Oral Tablet || 1151372 buspirone Oral Product
+SIMILAR  rx effexor xr | 150 mg                       729928 venlafaxine Extended Release Oral Capsule [Effexor] || 729931 24 HR venlafaxine 150 MG Extended Release Oral Capsule [Effexor] || 729929 24 HR venlafaxine 75 MG Extended Release Oral Capsule [Effexor] || 151692 Effexor
+SIMILAR  rx effexor xr | 75 mg                        729928 venlafaxine Extended Release Oral Capsule [Effexor] || 729931 24 HR venlafaxine 150 MG Extended Release Oral Capsule [Effexor] || 729929 24 HR venlafaxine 75 MG Extended Release Oral Capsule [Effexor] || 151692 Effexor
+SIMILAR  rx fluticasone inhaler | 110 mcg             1165655 fluticasone Inhalant Product || 746403 fluticasone Metered Dose Inhaler || 746765 fluticasone Dry Powder Inhaler || 1165654 fluticasone / salmeterol Inhalant Product
+SIMILAR  rx goody's powder |                          1297947 acetaminophen 500 MG / diphenhydramine citrate 38 MG Oral Powder || 763111 acetaminophen 325 MG / aspirin 500 MG Oral Powder || 763116 acetaminophen 260 MG / aspirin 520 MG / caffeine 32.5 MG Oral Powder || 308297 acetaminophen 250 MG / aspirin 250 MG / caffeine 65 MG Oral Tablet
+SIMILAR  rx hydroxychloraquine |                      5521 hydroxychloroquine || 1164628 hydroxychloroquine Pill || 370656 hydroxychloroquine Oral Tablet || 1164627 hydroxychloroquine Oral Product
+SIMILAR  rx ibuprofin | 600 mg                        5640 ibuprofen || 1747293 ibuprofen Injection || 1156278 ibuprofen Pill || 1156277 ibuprofen Oral Product
+SIMILAR  rx lamotrigene | 25 mg                       28439 lamotrigine || 1162536 lamotrigine Pill || 2724461 lamotrigine Oral Suspension || 372567 lamotrigine Oral Tablet
+SIMILAR  rx levonorgestrel iud |                      6373 levonorgestrel || 1163478 levonorgestrel Pill || 378923 levonorgestrel Drug Implant || 372591 levonorgestrel Oral Tablet
+SIMILAR  rx lr |                                      404665 500 ML hetastarch 60 MG/ML Injection [Hextend] || 310757 500 ML hetastarch 60 MG/ML Injection || 313423 tolnaftate 10 MG/ML Topical Solution || 997264 250 ML sipuleucel-T 200000 CELLS/ML Injection
+SIMILAR  rx multivitamin |                            1304564 alpha-tocopherol acetate 1 UNT/ML / ascorbic acid 20 MG/ML / biotin 0.006 MG/ML / cholecalciferol 20 UNT/ML / dexpanthenol 1.5 MG/ML / folic acid 0.06 MG/ML / niacinamide 4 MG/ML / pyridoxine hydrochloride 0.6 MG/ML / riboflavin 0.36 MG/ML / thiamine hydrochloride 0.6 MG/ML / vitamin A palmitate 330 UNT/ML / vitamin B12 
+SIMILAR  rx naproxin | 500 mg                         7258 naproxen || 1157518 naproxen Pill || 373002 naproxen Oral Capsule || 373003 naproxen Rectal Suppository
+SIMILAR  rx none |                                    247835 ethanol 0.62 ML/ML Topical Solution || 581660 ethanol 0.62 ML/ML Topical Gel || 1102185 benzalkonium chloride 1 MG/ML Topical Lotion || 1233282 benzalkonium chloride 1 MG/ML Medicated Liquid Soap
+SIMILAR  rx novolin 70/30 |                           213442 insulin isophane, human 70 UNT/ML / insulin, regular, human 30 UNT/ML Injectable Suspension [Novolin] || 2049380 3 ML insulin isophane, human 70 UNT/ML / insulin, regular, human 30 UNT/ML Pen Injector [Novolin]
+SIMILAR  rx pred |                                    202844 Pred Forte || 202845 Pred Mild || 1185239 Pred Forte Ophthalmic Product || 1185240 Pred Mild Ophthalmic Product
+SIMILAR  rx prenatal vitamin |                        11246 vitamin A || 1248142 ascorbic acid 120 MG / beta carotene 2700 UNT / calcium carbonate 200 MG / cholecalciferol 400 UNT / cupric oxide 2 MG / docusate sodium 50 MG / folic acid 1 MG / iron carbonyl 90 MG / magnesium oxide 30 MG / niacinamide 20 MG / pyridoxine hydrochloride 20 MG / riboflavin 3.4 MG / thiamine mononitrate 
+SIMILAR  rx triamcinolone cream | 0.1%                377831 triamcinolone Topical Cream || 10759 triamcinolone || 362100 triamcinolone Topical Cream [Triderm]

@@ -1,0 +1,15 @@
+@ Results and medicines by phone | Phone note | 2026-12-10 | messy: two values of the same lab on two dates, planned test written like a result, missing units
+Phone 12/10/26 Dr Halloran -> pt re labs
+[creat](l; v=2.4; t=12/8) 2.4 12/8
+[creat](l past; v=1.9; t=9/2) 1.9 9/2
+[potassium](l; v=5.6; t=12/8) 5.6 12/8
+[potassium](l plan; t=12/14) 12/14 should be under 5.0
+[bicarb](l; v=19; t=12/8) 19 12/8, [Hgb](l; v=10.1) 10.1, [phos](l; v=4.9) 4.9
+Pt feels ok. No [cramps](p den), no [palpitations](p den), no [itching](p den). Some ankle [swelling](p).
+[CKD](p) from [polycystic kidneys](p); father and aunt had [PKD](p fam), father had a [kidney transplant](r fam).
+Home [bp](l; v=151/93; t=today) 151/93 today.
+Meds gone over: [lisinopril](m stop; s=40 mg; w=daily) 40 mg daily STOP today. [Chlorthalidone](m; s=25 mg; w=daily) 25 mg daily stays. [Amlodipine](m plan; s=5 mg; w=daily) 5 mg daily new. Taking [naproxen](m stop) for [knee pain](p): stop it, use [acetaminophen](m plan; s=500 mg; w=prn) 500 mg prn.
+[Sodium bicarbonate](m plan; s=650 mg; w=bid) 650 mg bid new.
+[Tolvaptan](m plan/uns) maybe in the new year.
+[Renal US](r plan) 1/6. [Vein mapping](r den) not yet.
+Allergy list: [strawberries](a). [NKDA](a den).

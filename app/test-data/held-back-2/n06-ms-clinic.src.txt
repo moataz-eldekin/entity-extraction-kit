@@ -1,0 +1,19 @@
+@ Multiple sclerosis clinic | Clinic note | 2026-12-09 | clean
+Neurology clinic, December 9, 2026
+44 year old woman with relapsing [multiple sclerosis](p) since 2015. No new [relapse](p den) this year. [Fatigue](p) most days, [leg stiffness](p) at night. She denies [vision loss](p den), [falls](p den) and [trouble swallowing](p den).
+
+Earlier treatment: [glatiramer](m past/stop) from 2015 to 2018, [fingolimod](m past/stop) from 2018 to 2023, ended because of [low lymphocytes](p/l past).
+Current treatment: [ocrelizumab](m; s=600 mg; w=every 6 months) 600 mg every 6 months, last dose in September.
+Other medicines: [baclofen](m; s=10 mg; w=three times a day) 10 mg three times a day, [vitamin D](m; s=2000 units; w=daily) 2000 units daily, [amantadine](m; s=100 mg; w=twice a day) 100 mg twice a day.
+
+Allergies: [penicillin](a; x=swelling) (swelling)
+Family: her mother has [lupus](p fam). No family history of [multiple sclerosis](p den/fam).
+
+Exam: [weakness](p) of the left leg, [brisk reflexes](p), no [tremor](p den). [Blood pressure](l; v=122/80) 122/80, [heart rate](l; v=76) 76
+[Brain MRI](r past) of November 20: no [new lesions](p den).
+[IgG](l; v=640; u=mg/dL) 640 mg/dL (low), [lymphocytes](l; v=1.1; u=K/uL) 1.1 K/uL, [vitamin D level](l; v=41; u=ng/mL) 41 ng/mL
+
+Plan
+Stop [amantadine](m stop), it did not help. Start [modafinil](m plan; s=100 mg; w=every morning) 100 mg every morning.
+Raise [baclofen](m pres/plan; s=20 mg; w=at night) to 20 mg at night.
+[Hepatitis B test](l plan) before the next infusion. Next [MRI](r plan) in November 2027.

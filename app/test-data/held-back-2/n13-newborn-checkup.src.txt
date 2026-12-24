@@ -1,0 +1,14 @@
+@ Baby checkup | Clinic note | 2026-12-17 | clean
+Well baby visit, December 17, 2026
+2 month old girl, born at 38 weeks by [cesarean](r past). She had [jaundice](p past) in the first week, treated with [phototherapy](?r past). Feeds well, 6 wet diapers a day. Mother reports [spitting up](p) after feeds and a [diaper rash](p). No [fever](p den), no [cough](p den), no [blood in the stool](p den).
+Medicines: [vitamin D drops](m; s=400 units; w=daily) 400 units daily. [Nystatin](m past/stop) for [thrush](p past) was finished last month.
+Allergies: [none known](a den).
+Her brother has [cow milk allergy](p/a fam). Her father has [eczema](p fam). Her mother takes [sertraline](m fam).
+
+[Weight](l; v=5.1; u=kg) 5.1 kg, [length](l; v=57; u=cm) 57 cm, [head circumference](l; v=38.5; u=cm) 38.5 cm, [temperature](l; v=36.8; u=C) 36.8 C, [heart rate](l; v=138) 138
+Soft spot flat. Red reflex normal. Heart: soft [murmur](p). Hips stable, no [clunk](p den). [Hemangioma](p) on the back, 1 cm.
+
+[Newborn screen](l past/pres; v=normal) normal. [Bilirubin](l past; v=14.2; u=mg/dL; t=day 4) 14.2 mg/dL on day 4.
+[Hearing test](r past/pres) passed.
+
+Plan: [zinc oxide](m plan) cream for the rash. [Vaccines](?m) given today. [Echocardiogram](r plan) in 2 weeks for the [murmur](p). Call for [fever](?p hyp) or [poor feeding](?p hyp).

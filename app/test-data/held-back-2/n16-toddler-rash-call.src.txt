@@ -1,0 +1,9 @@
+@ Parent calls about a toddler | Phone note | 2026-12-11 | clean
+Phone note, December 11, 2026
+Father calls about his 3 year old son. An itchy [rash](p) on the belly and arms since this morning. He started [amoxicillin](m stop; s=400 mg; w=twice a day) 400 mg twice a day on December 5 for an [ear infection](p). No [trouble breathing](p den), no [swelling of the lips](p den), no [vomiting](p den). [Temperature](l; v=37.1; u=C) 37.1 C.
+He also takes [cetirizine](m; s=2.5 mg; w=at night) 2.5 mg at night for [hay fever](p).
+Known allergy: [eggs](a; x=hives) (hives).
+The mother is allergic to [penicillin](a fam). An older brother has [asthma](p fam).
+Last [weight](l past/pres; v=14.6; u=kg; t=November) 14.6 kg in November.
+Dr. Novak: stop [amoxicillin](m stop) now. Start [azithromycin](m plan; s=140 mg; w=once a day) 140 mg once a day tomorrow. Give one extra [cetirizine](m; s=2.5 mg) 2.5 mg today. This may be a [drug allergy](p uns), [allergy testing](r/l plan) in 6 weeks.
+Go to the emergency room for [trouble breathing](?p hyp) or [face swelling](?p hyp).

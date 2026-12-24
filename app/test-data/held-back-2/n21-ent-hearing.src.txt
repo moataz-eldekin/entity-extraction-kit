@@ -1,0 +1,16 @@
+@ Dizzy spells, results visit | Clinic note | 2026-12-16 | messy: two values of one lab on two dates, planned tests written like results, missing units
+ENT/balance 12/16/26
+62F [vertigo](p) spells x3 mo, last min to hrs, [tinnitus](p) L, [hearing loss](p) L. No [headache](p den), no [weakness](p den), no [double vision](p den). [Migraine](p past) in her 30s.
+[TSH](l; v=6.8; t=12/10) 6.8 12/10
+[TSH](l past; v=3.1; t=2/4) 3.1 2/4
+[RPR](l; v=neg; t=12/10) neg 12/10
+[Na](l plan; t=12/30) 12/30 135 or more to stay on the water pill
+[MRI IAC](r past/pres) 12/9 no [acoustic neuroma](p den)
+[Audiogram](r) today L low tone loss, R ok. [Dix-Hallpike](?r) neg.
+Takes [meclizine](m; s=25 mg; w=prn) 25 mg prn, [Norvasc](m; s=5 mg; w=daily) 5 mg daily, [premarin](m; s=0.3 mg; w=daily) 0.3 mg daily. [Valium](m past/stop) in Oct, no help. Asked about [betahistine](m den): not taking it.
+[BP](l; v=136/82; t=lying) 136/82 lying, 130/80 standing. [HR](l; v=72) 72
+Allergy [scopolamine](a; x=confusion) confusion, [contrast](a den) ok in the past
+Mother [Meniere's](p fam), sister [hearing loss](p fam).
+Imp: [Meniere's](p uns/pres) likely L. [Hypothyroidism](p uns)? repeat [TSH](l plan) 6 wk.
+Plan [Dyazide](m plan; w=daily) daily, low salt, [hearing aid](?r plan) eval, [ear tube](r plan/uns) if no better.
++ BP | l | v=130/80; t=standing

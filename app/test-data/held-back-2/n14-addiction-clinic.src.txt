@@ -1,0 +1,15 @@
+@ Recovery clinic | Clinic note | 2026-12-08 | messy: sound-alike medicines, a medicine switched, denied list
+Recovery clinic 12/8/26 39M
+[OUD](p) in remission 14 mo, [PTSD](p), [chronic hep C](p past) cured 2025 w [Mavyret](m past). Denies [cravings](p den), [withdrawal](p den), [SI](p den), [use](?p den). Still [insomnia](p), [vivid dreams](p).
+Rx
+[Suboxone](m; s=8/2 mg; w=bid) 8/2 mg bid
+[Zoloft](m; s=100 mg; w=qd) 100 mg qd
+[Minipress](m; s=2 mg; w=qhs) 2 mg qhs, pharmacy had filled [Minocin](m den) by mistake, returned
+[Seroquel](m stop; s=50 mg) 50 mg stopped 11/3 -> [doxepin](m; s=6 mg; w=qhs) 6 mg qhs
+[Narcan](m) spray at home
+Tried [methadone](m past/stop) 2022 ([QT prolongation](p past)). Never on [naltrexone](m den).
+[UDS](l; v=neg) today neg except bup. [HCV RNA](l past; v=not detected; t=8/2026) not detected 8/2026. [ALT](l; v=29) 29
+[BP](l; v=130/84) 130/84 [HR](l; v=74) 74 [Wt](l; v=196; u=lb) 196 lb
+Mom [alcohol use disorder](p fam), brother died of [overdose](p fam).
+Allergies [Haldol](a; x=stiff jaw) (stiff jaw)
+Plan: taper [Suboxone](m plan/pres) later, not now. [Doxepin](m plan/pres; s=3 mg) back to 3 mg if [groggy](?p hyp). [EKG](r plan) 1/2027 bc of [methadone](m past/stop) hx. [Hep A vaccine](?m plan). [LFTs](l plan) q6mo.

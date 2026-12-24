@@ -1,0 +1,15 @@
+@ Home nurse calls about warfarin | Phone note | 2026-12-15 | messy: missing units, two values on several dates, a stopped medicine still in the list
+12/15/26 HH RN called, pt 79M
+[INR](l; v=1.6; t=today) 1.6 today, 2.4 on 12/8, 3.9 on 12/1
+missed 2 doses of [warfarin](m; s=4 mg) 4 mg last wk, pillbox was wrong
+[bp](l; v=138/70) 138/70 [hr](l; v=58) 58 [wt](l; v=171; u=lb) 171 lb
+no [bleeding](p den), no [bruising](p den), no [CP](p den). [cough](p) x3d, [runny nose](p)
+med list in home folder (old): [warf](m), [atenolol](m stop/uns; s=25 mg; w=daily) 25 mg daily, [zocor](m; s=20 mg; w=qhs) 20 mg qhs, [aricept](m; s=5 mg; w=qhs) 5 mg qhs
+[atenolol](m stop) was stopped 11/20 by cards for [slow hr](p past/pres)
+[mechanical AVR](r/p past/pres) 2011, [afib](p), [dementia](p)
+Per Dr Wu: [warfarin](m plan/pres; s=6 mg) 6 mg tonight and tmrw then back to 4 mg. [Lovenox](m den) not needed.
+[INR](l plan; t=12/19) 12/19 goal 2.5-3.5
+wife also on [xarelto](m fam), do not mix up the boxes
+no [allergies](?a den) on file except [tape](a)
++ INR | l past | v=2.4; t=12/8
++ INR | l past | v=3.9; t=12/1

@@ -1,0 +1,21 @@
+@ Before thyroid surgery | Clinic note | 2026-12-08 | clean
+Surgery clinic, December 8, 2026
+36 year old woman sent for a [thyroid nodule](p) of 2.8 cm on the right. She has a [feeling of pressure](p) in the neck. No [hoarseness](p den), no [trouble swallowing](p den), no [weight loss](p den).
+Other problems: [asthma](p), [iron deficiency](p).
+Operations: [wisdom teeth removal](r past), [knee arthroscopy](r past) in 2018.
+
+Medicines
+[Budesonide](m; s=180 mcg; d=1 puff; w=twice a day) inhaler 180 mcg, 1 puff twice a day
+[Ferrous fumarate](m; s=324 mg; w=daily) 324 mg daily
+[Fish oil](m; w=daily) daily
+[Sumatriptan](m; s=100 mg; w=as needed) 100 mg as needed for [migraine](p)
+
+Allergies: [clindamycin](a; x=diarrhea) (diarrhea), [ondansetron](a; x=headache) (headache)
+Her aunt had [thyroid cancer](p fam). Her mother takes [levothyroxine](m fam).
+
+[Blood pressure](l; v=110/68) 110/68, [heart rate](l; v=64) 64, [weight](l; v=59.3; u=kg) 59.3 kg
+Firm [nodule](p) on the right, no [enlarged lymph nodes](p den).
+[TSH](l; v=1.9; u=mIU/L) 1.9 mIU/L, [calcium](l; v=9.2; u=mg/dL) 9.2 mg/dL, [hemoglobin](l; v=11.4; u=g/dL) 11.4 g/dL
+[Neck ultrasound](r past) on November 12. [Needle biopsy](r past) on November 20: suspicious for [papillary cancer](p uns).
+
+Plan: [right thyroid lobectomy](r plan) on January 7. Stop [fish oil](m stop/plan) one week before. [Vocal cord exam](r plan) before surgery. [Pregnancy test](l plan) on the day of surgery.
