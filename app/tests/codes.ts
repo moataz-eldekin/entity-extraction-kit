@@ -33,7 +33,7 @@ async function main() {
   }
   check(`${n} names of the saved runs: no suggestion that is not the written name`, n > 50 && bad === 0, bad);
 
-  same("a lab with a unit", [loinc("A1c", "%", true, "").state, loinc("A1c", "%", true, "").suggested], ["one", "4548-4"]);
+  same("a lab with a unit, after a person said that it is a blood test", [loinc("A1c", "%", true, "", "blood").state, loinc("A1c", "%", true, "", "blood").suggested], ["one", "4548-4"]);
   same("potassium in urine is not the blood test", loinc("K", "mmol/L", true, "urine ").state, "choose");
   check("no unit in the note: a choice, with the reason", loinc("glucose", "", true, "").state === "choose" && Boolean(loinc("glucose", "", true, "").why));
   same("a test that is not in the list", loinc("zonulin level", "", true, "").state, "none");

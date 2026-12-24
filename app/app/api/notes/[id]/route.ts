@@ -16,7 +16,7 @@ export async function GET(_request: Request, ctx: Ctx) {
   });
 }
 
-/** PUT /api/notes/<id> {textRev, text}: new words for the note. Confirmations that the change touches are gone. */
+/** PUT /api/notes/<id> {textRev, text}: new words for the note. After any change, every item has to be confirmed again. */
 export async function PUT(request: Request, ctx: Ctx) {
   return answer(async () => {
     const body = await readJsonBody(request);

@@ -5,17 +5,18 @@
 import { type Fetcher, ingredients, loinc, rxnorm } from "./codes";
 import { wordsAt } from "./place";
 import { type Ask, crossCheck, type Reading, readNote } from "./read";
-import type { CodeAnswer, Found, Span } from "./types";
+import type { CodeAnswer, Found, Sample, Span } from "./types";
 
 export type Coded = Found & { code?: CodeAnswer };
 
 /** The code of one item. Problems, procedures and allergies get none: ICD-10, CPT and SNOMED are not part of this kit. */
-export async function codeFor(text: string, f: Pick<Found, "kind" | "name" | "fields">, get: Fetcher): Promise<CodeAnswer | undefined> {
+export async function codeFor(text: string, f: Pick<Found, "kind" | "name" | "fields">, get: Fetcher, sample?: Sample): Promise<CodeAnswer | undefined> {
   const w = (s: Span | undefined) => (s ? wordsAt(text, s) : "");
   if (f.kind === "medicine") return rxnorm(w(f.name), w(f.fields.strength) || w(f.fields.dose), get);
-  if (f.kind === "lab") return loinc(w(f.name), w(f.fields.unit), !!f.fields.value, text.slice(Math.max(0, f.name.from - 20), f.name.from));
-  return undefined;
+  return f.kind === "lab" ? labCode(text, f, sample) : undefined;
 }
+export const labCode = (text: string, f: Pick<Found, "name" | "fields">, sample?: Sample): CodeAnswer =>
+  loinc(wordsAt(text, f.name), f.fields.unit ? wordsAt(text, f.fields.unit) : "", !!f.fields.value, text.slice(Math.max(0, f.name.from - 20), f.name.from), sample);
 
 export async function extract(text: string, ask: Ask, get: Fetcher): Promise<Omit<Reading, "items"> & { items: Coded[] }> {
   const reading = await readNote(text, ask);

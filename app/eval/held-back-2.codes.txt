@@ -1,35 +1,58 @@
-CHOOSE   lo alb | no unit                             1751-7 Albumin [Mass/volume] in Serum or Plasma
+CHOOSE   lo alb | g/dL                                1751-7 Albumin [Mass/volume] in Serum or Plasma || 1754-1 Albumin [Mass/volume] in Urine || 1747-5 Albumin [Mass/volume] in Body fluid
+CHOOSE   lo alb | no unit                             1751-7 Albumin [Mass/volume] in Serum or Plasma || 1754-1 Albumin [Mass/volume] in Urine || 1746-7 Albumin [Mass/volume] in Cerebrospinal Fluid || 1747-5 Albumin [Mass/volume] in Body fluid
+CHOOSE   lo alt | U/L                                 1742-6 Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
 CHOOSE   lo alt | no unit                             1742-6 Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
 CHOOSE   lo ast | no unit                             1920-8 Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma
 CHOOSE   lo bicarb | no unit                          1963-8 Bicarbonate [Moles/volume] in Serum or Plasma || 2028-9 Carbon dioxide, total [Moles/volume] in Serum or Plasma
+CHOOSE   lo bilirubin | mg/dL                         1975-2 Bilirubin.total [Mass/volume] in Serum or Plasma || 1974-5 Bilirubin.total [Mass/volume] in Body fluid
 CHOOSE   lo bmp | no unit                             24321-2 Basic metabolic 2000 panel - Serum or Plasma || 51990-0 Basic metabolic panel - Blood
 CHOOSE   lo bnp | no unit                             30934-4 Natriuretic peptide B [Mass/volume] in Serum or Plasma
+CHOOSE   lo calcium | mg/dL                           17861-6 Calcium [Mass/volume] in Serum or Plasma || 17862-4 Calcium [Mass/volume] in Urine
 CHOOSE   lo cbc | no unit                             58410-2 CBC panel - Blood by Automated count || 57021-8 CBC W Auto Differential panel - Blood
-CHOOSE   lo cr | no unit                              2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma
-CHOOSE   lo creat | no unit                           2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma
+CHOOSE   lo cmp | no unit                             24323-8 Comprehensive metabolic 2000 panel - Serum or Plasma
+CHOOSE   lo cr | mg/dL                                2160-0 Creatinine [Mass/volume] in Serum or Plasma || 2161-8 Creatinine [Mass/volume] in Urine || 12190-5 Creatinine [Mass/volume] in Body fluid
+CHOOSE   lo cr | no unit                              2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma || 2161-8 Creatinine [Mass/volume] in Urine || 14683-7 Creatinine [Moles/volume] in Urine || 12190-5 Creatinine [Mass/volume] in Body fluid
+CHOOSE   lo creat | no unit                           2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma || 2161-8 Creatinine [Mass/volume] in Urine || 14683-7 Creatinine [Moles/volume] in Urine || 12190-5 Creatinine [Mass/volume] in Body fluid
+CHOOSE   lo creatinine | mg/dL                        2160-0 Creatinine [Mass/volume] in Serum or Plasma || 2161-8 Creatinine [Mass/volume] in Urine || 12190-5 Creatinine [Mass/volume] in Body fluid
+CHOOSE   lo crp | mg/L                                1988-5 C reactive protein [Mass/volume] in Serum or Plasma
 CHOOSE   lo crp | no unit                             1988-5 C reactive protein [Mass/volume] in Serum or Plasma
 CHOOSE   lo esr | no unit                             4537-7 Erythrocyte [Sedimentation Rate] in Blood by Westergren method || 30341-2 Erythrocyte [Sedimentation Rate] in Blood
-CHOOSE   lo glucose | mg/dL                           2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer
-CHOOSE   lo glucose | no unit                         2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood
+CHOOSE   lo ferritin | ng/mL                          2276-4 Ferritin [Mass/volume] in Serum or Plasma
+CHOOSE   lo glucose | mg/dL                           2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 2350-7 Glucose [Mass/volume] in Urine || 2342-4 Glucose [Mass/volume] in Cerebrospinal Fluid || 2344-0 Glucose [Mass/volume] in Body fluid
+CHOOSE   lo glucose | no unit                         2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood || 2350-7 Glucose [Mass/volume] in Urine || 2342-4 Glucose [Mass/volume] in Cer
+CHOOSE   lo hemoglobin | g/dL                         718-7 Hemoglobin [Mass/volume] in Blood
 CHOOSE   lo hgb | no unit                             718-7 Hemoglobin [Mass/volume] in Blood
 CHOOSE   lo inr | no unit                             6301-6 INR in Platelet poor plasma by Coagulation assay || 34714-6 INR in Blood by Coagulation assay
-CHOOSE   lo k | no unit                               2823-3 Potassium [Moles/volume] in Serum or Plasma
-CHOOSE   lo lactate | no unit                         2524-7 Lactate [Moles/volume] in Serum or Plasma || 32693-4 Lactate [Moles/volume] in Blood
+CHOOSE   lo k | mmol/L                                2823-3 Potassium [Moles/volume] in Serum or Plasma || 2828-2 Potassium [Moles/volume] in Urine || 2821-7 Potassium [Moles/volume] in Body fluid
+CHOOSE   lo k | no unit                               2823-3 Potassium [Moles/volume] in Serum or Plasma || 2828-2 Potassium [Moles/volume] in Urine || 2821-7 Potassium [Moles/volume] in Body fluid
+CHOOSE   lo lactate | no unit                         2524-7 Lactate [Moles/volume] in Serum or Plasma || 32693-4 Lactate [Moles/volume] in Blood || 2520-5 Lactate [Moles/volume] in Cerebrospinal Fluid
+CHOOSE   lo lfts | no unit                            24325-3 Hepatic function 2000 panel - Serum or Plasma
+CHOOSE   lo lipase | U/L                              3040-3 Lipase [Enzymatic activity/volume] in Serum or Plasma
+CHOOSE   lo na | mmol/L                               2951-2 Sodium [Moles/volume] in Serum or Plasma || 2955-3 Sodium [Moles/volume] in Urine || 2950-4 Sodium [Moles/volume] in Body fluid
+CHOOSE   lo na | no unit                              2951-2 Sodium [Moles/volume] in Serum or Plasma || 2955-3 Sodium [Moles/volume] in Urine || 2950-4 Sodium [Moles/volume] in Body fluid
 CHOOSE   lo o2 sat | %                                59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
 CHOOSE   lo oxygen saturation | %                     59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
-CHOOSE   lo phos | no unit                            2777-1 Phosphate [Mass/volume] in Serum or Plasma || 14879-1 Phosphate [Moles/volume] in Serum or Plasma
+CHOOSE   lo phos | no unit                            2777-1 Phosphate [Mass/volume] in Serum or Plasma || 14879-1 Phosphate [Moles/volume] in Serum or Plasma || 2778-9 Phosphate [Mass/volume] in Urine
 CHOOSE   lo plt | no unit                             777-3 Platelets [#/volume] in Blood by Automated count || 26515-7 Platelets [#/volume] in Blood
+CHOOSE   lo potassium | mmol/L                        2823-3 Potassium [Moles/volume] in Serum or Plasma || 2828-2 Potassium [Moles/volume] in Urine || 2821-7 Potassium [Moles/volume] in Body fluid
+CHOOSE   lo potassium | no unit                       2823-3 Potassium [Moles/volume] in Serum or Plasma || 2828-2 Potassium [Moles/volume] in Urine || 2821-7 Potassium [Moles/volume] in Body fluid
 CHOOSE   lo sat | %                                   59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
-CHOOSE   lo t bili | no unit                          1975-2 Bilirubin.total [Mass/volume] in Serum or Plasma || 14631-6 Bilirubin.total [Moles/volume] in Serum or Plasma
+CHOOSE   lo t bili | no unit                          1975-2 Bilirubin.total [Mass/volume] in Serum or Plasma || 14631-6 Bilirubin.total [Moles/volume] in Serum or Plasma || 1974-5 Bilirubin.total [Mass/volume] in Body fluid
+CHOOSE   lo triglycerides | mg/dL                     2571-8 Triglyceride [Mass/volume] in Serum or Plasma || 12228-3 Triglyceride [Mass/volume] in Body fluid
+CHOOSE   lo triglycerides | no unit                   2571-8 Triglyceride [Mass/volume] in Serum or Plasma || 12228-3 Triglyceride [Mass/volume] in Body fluid
 CHOOSE   lo trop | ng/mL                              10839-9 Troponin I.cardiac [Mass/volume] in Serum or Plasma || 6598-7 Troponin T.cardiac [Mass/volume] in Serum or Plasma
-CHOOSE   lo uric acid | no unit                       3084-1 Urate [Mass/volume] in Serum or Plasma
+CHOOSE   lo tsh | mIU/L                               3016-3 Thyrotropin [Units/volume] in Serum or Plasma
+CHOOSE   lo tsh | no unit                             3016-3 Thyrotropin [Units/volume] in Serum or Plasma
+CHOOSE   lo uric acid | no unit                       3084-1 Urate [Mass/volume] in Serum or Plasma || 3086-6 Urate [Mass/volume] in Urine || 3085-8 Urate [Mass/volume] in Synovial fluid
 CHOOSE   lo vitamin d | ng/mL                         1989-3 25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma || 62292-8 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma
-CHOOSE   lo wbc | K/uL                                6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
-CHOOSE   lo wbc | no unit                             6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
-CHOOSE   lo white blood cells | K/uL                  6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
+CHOOSE   lo wbc | K/uL                                6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood || 26466-3 Leukocytes [#/volume] in Body fluid
+CHOOSE   lo wbc | no unit                             6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood || 30405-5 Leukocytes [#/volume] in Urine || 5821-4 Leukocytes [#/area] in Urine sediment by Microscopy high power field || 26465-5 Leukocytes [#/volume] in Cerebrospinal Fluid || 26466-3 Leukocytes [#/volume] in Body fluid
+CHOOSE   lo white blood cells | K/uL                  6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood || 26466-3 Leukocytes [#/volume] in Body fluid
 CHOOSE   rx asa | 81                                  1191 aspirin
 CHOOSE   rx aspart |                                  51428 insulin aspart, human
 CHOOSE   rx black cohosh |                            236665 black cohosh extract
+CHOOSE   rx dilt | 120 mg                             3443 diltiazem || 540618 Dilt
+CHOOSE   rx doxy | 100 mg                             3640 doxycycline || 544837 Doxy
 CHOOSE   rx fish oil |                                4419 fish oils
 CHOOSE   rx hctz | 12.5 mg                            5487 hydrochlorothiazide || 199903 hydrochlorothiazide 12.5 MG Oral Capsule || 429503 hydrochlorothiazide 12.5 MG Oral Tablet
 CHOOSE   rx heparin |                                 235473 heparin, porcine || 5224 heparin
@@ -78,29 +101,12 @@ NONE     rx roxinol | 10 mg
 NONE     rx roxinol | 15 mg                           
 NONE     rx solumedrol | 125 mg                       
 NONE     rx vanc |                                    
-ONE      lo alb | g/dL                                1751-7 Albumin [Mass/volume] in Serum or Plasma
-ONE      lo alt | U/L                                 1742-6 Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
-ONE      lo bilirubin | mg/dL                         1975-2 Bilirubin.total [Mass/volume] in Serum or Plasma
 ONE      lo blood pressure | no unit                  85354-9 Blood pressure panel with all children optional
 ONE      lo bp | no unit                              85354-9 Blood pressure panel with all children optional
 ONE      lo breathing rate | no unit                  9279-1 Respiratory rate
-ONE      lo calcium | mg/dL                           17861-6 Calcium [Mass/volume] in Serum or Plasma
-ONE      lo cmp | no unit                             24323-8 Comprehensive metabolic 2000 panel - Serum or Plasma
-ONE      lo cr | mg/dL                                2160-0 Creatinine [Mass/volume] in Serum or Plasma
-ONE      lo creatinine | mg/dL                        2160-0 Creatinine [Mass/volume] in Serum or Plasma
-ONE      lo crp | mg/L                                1988-5 C reactive protein [Mass/volume] in Serum or Plasma
-ONE      lo ferritin | ng/mL                          2276-4 Ferritin [Mass/volume] in Serum or Plasma
 ONE      lo heart rate | no unit                      8867-4 Heart rate
 ONE      lo height | cm                               8302-2 Body height
-ONE      lo hemoglobin | g/dL                         718-7 Hemoglobin [Mass/volume] in Blood
 ONE      lo hr | no unit                              8867-4 Heart rate
-ONE      lo k | mmol/L                                2823-3 Potassium [Moles/volume] in Serum or Plasma
-ONE      lo lfts | no unit                            24325-3 Hepatic function 2000 panel - Serum or Plasma
-ONE      lo lipase | U/L                              3040-3 Lipase [Enzymatic activity/volume] in Serum or Plasma
-ONE      lo na | mmol/L                               2951-2 Sodium [Moles/volume] in Serum or Plasma
-ONE      lo na | no unit                              2951-2 Sodium [Moles/volume] in Serum or Plasma
-ONE      lo potassium | mmol/L                        2823-3 Potassium [Moles/volume] in Serum or Plasma
-ONE      lo potassium | no unit                       2823-3 Potassium [Moles/volume] in Serum or Plasma
 ONE      lo pulse | no unit                           8867-4 Heart rate
 ONE      lo rr | no unit                              9279-1 Respiratory rate
 ONE      lo spo2 | %                                  59408-5 Oxygen saturation in Arterial blood by Pulse oximetry
@@ -108,10 +114,6 @@ ONE      lo spo2 | no unit                            59408-5 Oxygen saturation 
 ONE      lo t | no unit                               8310-5 Body temperature
 ONE      lo temp | no unit                            8310-5 Body temperature
 ONE      lo temperature | C                           8310-5 Body temperature
-ONE      lo triglycerides | mg/dL                     2571-8 Triglyceride [Mass/volume] in Serum or Plasma
-ONE      lo triglycerides | no unit                   2571-8 Triglyceride [Mass/volume] in Serum or Plasma
-ONE      lo tsh | mIU/L                               3016-3 Thyrotropin [Units/volume] in Serum or Plasma
-ONE      lo tsh | no unit                             3016-3 Thyrotropin [Units/volume] in Serum or Plasma
 ONE      lo weight | kg                               29463-7 Body weight
 ONE      lo wt | kg                                   29463-7 Body weight
 ONE      lo wt | lb                                   29463-7 Body weight
@@ -157,10 +159,8 @@ ONE      rx coumadin |                                202421 Coumadin
 ONE      rx depakote |                                216459 Depakote
 ONE      rx dexamethasone | 7 mg                      3264 dexamethasone
 ONE      rx digoxin |                                 3407 digoxin
-ONE      rx dilt | 120 mg                             540618 Dilt (+1 with this strength: 24 HR diltiazem hydrochloride 120 MG Extended Release Oral Capsule [Dilt])
 ONE      rx doxepin | 3 mg                            3638 doxepin (+2 with this strength: doxepin 3 MG Oral Tablet [Silenor] / doxepin 3 MG Oral Tablet)
 ONE      rx doxepin | 6 mg                            3638 doxepin (+2 with this strength: doxepin 6 MG Oral Tablet [Silenor] / doxepin 6 MG Oral Tablet)
-ONE      rx doxy | 100 mg                             544837 Doxy (+1 with this strength: doxycycline hyclate 100 MG Injection [Doxy])
 ONE      rx dyazide |                                 23742 Dyazide
 ONE      rx eliquis | 2.5 mg                          1364436 Eliquis (+1 with this strength: apixaban 2.5 MG Oral Tablet [Eliquis])
 ONE      rx enoxaparin | 40 mg                        67108 enoxaparin

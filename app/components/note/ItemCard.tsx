@@ -7,7 +7,8 @@ import { LocalTime } from "@/components/LocalDay";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
-import { FIELD_NAME, fieldsOf, hasCodes, isUnsure, itemWords, KIND_NAME, LABEL_HELP, LABEL_NAME, lineAt, NO_CODE, questions, UNSURE } from "@/lib/items";
+import { FIELD_NAME, fieldsOf, hasCodes, isUnsure, itemWords, KIND_NAME, LABEL_HELP, LABEL_NAME, lineAt, NO_CODE, ownLook, questions, UNSURE } from "@/lib/items";
+import { lineText } from "@/lib/lines";
 import { type AppError, type CodeOption, type FieldName, type Item, LABELS, type NoteView } from "@/lib/types";
 import { ItemForm } from "./ItemForm";
 import { TINT } from "./kinds";
@@ -20,7 +21,9 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
   const [pick, setPick] = useState<{ rev: number; label?: string; code?: string }>({ rev: i.rev });
   const mine = pick.rev === i.rev ? pick : { rev: i.rev };
   const unsure = isUnsure(i);
-  const code = mine.code ?? (i.code?.state === "one" ? i.code.suggested : !i.code || i.code.state === "none" || i.code.state === "failed" ? "none" : undefined);
+  // An earlier choice is chosen again, so that one click confirms it.
+  const before = i.was ? (i.was.code ? (i.code?.options.some((o) => o.code === i.was!.code!.code) ? i.was.code.code : undefined) : "none") : undefined;
+  const code = mine.code ?? before ?? (i.code?.state === "one" ? i.code.suggested : !i.code || i.code.state === "none" || i.code.state === "failed" ? "none" : undefined);
   const words = itemWords(note.text, i);
   const fields = fieldsOf(note.text, i);
   const line = lineAt(note.lines, i.name);
@@ -54,6 +57,23 @@ export function ItemCard({ note, item: i, checked, selected, userId, onSelect, o
           <span className={`inline-flex items-center rounded-[30px] px-3 py-1 text-[12px] font-medium ${TINT[i.kind]}`}>{KIND_NAME[i.kind]}</span>
           {unsure ? <span className="inline-flex items-center rounded-[30px] border-2 border-dashed border-ink px-3 py-0.5 text-[12px] font-medium">{UNSURE}</span> : <Badge tone="outline">{LABEL_NAME[i.label]}</Badge>}
         </div>
+        {open && i.again ? (
+          <div className="flex flex-col gap-1 rounded-[4px] border-l-2 border-ink bg-cream px-2 py-1.5 text-[13px]">
+            <p className="font-medium">{i.was ? "Please confirm again" : "Please look at this one on its own"}</p>
+            <p>{i.again}</p>
+            {i.was ? (
+              <p className="text-graphite">
+                Earlier choice: {LABEL_NAME[i.was.label]}
+                {hasCodes(i.kind) ? `, ${i.was.code ? `${i.was.code.code} ${i.was.code.name}` : "no code"}` : ""}, by {i.was.by}, <LocalTime iso={i.was.at} />
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+        {open && (unsure || i.again || ownLook(i)) && line ? (
+          <p className="text-[13px] break-words text-graphite">
+            Line {line.n}: &quot;{lineText(note, line.n)}&quot;
+          </p>
+        ) : null}
         {i.why && open ? <p className="text-[14px] text-graphite">{i.why}</p> : null}
         {open
           ? Object.entries(i.check ?? {}).map(([f, why]) => (

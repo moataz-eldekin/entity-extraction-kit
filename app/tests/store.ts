@@ -42,7 +42,7 @@ async function main() {
   const version = n.version;
   await refused("a refused change", 409, () => store.updateNote("n1", (x) => confirm(x, "met", { textRev: 1, rev: 1 }, moreau)));
   same("writes nothing", (await store.getNote("n1"))!.version, version);
-  same("the list counts", rowsOf(await store.listNotes()).find((r) => r.id === "n1")!.confirmed, 2);
+  same("the list counts: after a change nothing is confirmed, and the note is not checked", ((r) => [r.confirmed, r.notChecked])(rowsOf(await store.listNotes()).find((r) => r.id === "n1")!), [0, true]);
   await store.deleteNote("n1");
   check("deleted", (await store.getNote("n1")) === undefined);
   await refused("delete again", 404, () => store.deleteNote("n1"));

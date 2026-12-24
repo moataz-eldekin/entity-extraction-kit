@@ -1,4 +1,4 @@
-Browser pass on the production build, December 24, 2026, demo mode, Chromium. Run three scripts, all output lines:
+Browser pass on the production build, December 24, 2026, Chromium. Three scripts in demo mode, and one (the last 22 lines) with a made-up Sully on this computer. All output lines:
 
 ok   export before: nothing listed, 28 counted
 ok   no download link before
@@ -54,13 +54,17 @@ ok   ask again: fails the same way, no lock
 ok   typed text is kept over a page change
 ok   three added by hand
 ok   three exported
-ok   changed line: its confirmation is gone, others stay
+ok   the edit box says what a change does
+ok   one line changed: no confirmation counts any more
 ok   changed line is marked
-ok   and the item is unsure
+ok   the card asks again and shows the earlier choice and the new line
+ok   no button for all of them
+ok   one click confirms an earlier choice again
 ok   other person sees the newest
 ok   stale decision is refused, with the name
 ok   no answer: confirmed is not shown as final
 ok   recovers
+ok   a line at the end: confirmations are gone too
 ok   two people change the text: told, text kept
 ok   start again has the newest
 ok   failed save: form and choice stay
@@ -80,3 +84,25 @@ ok   admin sees People
 ok   without a login: the login page, and then back
 ok   back to the note after login
 ok   deleted: the other page says so
+ok   urine line: one question for the block, with the line
+ok   the button for all leaves the lab items out
+ok   answered: urine codes are suggested
+ok   and then they can be confirmed together
+ok   mixed: each item offers its codes by sample
+ok   before: three exported
+ok   a heading changed: nothing is exported
+ok   the page says why, and has no download link
+ok   read again, another label: both are shown, and the label is a question
+ok   read again, the same label: one click
+ok   only that one is exported
+ok   found only by the look for names, second reading down: an unsure card
+ok   an allergy called a warning: an unsure card
+ok   a value that is not in the line is told on the card
+ok   words that are not in the note: in the list without a place
+ok   0,5 mg: no product, and the reason
+ok   looked at: folded with the name, never gone
+ok   read again and M1 finds less: everything is still there
+ok   half a list from a filter: not checked
+ok   375 px, with the question and the list: no sideways scroll
+ok   reader: sees the question and the list, without buttons
+ok   reader is refused by the server there too

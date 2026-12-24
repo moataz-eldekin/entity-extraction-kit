@@ -19,6 +19,7 @@ curl "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=metformin&search=2"
 export default async function DevelopersPage() {
   await connection();
   await requirePageUser();
+  const loinc = file(process.cwd(), "config", "LOINC_short_license.txt").trim();
   const script = file(process.cwd(), "examples", "extract.mjs");
   const results = JSON.parse(file(TEST_DATA_DIR, "plain", "result.json")) as Result[];
   const sample = JSON.parse(file(TEST_DATA_DIR, "plain", "p01-diabetes-visit.json")) as { items: unknown[] };
@@ -65,6 +66,7 @@ export default async function DevelopersPage() {
           <Block title="What comes back (first 4 items of the first sample)" text={JSON.stringify({ items: sample.items.slice(0, 4) }, null, 2)} />
           <Block title="Codes" text={CODES} />
           <Block title="The export of this app" text={EXPORT} />
+          <Block title="LOINC notice" text={loinc} />
         </div>
       </section>
     </div>

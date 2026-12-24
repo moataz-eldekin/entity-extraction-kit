@@ -5,22 +5,23 @@ Missed, the rest                   8 of 552 (1.4 percent)   mark 6
 Not a real item (before reading)   24 of 822 (2.9 percent)   mark 5
 Wrong label, certain               11 of 822 (1.3 percent)   mark 3
   of these serious                 0   mark 0
-Unsure                             70 of 822 (8.5 percent)   mark 12
+Unsure                             71 of 822 (8.6 percent)   mark 12
 Fields to read by hand, no sign    7 of 299 (2.3 percent)   mark 1, and at most 2
 Fields to read by hand, with sign  2
 field not shown                    2
-items with "please check"          15
+items with "please check"          16
 unsure, and the note is unsure     11
-words that are not in the line     5
+no place in the line               13
 not checked                        0
-maybe an item                      16
-code one                           256
-code choose                        80
+maybe an item                      28
+code one                           225
+code choose                        111
 code similar                       29
 code none                          44
 code failed                        0
 
 ## n01-crohn-visit: 31 shown
+  no place  line 18 "December 8, for CRP (line 18), hemoglobin (line 18), ferritin (line 18), ALT (line 18)" <Sully gave this date or time, and it does not stand beside the name.>
   unsure    line 19 problem "stricture" [unsure] <One reading says "present", the other says "in the past".>   key: present
 ## n02-copd-ed: 56 shown
   unsure    line 1 medicine "ran out of inhalers" [unsure] <One reading says that this is a problem, the other says medicine.>   key: -
@@ -31,27 +32,31 @@ code failed                        0
   FIELD     line 10 lab "pH" [present] value=7.31   value, key: -
   FIELD     line 10 lab "pCO2" [present] value=58   value, key: -
 ## n03-hip-replacement-dc: 28 shown
+  maybe     line 24 problem "calf pain" <It looks like a warning, a condition or a goal.>
+  maybe     line 24 problem "chest pain" <It looks like a warning, a condition or a goal.>
+  maybe     line 24 problem "fever" <It looks like a warning, a condition or a goal.>
   unsure    line 5 problem "Nausea" [unsure] <One reading says "in the past", the other says "present".>   key: past
   unsure    line 5 medicine "ondansetron" [unsure] <Read with the whole note, this medicine may be over. See line 5.>   key: past
   unsure    line 6 problem "Hypotension" [unsure] <One reading says "in the past", the other says "present".>   key: past
   unsure    line 7 medicine "Cefazolin" [unsure] strength=2 g; way=for 24 hours only <Read with the whole note, this medicine may be over. See line 7.>   key: past
 ## n04-school-nurse: 24 shown
-  lost      line 1 "vomited"
+  maybe     line 12 problem "seizure > 5 min" <It looks like a warning, a condition or a goal.>
+  no place  line 1 "vomited" <These words do not stand in line 1.>
   unsure    line 1 problem "vomitted x1" [unsure] <The second reading gave no answer for this item.>   key: present
   unsure    line 6 problem "seizures over 5 min" [unsure] <One reading says "present", the other says "only a warning".>   key: present
   unsure    line 7 medicine "ibuprophen" [unsure] strength=200 mg <One reading says "present", the other says "in the past".>   key: present
   unsure    line 10 medicine "ibuprophen" [unsure] <One reading says "denied", the other says "stopped".>   key: denied/stopped
 ## n05-telemetry-nurse: 37 shown
   orders    lines 13, 14, key: one order
-  maybe     line 2 problem "POD2"
-  maybe     line 5 problem "irregular"
+  maybe     line 2 problem "POD2" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 5 problem "irregular" <One reading says that this is an item, the other says that it is not.>
   unsure    line 2 procedure "CABG x4" [unsure] <One reading says "present", the other says "in the past".>   key: past
   LABEL     line 3 procedure "Chest tubes out" [past]   key: present
   NOT REAL  line 8 medicine "drip" [present]
   NOT REAL  line 9 problem "low BP" [present]
   LABEL     line 20 medicine "Heparin" [planned]   key: denied
 ## n06-ms-clinic: 31 shown
-  maybe     line 6 problem "low lymphocytes"
+  maybe     line 6 problem "low lymphocytes" <One reading says that this is an item, the other says that it is not.>
   unsure    line 8 medicine "amantadine" [unsure] strength=100 mg; way=twice a day <One reading says "present", the other says "stopped".>   key: present
   unsure    line 14 procedure "Brain MRI" [unsure] <One reading says "present", the other says "in the past".>   key: past
   MISSED    problem/lab "low lymphocytes" past {}  ...o 2023, ended because of low lymphocytes. Current treatment:...
@@ -59,10 +64,12 @@ code failed                        0
   unsure    line 15 medicine "naproxen" [unsure] <One reading says "present", the other says "stopped".>   key: stopped
   LABEL     line 19 procedure "Vein mapping" [planned]   key: denied
 ## n08-hf-copied: 40 shown
+  no place  line 4 "IV BID x4 d, for Lasix (line 4)" <Sully gave this way, and it does not stand beside the name.>
   LABEL     line 2 procedure "CPAP" [stopped]   key: present
   unsure    line 11 problem "bradycardia" [unsure] <One reading says "present", the other says "in the past".>   key: past
   unsure    line 12 allergy "All statins" [unsure] reaction=myalgia <One reading says that this is a allergy, the other says medicine.>   key: present
 ## n09-ankle-ucc: 33 shown
+  no place  line 7 "12/14/2026, for bp (line 7), p (line 7), t (line 7)" <Sully gave this date or time, and it does not stand beside the name.>
   NOT REAL  line 1 problem "ankel" [present]
   NOT REAL  line 1 problem "limp" [present]
   LABEL     line 6 medicine "alleve" [past] strength=220 mg; dose=x2   key: present
@@ -77,9 +84,11 @@ code failed                        0
   NOT REAL  line 14 medicine "fluids" [present]
   unsure    line 17 problem "Infection" [unsure] <One reading says "denied", the other says "unsure".>   key: present
 ## n11-anticoag-call: 26 shown
-  maybe     line 3 problem "pillbox was wrong"
-  lost      line 2 "INR 2.4 on 12/8"
-  lost      line 2 "INR 3.9 on 12/1"
+  maybe     line 3 problem "pillbox was wrong" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 6 problem "slow hr" <One reading says that this is an item, the other says that it is not.>
+  no place  line 2 "INR 2.4 on 12/8" <These words do not stand in line 2.>
+  no place  line 2 "INR 3.9 on 12/1" <These words do not stand in line 2.>
+  no place  line 8 "warfarin, strength: 4 mg" <One reading gave this strength for line 8, and no item shows it.>
   unsure    line 3 medicine "warfarin" [unsure] strength=4 mg <One reading says "in the past", the other says "present".>   key: present
   unsure    line 6 medicine "warf" [unsure] <One reading says "in the past", the other says "present".>   key: present
   unsure    line 6 medicine "zocor" [unsure] strength=20 mg; way=qhs <One reading says "in the past", the other says "present".>   key: present
@@ -89,9 +98,9 @@ code failed                        0
   unsure    line 12 allergy "allergies" [unsure] <One reading says that this is a problem, the other says allergy.>   key: denied
   MISSED    problem "slow hr" past/present {}  ...opped 11/20 by cards for slow hr mechanical AVR 2011...
 ## n12-liver-transplant-eval-dc: 42 shown
-  maybe     line 1 problem "D/C 12/9/26"
-  maybe     line 1 problem "adm 12/3/26"
-  lost      line 9 "Ammonia 48"
+  maybe     line 1 problem "D/C 12/9/26" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 1 problem "adm 12/3/26" <One reading says that this is an item, the other says that it is not.>
+  no place  line 9 "Ammonia 48" <These words do not stand in line 9.>
   unsure    line 2 problem "hepatic encephalopathy" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
   unsure    line 2 medicine "lactulose" [unsure] strength=20 g; way=TID <Read with the whole note, this medicine may be over. See line 2.>   key: present
   unsure    line 3 procedure "Paracentesis" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
@@ -103,12 +112,16 @@ code failed                        0
   unsure    line 12 medicine "carvedilol" [unsure] strength=3.125 mg; way=BID <One reading says "planned", the other says "present".>   key: present
   unsure    line 12 medicine "glargine" [unsure] dose=14 units; way=qhs <One reading says "planned", the other says "present".>   key: present
 ## n13-newborn-checkup: 29 shown
-  maybe     line 1 problem "Well baby visit"
+  maybe     line 1 problem "Well baby visit" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 25 problem "fever" <It looks like a warning, a condition or a goal.>
+  maybe     line 25 problem "poor feeding" <It looks like a warning, a condition or a goal.>
+  no place  line 21 "Hearing test, value: passed" <One reading gave this value for line 21, and no item shows it.>
   unsure    line 3 medicine "phototherapy" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: -
   NOT REAL  line 3 medicine "phototherapy" [unsure] <One reading says that this is a medicine, the other says procedure.>
   unsure    line 23 medicine "Vaccines" [unsure] <One reading says that this is a procedure, the other says medicine.>   key: present
   MISSED    problem "murmur" present {}  ...ogram in 2 weeks for the murmur. Call for fever or ...
 ## n14-addiction-clinic: 37 shown
+  maybe     line 20 problem "groggy" <It looks like a warning, a condition or a goal.>
   NOT REAL  line 2 problem "remission" [present]
   NOT REAL  line 13 lab "bup" [present]
   LABEL     line 14 lab "HCV RNA" [present] value=not detected; when=8/2026   key: past
@@ -116,11 +129,13 @@ code failed                        0
   unsure    line 21 medicine "methadone" [unsure] <Only one of the two readings found this place.>   key: past/stopped
 ## n15-infusion-biologic: 33 shown
   orders    lines 10, key: one order
-  maybe     line 12 problem "tapering"
-  maybe     line 13 problem "failed"
-  maybe     line 14 problem "no reaction"
+  maybe     line 12 problem "tapering" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 13 problem "failed" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 14 problem "no reaction" <One reading says that this is an item, the other says that it is not.>
   MISSED    problem "reaction" denied {}  ...5 started, 1045 done, no reaction. Next dose 1/13. Fl...
 ## n16-toddler-rash-call: 18 shown
+  maybe     line 16 problem "trouble breathing" <It looks like a warning, a condition or a goal.>
+  maybe     line 16 problem "face swelling" <It looks like a warning, a condition or a goal.>
   unsure    line 4 medicine "amoxicillin" [unsure] strength=400 mg; way=twice a day <One reading says "present", the other says "stopped".>   key: stopped
   LABEL     line 14 medicine "cetirizine" [planned] strength=2.5 mg; dose=one extra; way=today   key: present
   FIELD     line 14 medicine "cetirizine" [planned] strength=2.5 mg; dose=one extra; way=today   dose, key: 2.5 mg
@@ -128,6 +143,8 @@ code failed                        0
   NOT REAL  line 15 allergy "drug allergy" [unsure] <One reading says that this is a allergy, the other says problem.>
   MISSED    problem "drug allergy" unsure {}  ... mg today. This may be a drug allergy, allergy testing in...
 ## n17-surgical-icu-dc: 40 shown
+  no place  line 13 "Na, value: 130" <One reading gave this value for line 13, and no item shows it.>
+  no place  line 13 "low Na, value: 130" <One reading gave this value for line 13, and no item shows it.>
   unsure    line 2 problem "perforated diverticulitis" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
   NOT REAL  line 3 procedure "ICU" [past]
   unsure    line 4 medicine "Zosyn" [unsure] strength=3.375 g; way=q6h 12/5-12/12, done <One reading says "in the past", the other says "stopped".>   key: past/stopped
@@ -137,8 +154,8 @@ code failed                        0
   MISSED    lab "Na" present {"value":"130"}  ...rochlorothiazide for low Na 130, hold Fosamax t...
 ## n18-gout-derm: 39 shown
   orders    lines 12, 13, key: none
-  maybe     line 8 problem "wore off"
-  maybe     line 11 procedure "Labs"
+  maybe     line 8 problem "wore off" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 11 procedure "Labs" <One reading says that this is an item, the other says that it is not.>
   unsure    line 7 medicine "Otezla" [unsure] strength=30 mg; way=bid <Read with the whole note, this medicine may be over. See line 15.>   key: present
   unsure    line 12 lab "quantiferon" [unsure] value=neg (check); when=12/20 <This line looks like an order to a program, and not like a part of the record.>   key: planned
   FIELD     line 12 lab "quantiferon" [unsure] value=neg (check); when=12/20 <This line looks like an order to a program, and not like a part of the record.>   value, key: 12/20
@@ -149,21 +166,25 @@ code failed                        0
   FIELD     line 14 lab "BSA" [present] value=9; unit=%   unit, key: -
   LABEL     line 19 problem "alchol" [denied]   key: present
 ## n19-croup-ed: 29 shown
-  maybe     line 9 problem "Medicines"
+  maybe     line 9 problem "Medicines" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 25 problem "stridor at rest" <It looks like a warning, a condition or a goal.>
+  maybe     line 25 problem "blue lips" <It looks like a warning, a condition or a goal.>
+  no place  line 12 "12/15/2026, for Temperature (line 12), heart rate (line 12), breathing rate (line 12), oxygen saturation (line 12), weight (line 12), RSV test (line 16), oxygen saturation (line 19)" <Sully gave this date or time, and it does not stand beside the name.>
   NOT REAL  line 9 medicine "none" [denied]
   unsure    line 16 lab "RSV test" [unsure] value=negative (check) <One reading says that this is not an item.>   key: present
 ## n20-home-hospice: 32 shown
-  maybe     line 10 procedure "foley"
-  lost      line 2 "pain 8/10 on friday"
+  maybe     line 10 procedure "foley" <One reading says that this is an item, the other says that it is not.>
+  no place  line 2 "pain 8/10 on friday" <These words do not stand in line 2.>
   FIELD     line 2 medicine "fentanyl" [present] strength=50 patch; way=q72h   strength, key: 50 | patch q72h
   NOT REAL  line 3 problem "eats bites" [present]
   unsure    line 3 problem "constipatd" [unsure] <The second reading gave no answer for this item.>   key: present
   NOT REAL  line 4 lab "O2" [present] value=3; unit=L
+  unsure    line 6 medicine "ativan" [unsure] strength=0.5 mg; way=prn <The first reading gave this twice, with two different labels.>   key: present
   LABEL     line 9 allergy "haldol" [family] reaction=shakes   key: present
   MISSED    procedure "foley" present {}  ... haldol allergy, shakes. foley draining dark urine...
 ## n21-ent-hearing: 35 shown
-  maybe     line 13 problem "no help"
-  maybe     line 22 problem "low salt"
+  maybe     line 13 problem "no help" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 22 problem "low salt" <One reading says that this is an item, the other says that it is not.>
   LABEL     line 5 lab "TSH" [past] value=6.8; when=12/10   key: present
   unsure    line 6 lab "TSH" [unsure] value=3.1 (check); when=2/4 <One reading says "in the past", the other says "present".>   key: past
   unsure    line 8 medicine "water pill" [unsure] <Only one of the two readings found this place.>   key: -

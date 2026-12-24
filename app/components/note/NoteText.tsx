@@ -145,7 +145,7 @@ function LineText({ text, line, items, checked, selected, onSelect }: { text: st
 
 function Mark({ item: i, value, checked, selected, onSelect, children }: { item: Item; value: string; checked: boolean; selected: boolean; onSelect: () => void; children: React.ReactNode }) {
   const label = isUnsure(i) ? "unsure" : i.label === "present" ? "" : LABEL_NAME[i.label].toLowerCase();
-  const state = i.confirmed ? (checked ? "confirmed" : "checking...") : "";
+  const state = i.confirmed ? (checked ? "confirmed" : "checking...") : i.again ? "confirm again" : "";
   return (
     <mark
       id={`mark-${i.id}`}
@@ -158,7 +158,7 @@ function Mark({ item: i, value, checked, selected, onSelect, children }: { item:
         e.preventDefault();
         onSelect();
       }}
-      className={`scroll-mt-24 mx-0.5 cursor-pointer rounded-[4px] box-decoration-clone px-1 py-0.5 ${TINT[i.kind]} ${selected ? "outline-3 outline-offset-1 outline-ink" : isUnsure(i) && isOpen(i) ? "outline-2 outline-offset-1 outline-ink outline-dashed" : ""}`}
+      className={`scroll-mt-24 mx-0.5 cursor-pointer rounded-[4px] box-decoration-clone px-1 py-0.5 ${TINT[i.kind]} ${selected ? "outline-3 outline-offset-1 outline-ink" : (isUnsure(i) || i.again) && isOpen(i) ? "outline-2 outline-offset-1 outline-ink outline-dashed" : ""}`}
     >
       {children}
       <span className="ml-1 text-[11px] font-medium whitespace-nowrap select-none">

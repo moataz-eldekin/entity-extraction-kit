@@ -1,21 +1,28 @@
+CHOOSE   lo a1c | %                                   4548-4 Hemoglobin A1c/Hemoglobin.total in Blood
 CHOOSE   lo a1c | no unit                             4548-4 Hemoglobin A1c/Hemoglobin.total in Blood || 59261-8 Hemoglobin A1c/Hemoglobin.total standardized per IFCC-RMP for CDT in Blood
 CHOOSE   lo bmp | no unit                             24321-2 Basic metabolic 2000 panel - Serum or Plasma || 51990-0 Basic metabolic panel - Blood
-CHOOSE   lo cr | no unit                              2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma
-CHOOSE   lo glucose | no unit                         2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood
-CHOOSE   lo hct | %                                   4544-3 Hematocrit [Volume Fraction] of Blood by Automated count || 20570-8 Hematocrit [Volume Fraction] of Blood by calculation
+CHOOSE   lo bnp | pg/mL                               30934-4 Natriuretic peptide B [Mass/volume] in Serum or Plasma
+CHOOSE   lo cr | mg/dL                                2160-0 Creatinine [Mass/volume] in Serum or Plasma || 2161-8 Creatinine [Mass/volume] in Urine || 12190-5 Creatinine [Mass/volume] in Body fluid
+CHOOSE   lo cr | no unit                              2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma || 2161-8 Creatinine [Mass/volume] in Urine || 14683-7 Creatinine [Moles/volume] in Urine || 12190-5 Creatinine [Mass/volume] in Body fluid
+CHOOSE   lo creatinine | mg/dL                        2160-0 Creatinine [Mass/volume] in Serum or Plasma || 2161-8 Creatinine [Mass/volume] in Urine || 12190-5 Creatinine [Mass/volume] in Body fluid
+CHOOSE   lo glucose | no unit                         2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood || 2350-7 Glucose [Mass/volume] in Urine || 2342-4 Glucose [Mass/volume] in Cer
+CHOOSE   lo hct | %                                   4544-3 Hematocrit [Volume Fraction] of Blood by Automated count || 20570-8 Hematocrit [Volume Fraction] of Blood by calculation || 11153-4 Hematocrit [Volume Fraction] of Body fluid by calculation
 CHOOSE   lo hemoglobin | no unit                      718-7 Hemoglobin [Mass/volume] in Blood
 CHOOSE   lo hgb | no unit                             718-7 Hemoglobin [Mass/volume] in Blood
 CHOOSE   lo inr | no unit                             6301-6 INR in Platelet poor plasma by Coagulation assay || 34714-6 INR in Blood by Coagulation assay
-CHOOSE   lo k | no unit                               2823-3 Potassium [Moles/volume] in Serum or Plasma
+CHOOSE   lo k | mmol/L                                2823-3 Potassium [Moles/volume] in Serum or Plasma || 2828-2 Potassium [Moles/volume] in Urine || 2821-7 Potassium [Moles/volume] in Body fluid
+CHOOSE   lo k | no unit                               2823-3 Potassium [Moles/volume] in Serum or Plasma || 2828-2 Potassium [Moles/volume] in Urine || 2821-7 Potassium [Moles/volume] in Body fluid
 CHOOSE   lo ldl | mg/dL                               13457-7 Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation || 18262-6 Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay || 2089-1 Cholesterol in LDL [Mass/volume] in Serum or Plasma
-CHOOSE   lo na | no unit                              2951-2 Sodium [Moles/volume] in Serum or Plasma
+CHOOSE   lo na | mmol/L                               2951-2 Sodium [Moles/volume] in Serum or Plasma || 2955-3 Sodium [Moles/volume] in Urine || 2950-4 Sodium [Moles/volume] in Body fluid
+CHOOSE   lo na | no unit                              2951-2 Sodium [Moles/volume] in Serum or Plasma || 2955-3 Sodium [Moles/volume] in Urine || 2950-4 Sodium [Moles/volume] in Body fluid
 CHOOSE   lo oxygen saturation | %                     59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
 CHOOSE   lo plt | no unit                             777-3 Platelets [#/volume] in Blood by Automated count || 26515-7 Platelets [#/volume] in Blood
-CHOOSE   lo potassium | no unit                       2823-3 Potassium [Moles/volume] in Serum or Plasma
+CHOOSE   lo potassium | no unit                       2823-3 Potassium [Moles/volume] in Serum or Plasma || 2828-2 Potassium [Moles/volume] in Urine || 2821-7 Potassium [Moles/volume] in Body fluid
 CHOOSE   lo sats | %                                  59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
-CHOOSE   lo sugar | no unit                           2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood
+CHOOSE   lo sugar | no unit                           2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood || 2350-7 Glucose [Mass/volume] in Urine || 2342-4 Glucose [Mass/volume] in Cer
 CHOOSE   lo trop | ng/mL                              10839-9 Troponin I.cardiac [Mass/volume] in Serum or Plasma || 6598-7 Troponin T.cardiac [Mass/volume] in Serum or Plasma
-CHOOSE   lo wbc | no unit                             6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
+CHOOSE   lo tsh | no unit                             3016-3 Thyrotropin [Units/volume] in Serum or Plasma
+CHOOSE   lo wbc | no unit                             6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood || 30405-5 Leukocytes [#/volume] in Urine || 5821-4 Leukocytes [#/area] in Urine sediment by Microscopy high power field || 26465-5 Leukocytes [#/volume] in Cerebrospinal Fluid || 26466-3 Leukocytes [#/volume] in Body fluid
 CHOOSE   rx asa | 324 mg                              1191 aspirin
 CHOOSE   rx asa | 81 mg                               1191 aspirin || 1052678 aspirin 81 MG Delayed Release Oral Tablet [Miniprin] || 1189781 aspirin 81 MG Delayed Release Oral Tablet [Ecotrin] || 1600991 aspirin 81 MG Delayed Release Oral Tablet [Aspi-Cor] || 211832 aspirin 81 MG Chewable Tablet [St. Joseph Aspirin] || 2563431 aspirin 81 MG Oral Capsule [Vazalore] || 724444 aspiri
 CHOOSE   rx hydroxizine | 25 mg                       5553 hydroxyzine || 995255 hydroxyzine pamoate 25 MG Oral Capsule [Vistaril] || 995253 hydroxyzine pamoate 25 MG Oral Capsule || 995258 hydroxyzine hydrochloride 25 MG Oral Tablet
@@ -23,17 +30,11 @@ CHOOSE   rx levothyroxin | 75 mcg                     10582 levothyroxine || 905
 NONE     lo rapid strep test | no unit                
 NONE     lo repeat trop | no unit                     
 NONE     lo urine preg test | no unit                 
-ONE      lo a1c | %                                   4548-4 Hemoglobin A1c/Hemoglobin.total in Blood
 ONE      lo blood pressure | no unit                  85354-9 Blood pressure panel with all children optional
-ONE      lo bnp | pg/mL                               30934-4 Natriuretic peptide B [Mass/volume] in Serum or Plasma
 ONE      lo bp | mmHg                                 85354-9 Blood pressure panel with all children optional
 ONE      lo bp | no unit                              85354-9 Blood pressure panel with all children optional
-ONE      lo cr | mg/dL                                2160-0 Creatinine [Mass/volume] in Serum or Plasma
-ONE      lo creatinine | mg/dL                        2160-0 Creatinine [Mass/volume] in Serum or Plasma
 ONE      lo heart rate | no unit                      8867-4 Heart rate
 ONE      lo hr | no unit                              8867-4 Heart rate
-ONE      lo k | mmol/L                                2823-3 Potassium [Moles/volume] in Serum or Plasma
-ONE      lo na | mmol/L                               2951-2 Sodium [Moles/volume] in Serum or Plasma
 ONE      lo pulse | no unit                           8867-4 Heart rate
 ONE      lo rr | no unit                              9279-1 Respiratory rate
 ONE      lo spo2 | %                                  59408-5 Oxygen saturation in Arterial blood by Pulse oximetry
@@ -41,7 +42,6 @@ ONE      lo t | no unit                               8310-5 Body temperature
 ONE      lo temp | no unit                            8310-5 Body temperature
 ONE      lo temperature | C                           8310-5 Body temperature
 ONE      lo temperature | F                           8310-5 Body temperature
-ONE      lo tsh | no unit                             3016-3 Thyrotropin [Units/volume] in Serum or Plasma
 ONE      lo weight | kg                               29463-7 Body weight
 ONE      lo wt | kg                                   29463-7 Body weight
 ONE      rx alendronate | 70 mg                       46041 alendronate (+4 with this strength: alendronic acid 70 MG Effervescent Oral Tablet [Binosto] / alendronic acid 70 MG Oral Tablet [Fosamax])

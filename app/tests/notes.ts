@@ -3,7 +3,6 @@ import { add, changeText, confirm, confirmAll, correct, newCode, readDraft, remo
 import { exportCsv, exportJson } from "../lib/export";
 import { finish, withoutStoppedRun } from "../lib/pipeline";
 import { questions } from "../lib/items";
-import { linesFromText } from "../lib/lines";
 import type { Coded } from "../lib/extract";
 import type { Note } from "../lib/types";
 import { bell, item, makeNote, moreau, TEXT } from "./fixtures";
@@ -16,10 +15,10 @@ const quotes = (n: Note) => exportJson(n).items.map((i) => i.quote);
 async function main() {
   // ---------- Confirm ----------
   let n = makeNote();
-  same("before: nothing in the export, five open", [exportJson(n).items.length, exportJson(n).counts], [0, { confirmed: 0, notConfirmed: 5, removed: 0 }]);
+  same("before: nothing in the export, five open", [exportJson(n).items.length, exportJson(n).counts], [0, { confirmed: 0, heldBack: 0, notConfirmed: 5, removed: 0, otherPlacesNotLookedAt: 0 }]);
   await refused("a CSV with nothing confirmed", 409, () => exportCsv(n));
   confirm(n, "met", saw(n, "met", { code: "6809" }), moreau);
-  same("one confirmed: only that one is listed", [quotes(n), exportJson(n).counts], [["metformin"], { confirmed: 1, notConfirmed: 4, removed: 0 }]);
+  same("one confirmed: only that one is listed", [quotes(n), exportJson(n).counts], [["metformin"], { confirmed: 1, heldBack: 0, notConfirmed: 4, removed: 0, otherPlacesNotLookedAt: 0 }]);
   const row = exportJson(n).items[0];
   same("with everything that the export promises", [row.line, row.from, row.to, row.label, row.code, row.codeSystem, row.codeListVersion, row.confirmedBy, row.details.strength?.quote], [1, 6, 15, "present", "6809", "http://www.nlm.nih.gov/research/umls/rxnorm", "RxNorm 1", "Ines Moreau", "500 mg"]);
   check("and the time", Date.now() - Date.parse(row.confirmedAt) < 5000);
@@ -87,39 +86,28 @@ async function main() {
   const edit = (text: string) => changeText(n, { textRev: n.textRev, text }, bell);
   ready();
   edit(`New first line.\n${TEXT}`);
-  same("a new line above: confirmations stay and move", [quotes(n), exportJson(n).items[0].line, n.unread], [["metformin", "chest pain", "breast cancer"], 2, [1]]);
+  same("a new line above: nothing is confirmed, the words move, the earlier choice is kept", [quotes(n), n.text.slice(get(n, "met").name.from, get(n, "met").name.to), get(n, "met").was?.label, get(n, "met").was?.code?.code, n.unread], [[], "metformin", "present", "6809", [1]]);
+  same("and one click confirms it again, with no label to choose", (confirm(n, "met", saw(n, "met", { code: "6809" }), moreau), [get(n, "met").confirmed?.by, get(n, "met").again, get(n, "met").was]), ["Ines Moreau", undefined, undefined]);
+  same("the export stays empty until M1 has read the changed note, and says so", [quotes(n), exportJson(n).changedAndNotReadAgain, exportJson(n).counts.heldBack], [[], true, 1]);
+  await refused("also as a CSV", 409, () => exportCsv(n));
   ready();
   edit(TEXT.replace("Takes metformin", "Does not take metformin"));
-  same("the line changed around the words: not confirmed, and unsure", [quotes(n), get(n, "met").label, questions(get(n, "met")).includes("label")], [["chest pain", "breast cancer"], "unsure", true]);
-  await refused("and not part of a confirmation together", 409, () => confirmAll(n, all(["met"]), moreau));
+  await refused("a changed note: not part of a confirmation together", 409, () => confirmAll(n, all(["met"]), moreau));
   ready();
   edit(TEXT.replace("500 mg", "1000 mg"));
-  same("its own words changed: gone from the list, and named in the log", [n.items.some((i) => i.id === "met"), n.log.at(-1)!.what.includes('"metformin" (line 1)')], [false, true]);
-  ready();
-  edit(`${TEXT}\nStop metformin today.`);
-  same("another line names it now: not confirmed", [quotes(n), get(n, "met").label], [["chest pain", "breast cancer"], "unsure"]);
-  ready();
-  edit(TEXT.replace("\nMother", " \n\nMother"));
-  same("only spaces: everything stays", quotes(n), ["metformin", "chest pain", "breast cancer"]);
-  ready();
-  edit(TEXT.replace("Takes metformin", "Stopped:\nTakes metformin"));
-  same("a new heading above: everything under it is read again", quotes(n), []);
-  edit(n.text);
-  ready();
-  edit(TEXT.replace("No chest", "N\no chest"));
-  same("a line cut in two: not confirmed", quotes(n), ["metformin", "breast cancer"]);
+  same("its own words changed: in the list without a place, with what it was", [n.items.some((i) => i.id === "met"), n.unplaced.map((x) => x.words), n.unplaced[0].why.includes("confirmed as present by Ines Moreau")], [false, ["metformin, strength: 500 mg, how it is taken: BID"], true]);
   ready();
   await refused("an old version", 409, () => changeText(n, { textRev: 0, text: "x" }, bell));
   await refused("empty", 400, () => edit("  "));
   await refused("too long", 400, () => edit("x".repeat(12_001)));
 
-  // Many random changes: an exported quote always stands in the note, in a line that is the same as when it was confirmed.
+  // Many random changes: whatever is changed, nothing stays confirmed, nothing is exported, and nothing is lost.
   let bad = 0;
+  let changes = 0;
   let seed = 11;
   const rnd = (k: number) => (seed = (seed * 1103515245 + 12345) % 2147483648) % k;
   for (let k = 0; k < 2000; k++) {
     ready();
-    const was = new Map(n.items.filter((i) => i.confirmed).map((i) => [i.id, TEXT.split("\n").find((l) => l.includes(TEXT.slice(i.name.from, i.name.to)))!]));
     const at = rnd(TEXT.length);
     const words = ["", " no", " metformin", "x", "\n", " denies pain", "5"][rnd(7)];
     try {
@@ -127,14 +115,11 @@ async function main() {
     } catch {
       continue;
     }
-    for (const i of n.items) {
-      if (!i.confirmed) continue;
-      const l = linesFromText(n.text).find((x) => i.name.from >= x.from && i.name.to <= x.to);
-      if (!l || n.text.slice(l.from, l.to) !== was.get(i.id)) bad++;
-    }
-    if (exportJson(n).items.length !== n.items.filter((i) => i.confirmed).length) bad++;
+    if (n.textRev === 1) continue; // the same text
+    changes++;
+    if (n.items.some((i) => i.confirmed || !questions(i).length) || exportJson(n).items.length || n.items.length + n.unplaced.length !== 5) bad++;
   }
-  same("2,000 random changes: no confirmation stays on a changed line", bad, 0);
+  same(`${changes} random changes: nothing stays confirmed, nothing is exported, nothing is lost`, [bad, changes > 1500], [0, true]);
 
   // ---------- M1 reads again ----------
   const found = (words: string, label: Coded["label"], kind: Coded["kind"] = "problem"): Coded => ({ line: 1, readings: [], ...item(n.text, words, kind, label) }) as unknown as Coded;
@@ -142,12 +127,12 @@ async function main() {
   n = makeNote();
   confirm(n, "pain", saw(n, "pain"), moreau);
   correct(n, "cancer", saw(n, "cancer", { kind: "problem", label: "past", line: 4, words: "breast cancer" }), undefined, moreau);
-  finish(n, out([found("chest pain", "present"), found("breast cancer", "present"), found("asthma", "past")]));
-  same("what people decided stays, the rest is new", n.items.filter((i) => i.id !== "met" && i.id !== "a1c").map((i) => [n.text.slice(i.name.from, i.name.to), i.label, Boolean(i.confirmed)]), [["chest pain", "denied", true], ["breast cancer", "past", false], ["asthma", "past", false]]);
+  finish(n, out([found("chest pain", "denied"), found("breast cancer", "past"), found("asthma", "unsure")]));
+  same("what people decided stays when M1 says the same, the rest is new", n.items.filter((i) => i.id !== "met" && i.id !== "a1c").map((i) => [n.text.slice(i.name.from, i.name.to), i.label, Boolean(i.confirmed)]), [["chest pain", "denied", true], ["breast cancer", "past", false], ["asthma", "unsure", false]]);
   same("nothing that an earlier reading found goes away without a word", (finish((n = makeNote()), out([found("asthma", "past")])), n.items.map((i) => [i.id === "met" || i.id === "a1c" ? i.id : n.text.slice(i.name.from, i.name.to), i.label])), [["met", "unsure"], ["chest pain", "unsure"], ["a1c", "unsure"], ["breast cancer", "unsure"], ["asthma", "past"]]);
   n = makeNote({ items: [] });
-  finish(n, { ...out([]), lost: [{ kind: "lab", line: 1, words: "A1c" }, { kind: "problem", line: 2, words: "stroke" }] });
-  same("a wrong line: the words are offered where they stand, and other words are counted", [n.maybe.map((m) => n.text.slice(m.name.from, m.name.to)), n.lost], [["A1c"], 1]);
+  finish(n, { ...out([]), lost: [{ kind: "lab", line: 1, words: "A1c", why: "x" }, { kind: "problem", line: 2, words: "stroke", why: "x" }] });
+  same("a wrong line: the words are offered where they stand, and other words are listed", [n.maybe.map((m) => n.text.slice(m.name.from, m.name.to)), n.unplaced.map((x) => x.words)], [["A1c"], ["stroke"]]);
   n = makeNote({ items: [], readAt: undefined });
   const parts = ["medicines and allergies", "labs and vitals", "problems, symptoms and procedures"].map((what) => ({ what, why: "down" }));
   finish(n, out([], parts));

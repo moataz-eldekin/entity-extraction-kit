@@ -11,8 +11,6 @@ export type Remap = {
   move: (s: Span) => Span | undefined;
   /** Places in the new text that are new or changed. An empty place is where something was taken out. */
   changed: Span[];
-  /** The words that were taken out and put in. */
-  words: string;
 };
 
 export function remap(before: string, after: string): Remap {
@@ -23,7 +21,6 @@ export function remap(before: string, after: string): Remap {
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) best[i][j] = a[i].text === b[j].text ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1]);
   const kept: Kept[] = [];
   const changed: Span[] = [];
-  let words = "";
   let i = 0;
   let j = 0;
   /** Everything between two lines that stayed the same is one changed part. Its beginning and its end can still be the same. */
@@ -38,8 +35,6 @@ export function remap(before: string, after: string): Remap {
     if (head) kept.push({ from: a0, to: a0 + head, at: b0 });
     if (tail) kept.push({ from: a1 - tail, to: a1, at: b1 - tail });
     changed.push({ from: b0 + head, to: b1 - tail });
-    // Whole words, so that "mg" to "mcg" also names the word that it is in.
-    words += ` ${whole(before, a0 + head, a1 - tail)} ${whole(after, b0 + head, b1 - tail)}`;
   };
   let a0 = 0;
   let b0 = 0;
@@ -64,7 +59,6 @@ export function remap(before: string, after: string): Remap {
   }
   return {
     changed,
-    words,
     move: (s) => {
       const k = joined.find((x) => s.from >= x.from && s.to <= x.to);
       if (!k) return undefined;
@@ -84,9 +78,4 @@ function split(text: string): { text: string; from: number; to: number }[] {
     from += t.length;
   }
   return out;
-}
-function whole(text: string, from: number, to: number): string {
-  while (from > 0 && /\S/.test(text[from - 1])) from--;
-  while (to < text.length && /\S/.test(text[to])) to++;
-  return text.slice(from, to);
 }

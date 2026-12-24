@@ -4,7 +4,8 @@
  *   medicines         RxNorm, looked up by name at the free RxNav service of the U.S. National Library of Medicine (no key)
  *   labs and vitals   LOINC, from config/loinc.json. Every code in it was looked up in the public list (scripts/make-loinc.ts)
  *
- *   one       the list has the written words themselves as a name, and there is only one such code
+ *   one       the list has the written words themselves as a name, and there is only one such code. For a lab that is not enough:
+ *             a name such as "Na" does not say if blood or urine was tested. The name has to say it ("urine culture"), or a person says it
  *   choose    the words fit more than one code, or the list has them only as another name for something. A person picks
  *   similar   the words are not in the list. These names look like them. They are never chosen for the reader
  *   none      no code found
@@ -13,7 +14,7 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { LOINC_FILE } from "./config";
-import type { ApiCall, CodeAnswer, CodeOption } from "./types";
+import type { ApiCall, CodeAnswer, CodeOption, Sample } from "./types";
 
 export const RXNORM = "http://www.nlm.nih.gov/research/umls/rxnorm";
 export const LOINC = "http://loinc.org";
@@ -53,6 +54,8 @@ export async function rxnorm(words: string, strength: string, get: Fetcher): Pro
       const long = full && (await option(full));
       if (long) return { state: "choose", options: [long, { ...exact[0], note: "A brand name. In a note it can also be short for the name above." }], why: "These words are a brand name and can also be a short form." };
       const options = exact.map((o) => (plain(o.name) === plain(words) ? o : { ...o, note: `RxNorm has "${words}" as another name for this.` }));
+      // "0,5 mg" is half a milligram in one country and a slip of the pen for 5 in another. No strength is matched, and a person decides.
+      if (twoWays(strength)) return { state: "choose", options, why: `The strength "${strength.trim()}" can be read in two ways, so no product with a strength is offered.` };
       const products = exact.length === 1 ? await withStrength(exact[0], strength, version, get) : [];
       return { state: same ? "one" : "choose", options: [...options, ...products], ...(same ? { suggested: options[0].code } : {}) };
     }
@@ -74,12 +77,15 @@ async function fullName(brand: CodeOption, get: Fetcher): Promise<string | undef
   return all.length === 1 && plain(all[0].name).startsWith(plain(brand.name)) ? all[0].rxcui : undefined;
 }
 
+/** A number with a comma ("0,5", ",5", "1,000"), or with ".000", which can stand for thousands. */
+export const twoWays = (amount: string): boolean => /,\s*\d|\d\.000(?!\d)/.test(amount);
+
 /** Products of this medicine with exactly the written strength. More exact than the name alone, and always a choice of the reader. */
 async function withStrength(base: CodeOption, strength: string, version: string, get: Fetcher): Promise<CodeOption[]> {
-  const m = /^([\d,]*\.?\d+)\s*([a-zµ]+)$/i.exec(strength.trim());
+  const m = /^(\d*\.?\d+)\s*([a-zµ]+)$/i.exec(strength.trim());
   const unit = m && UNIT[m[2].toLowerCase()];
   if (!m || !unit) return [];
-  const amount = `${Number((Number(m[1].replace(/,/g, "")) * unit[1]).toFixed(6))} ${unit[0]}`;
+  const amount = `${Number((Number(m[1]) * unit[1]).toFixed(6))} ${unit[0]}`;
   const fits = new RegExp(`(^|\\s)${amount.replace(".", "\\.")}(\\s(?!/)|/ACTUAT|$)`);
   const groups = ((await get(`/drugs.json?name=${encodeURIComponent(base.name)}`)) as { drugGroup?: { conceptGroup?: { tty?: string; conceptProperties?: { rxcui: string; name: string; suppress: string }[] }[] } }).drugGroup?.conceptGroup ?? [];
   return groups
@@ -102,31 +108,53 @@ export async function ingredients(code: string, get: Fetcher): Promise<string[]>
 
 // ---------- LOINC ----------
 
-type Loinc = { version: string; checkedOn: string; tests: { names: string[]; codes: { code: string; name: string; units: string[] }[] }[] };
+type LoincCode = { code: string; name: string; status: string; sample: string; units: string[] };
+type Loinc = { version: string; checkedOn: string; tests: { names: string[]; says: string[]; codes: LoincCode[] }[] };
 let table: Loinc | null = null;
 export const loincTable = (): Loinc => (table ??= JSON.parse(readFileSync(LOINC_FILE, "utf8")) as Loinc);
 
-/** A word just before the name that makes it another test: "urine Na", "dry wt". Then the code for blood or for the plain weight is not suggested. */
-const OTHER_SAMPLE = /\b(urine|ur|csf|stool|fecal|pleural|ascitic|peritoneal|synovial|fluid|cord|sweat|saliva|dry|birth|ideal|fetal|maternal|arterial|venous|capillary|random|fasting|free|ionized|direct)\s+$/i;
+/** A word right before the name that makes it another test: "urine Na", "dry wt". Then nothing is suggested, and the item is asked about on its own. */
+const OTHER_TEST = /\b(urine|ur|csf|stool|fecal|pleural|ascitic|peritoneal|synovial|fluid|cord|sweat|saliva|dry|birth|ideal|fetal|maternal|arterial|venous|capillary|random|fasting|free|ionized|direct)\s+$/i;
+/** Words in the name itself that say what was tested. Only the name counts: a word somewhere else in the line can belong to another value. */
+const SAID: Record<string, string> = { serum: "blood", plasma: "blood", blood: "blood", urine: "urine", urinary: "urine" };
+const FOR: Record<string, string> = { blood: "For a blood test.", urine: "For a urine test.", fluid: "For another body fluid.", stool: "For a stool test." };
 
-export function loinc(words: string, unit: string, hasValue: boolean, before: string): CodeAnswer {
+/** `sample` is what a person said was tested. Without it, a lab name that does not say it itself never gets a suggestion. */
+export function loinc(words: string, unit: string, hasValue: boolean, before: string, sample?: Sample): CodeAnswer {
   const t = loincTable();
   const version = `LOINC ${t.version}`;
   const w = plain(words);
-  const test = t.tests.find((x) => x.names.some((n) => plain(n) === w));
-  const option = (c: { code: string; name: string }): CodeOption => ({ system: LOINC, code: c.code, name: c.name, version });
+  const called = (name: string) => t.tests.find((x) => x.names.some((n) => plain(n) === name));
+  const first = /^(\S+) (.+)$/.exec(w);
+  const prefix = first && Object.hasOwn(SAID, first[1]) ? SAID[first[1]] : undefined;
+  const test = called(w) ?? (prefix ? called(first![2]) : undefined);
+  const option = (c: LoincCode): CodeOption => ({ system: LOINC, code: c.code, name: c.name, version });
   if (!test) {
     const near = w.length < 4 ? [] : t.tests.filter((x) => x.names.some((n) => plain(n).length >= 4 && Math.abs(plain(n).length - w.length) <= 2 && edits(plain(n), w) <= (w.length < 7 ? 1 : 2)));
     const options = near.flatMap((x) => x.codes.map(option)).slice(0, 5);
     return options.length ? { state: "similar", options: options.map((o) => ({ ...o, similar: true as const })) } : NONE;
   }
+  // Weight, blood pressure and the like are measured on the patient. Everything else needs to know what was tested.
+  const isLab = test.codes.every((c) => c.sample);
+  const saysIt = test.says.some((n) => plain(n) === w);
+  const group = !isLab ? undefined : saysIt ? test.codes[0].sample : test.names.some((n) => plain(n) === w) ? undefined : prefix;
+  const known = group ?? (isLab && (sample === "blood" || sample === "urine") ? sample : undefined);
+  const codes = known ? test.codes.filter((c) => c.sample === known) : test.codes;
+  if (!codes.length) return { ...NONE, why: `The list has no code for this test in ${known}.` };
   const u = unit.replace(/\s+/g, "").toLowerCase();
-  const fits = u ? test.codes.filter((c) => c.units.some((x) => x.replace(/\s+/g, "").toLowerCase() === u)) : test.codes;
-  const noUnitNeeded = test.codes.every((c) => c.units.includes("-"));
-  const only = fits.length === 1 && (u || noUnitNeeded || (!hasValue && test.codes.length === 1));
-  if (only && !OTHER_SAMPLE.test(before)) return { state: "one", options: [option(fits[0])], suggested: fits[0].code };
-  const why = OTHER_SAMPLE.test(before) ? "The word before the name can make this another test." : u && !fits.length ? "The unit in the note does not fit these codes." : !u && hasValue && !noUnitNeeded ? "The note gives no unit." : undefined;
-  return { state: "choose", options: (fits.length ? fits : test.codes).map(option), ...(why ? { why } : {}) };
+  const fits = u ? codes.filter((c) => c.units.some((x) => x.replace(/\s+/g, "").toLowerCase() === u)) : codes;
+  const noUnitNeeded = codes.every((c) => c.units.includes("-"));
+  const other = OTHER_TEST.test(before);
+  const unitWhy = u && !fits.length ? "The unit in the note does not fit these codes." : !u && hasValue && !noUnitNeeded ? "The note gives no unit." : "";
+  const offered = fits.length ? fits : codes;
+  if (isLab && !known) {
+    const ask = !other && sample !== "each";
+    const why = `${other ? "The word before the name can make this another test." : "The name does not say what was tested. Blood, urine and other fluids have different codes."}${unitWhy ? ` ${unitWhy}` : ""}`;
+    return { state: "choose", options: offered.map((c) => ({ ...option(c), note: FOR[c.sample] })), why, ...(ask ? { ask: "sample" as const } : {}) };
+  }
+  if (fits.length === 1 && !other && (u || noUnitNeeded || (!hasValue && codes.length === 1))) return { state: "one", options: [option(fits[0])], suggested: fits[0].code };
+  const why = other ? "The word before the name can make this another test." : unitWhy || undefined;
+  return { state: "choose", options: offered.map(option), ...(why ? { why } : {}) };
 }
 
 /** How many letters differ (Levenshtein). */

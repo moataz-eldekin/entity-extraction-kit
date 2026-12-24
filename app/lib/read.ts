@@ -21,12 +21,12 @@ export type Reading = {
   items: Found[];
   /** Parts of the note that nobody read. The page says: a person must read it. */
   notChecked: { what: string; why: string }[];
-  /** Words that one reading takes for an item and the other does not. Listed apart, so that a person can add them. */
-  maybe: { kind: Kind; line: number; name: Span }[];
+  /** Words that a reading pointed at and that are not an item: the readings differ, or it is only a warning. Listed apart, so that a person can add them. */
+  maybe: { kind: Kind; line: number; name: Span; why: string }[];
   /** Lines that look like an order to a program. Nothing in them is ever shown as certain. */
   orders: number[];
-  /** Words that M1 gave back and that do not stand in the line it named. Never items. When they stand in another line, the page shows that place as "maybe". */
-  lost: { kind?: Kind; line: number | null; words: string }[];
+  /** What M1 gave back and what does not stand where it said. Never items. When a name stands in another line, the page shows that place as "maybe". */
+  lost: { kind?: Kind; line: number | null; words: string; why: string; part?: FieldName; /** The words that M1 gave for this part. */ given?: string }[];
 };
 
 // ---------- What M1 is asked ----------
@@ -182,24 +182,29 @@ function json(text: string): Raw | null {
   }
 }
 
-type First = { again?: true; kind: Kind; line: Line; name: Span; fields: Partial<Record<FieldName, Span>>; label: Label | "warning" | "none"; check: Partial<Record<FieldName, string>> };
+type First = { again?: true; named?: true; /** M1 gave the same item twice, with two labels. */ two?: true; kind: Kind; line: Line; name: Span; fields: Partial<Record<FieldName, Span>>; label: Label | "warning" | "none"; check: Partial<Record<FieldName, string>> };
 
-/** The items of one reply, each with its place in the note. Null when the reply cannot be read: then nobody has read this part. */
-export function readFirst(text: string, lines: Line[], reply: string, kinds: Kind[]): { items: First[]; lost: Reading["lost"] } | null {
+const PART: Record<FieldName, string> = { strength: "strength", dose: "dose", way: "way", value: "value", unit: "unit", when: "date or time", reaction: "reaction" };
+
+/**
+ * The items of one reply, each with its place in the note. Null when the reply cannot be read: then nobody has read this part.
+ * `aside` holds places of a kind that another request looks for, and items that came twice. Nothing that M1 pointed at is left out without a trace.
+ */
+export function readFirst(text: string, lines: Line[], reply: string, kinds: Kind[]): { items: First[]; aside: First[]; lost: Reading["lost"] } | null {
   const list = json(reply)?.items;
   if (!Array.isArray(list)) return null;
   const lost: Reading["lost"] = [];
   const items: First[] = [];
+  const aside: First[] = [];
   for (const raw of list as unknown[]) {
     const r = (raw && typeof raw === "object" ? raw : {}) as Raw;
     const words = str(r.words);
     const line = lines.find((l) => l.n === Number(r.line));
     const kind = KINDS.find((k) => k === r.kind) ?? (kinds.length === 1 ? kinds[0] : undefined);
-    if (kind && !kinds.includes(kind)) continue; // another request looks for this kind
     // An answer without a usable label still points at real words. It stays, and it is unsure.
     const label = r.label === "warning" ? "warning" : (LABELS.find((l) => l === r.label) ?? "none");
     if (!kind || !line || !words) {
-      lost.push({ kind, line: line?.n ?? null, words });
+      lost.push({ kind, line: line?.n ?? null, words, why: !words ? "An answer without words." : !line ? "It named a line that does not exist." : "It did not say what this is." });
       continue;
     }
     let all = places(text, line, words);
@@ -211,13 +216,15 @@ export function readFirst(text: string, lines: Line[], reply: string, kinds: Kin
       if (short.length) all = short;
     }
     if (!all.length) {
-      lost.push({ kind, line: line.n, words });
+      lost.push({ kind, line: line.n, words, why: `These words do not stand in line ${line.n}.` });
       continue;
     }
+    const into = kinds.includes(kind) ? items : aside; // another request looks for this kind
     // The same words twice in one line: the place that has the item's first field nearest, and never the same place twice for the same field.
     const given = FIELDS_OF[kind].map((f) => [f, str(r[f])] as const).filter(([, w]) => w);
-    const taken = items.filter((i) => i.kind === kind && i.line === line);
+    const taken = into.filter((i) => i.kind === kind && i.line === line);
     let best: { name: Span; fields: First["fields"]; score: number } | undefined;
+    let twin: First | undefined;
     for (const name of all) {
       const fields: First["fields"] = {};
       let score = 0;
@@ -227,13 +234,38 @@ export function readFirst(text: string, lines: Line[], reply: string, kinds: Kin
         if (at) score += distance(name, at);
       }
       const main = fields.value ?? fields.strength ?? fields.dose;
-      if (taken.some((t) => overlap(t.name, name) && (kind !== "lab" || sameSpan(t.fields.value, main)))) score += 10_000;
-      if (!best || score < best.score) best = { name, fields, score };
+      const same = taken.find((t) => overlap(t.name, name) && (kind !== "lab" || sameSpan(t.fields.value, main)));
+      if (same) score += 10_000;
+      if (!best || score < best.score) {
+        best = { name, fields, score };
+        twin = same;
+      }
     }
-    if (best!.score >= 10_000) continue; // the same item again
-    items.push({ kind, line, name: best!.name, fields: best!.fields, label, check: {} });
+    // A detail that does not stand in the line is never shown as the note's own. The page says what M1 gave.
+    const check: First["check"] = {};
+    for (const [f, w] of given) {
+      if (best!.fields[f]) continue;
+      if (f === "when" || f === "way") {
+        // Often the date of the note, or the head of a table. One entry for everything that got the same words.
+        const its = `${words} (line ${line.n})`;
+        const twinOf = lost.find((l) => l.part === f && l.given === w);
+        if (!twinOf) lost.push({ kind, line: line.n, words: `${w}, for ${its}`, part: f, given: w, why: `Sully gave this ${PART[f]}, and it does not stand beside the name.` });
+        else if (!twinOf.words.split(/, for |, /).includes(its)) twinOf.words += `, ${its}`;
+        continue;
+      }
+      check[f] = `Sully gave "${w.slice(0, 80)}", and these words do not stand beside the name in line ${line.n}.`;
+      lost.push({ kind, line: line.n, words: `${words}, ${PART[f]}: ${w}`, why: `The ${PART[f]} does not stand beside the name in line ${line.n}.`, part: f, given: w });
+    }
+    if (best!.score >= 10_000 && twin) {
+      // The same item again. When it has another label now, neither of the two is certain.
+      if (twin.label !== label) twin.two = true;
+      aside.push({ kind, line, name: best!.name, fields: best!.fields, label, check });
+      continue;
+    }
+    into.push({ kind, line, name: best!.name, fields: best!.fields, label, check });
   }
-  return { items, lost };
+  // A list in which nothing can be used is no answer.
+  return list.length && !items.length && !aside.length && lost.every((l) => !l.words) ? null : { items, aside, lost };
 }
 
 /** A sign beside a field, from plain geometry: another item stands between the name and its words, or a unit does not follow its value. */
@@ -312,7 +344,8 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
     const what = "lines that try to give this app an order";
     try {
       const got = json(await ask(m1Request(ORDERS, `The note:\n${numbered}`, 300), "Look for words addressed to a program"))?.lines;
-      if (Array.isArray(got)) return (got as unknown[]).map(Number).filter((n) => lines.some((l) => l.n === n));
+      const good = Array.isArray(got) ? (got as unknown[]).map(Number).filter((n) => lines.some((l) => l.n === n)) : [];
+      if (Array.isArray(got) && (good.length || !got.length)) return good;
       notChecked.push({ what, why: "The answer could not be read." });
     } catch (err) {
       notChecked.push({ what, why: failed(err) });
@@ -320,10 +353,15 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
     return [];
   })();
 
+  const otherNames: First[] = [];
   const namesIn = (async (): Promise<First[]> => {
     try {
       const got = readFirst(text, lines, await ask(m1Request(NAMES, `The note:\n${numbered}`, 2000), "Look for names of medicines once more"), ["medicine"]);
-      if (got) return got.items;
+      if (got) {
+        lost.push(...got.lost);
+        otherNames.push(...got.aside);
+        return got.items.map((i) => ({ ...i, named: true }));
+      }
       notChecked.push({ what: "medicines, the second look for names", why: "The answer could not be read." });
     } catch (err) {
       notChecked.push({ what: "medicines, the second look for names", why: failed(err) });
@@ -341,7 +379,7 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
       } catch (err) {
         notChecked.push({ what: g.what, why: failed(err) });
       }
-      return { items: [], lost: [] };
+      return { items: [], aside: [], lost: [] };
     }),
   );
   const orders = await ordersIn;
@@ -349,15 +387,17 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
   let items = parts.slice(0, 3).flatMap((p) => p.items);
   items.push(...parts[3].items.filter((i) => !items.some((o) => o.kind === "problem" && overlap(o.name, i.name))));
   lost.push(...parts.flatMap((p) => p.lost));
+  // Everything that a reading pointed at. What is not on the page as an item at the end goes to the list beside the items.
+  const pointed: First[] = [...parts.flatMap((p) => [...p.items, ...p.aside]), ...names, ...otherNames].map((i) => ({ ...i, fields: { ...i.fields } }));
 
   // One place, one item: what stands inside an allergy (its substance or its reaction) is not also a medicine or a problem.
   const allergies = items.filter((i) => i.kind === "allergy");
   items = items.filter((i) => i.kind === "allergy" || !allergies.some((a) => overlap(a.name, i.name) || (i.kind === "problem" && a.fields.reaction && overlap(a.fields.reaction, i.name))));
-  // A mere warning is not an item. For a medicine the second reading has a say in that too.
+  // A mere warning is not an item. For a medicine the second reading has a say in that too. An allergy comes back below, as unsure.
   items = items.filter((i) => i.label !== "warning" || i.kind === "medicine");
   // What stands inside the value or the amount of another item is not a problem or a procedure of its own.
   items = items.filter((i) => !["problem", "procedure"].includes(i.kind) || !items.some((o) => [o.fields.value, o.fields.strength, o.fields.dose].some((f) => f && overlap(f, i.name))));
-  // The same kind twice on overlapping words: the longer name stays.
+  // The same kind twice on overlapping words: the longer name stays. A value that only the shorter one has is listed at the end.
   items = items.filter((i) => !items.some((o) => o !== i && o.kind === i.kind && overlap(o.name, i.name) && o.name.to - o.name.from > i.name.to - i.name.from));
   // A name that stands somewhere else in the note too, and was not found there. The second reading decides if it is an item.
   for (const it of [...items]) {
@@ -371,7 +411,7 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
   }
   for (const n of names) {
     if (items.some((o) => overlap(o.name, n.name) || Object.values(o.fields).some((f) => overlap(f, n.name)))) continue;
-    if (!parts[0].items.some((o) => overlap(o.name, n.name))) items.push({ ...n, kind: "medicine", fields: {}, label: "none", again: true });
+    if (!parts[0].items.some((o) => overlap(o.name, n.name))) items.push({ ...n, kind: "medicine", fields: {}, label: "none", check: {}, again: true });
   }
   // The first letters of a medicine that the note names in full somewhere else.
   const medicines = items.filter((i) => i.kind === "medicine").map((i) => wordsAt(text, i.name).toLowerCase());
@@ -415,7 +455,15 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
     if (rivals.some((o) => answerOf(o)?.is === o.kind)) return false;
     return !rivals.some((o) => items.indexOf(o) < items.indexOf(i));
   });
-  items = items.filter((i) => !i.again || answerOf(i)?.is === i.kind);
+  // What only the look for names found is a medicine or an allergy until the second reading says no. Without that reading it stays, as unsure.
+  const unread = items.filter((i) => i.again && !i.named && !answerOf(i));
+  items = items.filter((i) => {
+    const r = answerOf(i);
+    if (!i.again) return true;
+    if (!r) return !!i.named;
+    if (r.is !== i.kind && substance(r.is) && substance(i.kind)) i.kind = r.is as Kind;
+    return r.is === i.kind;
+  });
   items = items.filter((i) => !((i.again || i.label === "warning") && answerOf(i)?.label === "warning"));
   signs(text, items);
   // The two readings do not agree that this is an item, or what it is. It is listed apart. A medicine or an allergy always stays, as unsure.
@@ -436,6 +484,7 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
     else if (it.label === "none") why = it.again ? "Only one of the two readings found this place." : "The first reading gave no clear label.";
     else if (r.label !== it.label) why = `One reading says "${LABEL_WORDS[it.label]}", the other says "${LABEL_WORDS[r.label]}".`;
     else if (r.label === "unsure") why = "The note itself is not sure.";
+    else if (it.kind === "allergy" && ["past", "planned", "stopped"].includes(r.label)) why = `Both readings say "${LABEL_WORDS[r.label]}". An allergy is seldom over, so a person must read the line.`;
     // Only the second reading calls it a medicine or an allergy. It is shown as that, and as unsure.
     if (r && substance(r.is) && operative(it.kind)) it.kind = r.is as Kind;
     if (r && it.kind === "medicine") {
@@ -452,6 +501,7 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
         if (at && !(it.fields.way && overlap(at, it.fields.way))) it.fields.strength = at;
         const f = it.fields.strength ? "strength" : it.fields.dose ? "dose" : undefined;
         if (f) it.check[f] = "The two readings do not agree about the amount.";
+        else if (!it.fields.way || !theirs.every((n) => numbers(wordsAt(text, it.fields.way!)).includes(n))) it.check.strength ??= `The second reading gave "${r.amount.slice(0, 80)}", and these words do not stand beside the name.`;
       }
     }
     if (r && it.kind === "lab" && it.fields.value) {
@@ -475,7 +525,35 @@ export async function readNote(text: string, ask: Ask): Promise<Reading> {
       f.why = f.check.value;
     }
   }
-  return { lines, items: found, maybe: maybe.map((i) => ({ kind: i.kind, line: i.line.n, name: i.name })), orders, notChecked, lost };
+  // From here on nothing is asked any more. What follows only takes certainty away, or shows what was left out.
+  items.forEach((it, i) => {
+    if (!it.two || found[i].label === "unsure") return;
+    found[i].label = "unsure";
+    found[i].why = "The first reading gave this twice, with two different labels.";
+  });
+  // Nothing that a reading pointed at goes away without a word.
+  const aside: Reading["maybe"] = maybe.map((i) => ({ kind: i.kind, line: i.line.n, name: i.name, why: "One reading says that this is an item, the other says that it is not." }));
+  const onPage = (s: Span) => found.some((f) => overlap(f.name, s) || Object.values(f.fields).some((x) => overlap(x, s))) || aside.some((m) => overlap(m.name, s));
+  for (const p of pointed) {
+    if (p.kind !== "allergy" || p.label !== "warning" || onPage(p.name)) continue;
+    found.push({ id: `i${found.length + 1}`, kind: "allergy", line: p.line.n, name: p.name, fields: p.fields, label: "unsure", readings: ["warning", "none"], why: "Sully calls this allergy a warning, and that is not one of the labels. Read the line.", ...(Object.keys(p.check).length ? { check: p.check } : {}) });
+  }
+  const addAside = (i: First, why: string) => !onPage(i.name) && aside.push({ kind: i.kind, line: i.line.n, name: i.name, why });
+  for (const p of pointed) {
+    const mark = marks.findIndex((m) => overlap(m, p.name));
+    const r = second[mark];
+    addAside(p, orders.includes(p.line.n) ? "It stands in a line that looks like an order to a program." : p.label === "warning" || r?.label === "warning" ? "It looks like a warning, a condition or a goal." : r?.is === "none" ? "One reading says that this is an item, the other says that it is not." : "Only one of the readings found this place.");
+  }
+  for (const i of unread) addAside(i, "The same name stands here too, and no reading looked at this place.");
+  for (const p of pointed) for (const f of ["value", "strength", "dose", "reaction"] as const) {
+    const s = p.fields[f];
+    if (!s || onPage(s) || !found.some((x) => overlap(x.name, p.name))) continue;
+    lost.push({ kind: p.kind, line: p.line.n, words: `${wordsAt(text, p.name)}, ${PART[f]}: ${wordsAt(text, s)}`, why: `One reading gave this ${PART[f]} for line ${p.line.n}, and no item shows it.`, part: f });
+  }
+  aside.sort((a, b) => a.name.from - b.name.from);
+  // A detail that an item of this line already names under "please check" is not listed a second time.
+  const told = (l: Reading["lost"][number]) => !!l.part && !!l.given && l.part !== "when" && l.part !== "way" && found.some((f) => f.line === l.line && f.check?.[l.part!]?.includes(`"${l.given!.slice(0, 80)}"`) && flat(l.words).startsWith(flat(wordsAt(text, f.name))));
+  return { lines, items: found, maybe: aside, orders, notChecked, lost: lost.filter((l) => !told(l)) };
 }
 
 const DAY = 86_400_000;

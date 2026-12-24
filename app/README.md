@@ -19,7 +19,7 @@ Open http://localhost:3000. Without a Sully key the app runs in **demo mode**: t
 | `SESSION_SECRET` | Signs the session cookie. Use `openssl rand -hex 32`. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The admin account created on first run. |
 
-Names of medicines go to [RxNav](https://lhncbc.nlm.nih.gov/RxNav/), a free public service with no key. The rest of the note does not. LOINC codes come from `config/loinc.json`, with no request.
+Names of medicines go to [RxNav](https://lhncbc.nlm.nih.gov/RxNav/), a free public service with no key. The rest of the note does not. LOINC codes come from `config/loinc.json`, with no request. Keep `config/LOINC_short_license.txt` next to that file.
 
 Run **one server process**. The store has one lock in that process, and the app uses the process to see that a reading stopped because the server restarted.
 
@@ -31,6 +31,8 @@ Run **one server process**. The store has one lock in that process, and the app 
 | Reviewer | `moreau@example.com`, `bell@example.com` / `change-me` | Add, change and delete notes, decide on items, export |
 | Reader | `fischer@example.com` / `change-me` | Read every note, export |
 
+Every login sees every note, and the bodies of the requests to Sully in the "API calls" panel.
+
 Change these passwords before anyone else can reach the app.
 
 ## Test it
@@ -39,7 +41,7 @@ Change these passwords before anyone else can reach the app.
 npm test
 ```
 
-Offline, with no keys and no cost: lines and changed notes (`tests/lines.ts`), quoted words to places (`tests/place.ts`), the saved replies of the last kept-back run read again (`tests/read.ts`), codes (`tests/codes.ts`), decisions, changed notes and the export (`tests/notes.ts`), the store with saves at the same time (`tests/store.ts`), every kind of failure with a made-up Sully (`tests/sully.ts`), and every sample from start to export with the network switched off (`tests/samples.ts`).
+Offline, with no keys and no cost: lines and changed notes (`tests/lines.ts`), quoted words to places (`tests/place.ts`), the saved replies of the last kept-back run read again (`tests/read.ts`), codes (`tests/codes.ts`), decisions, changed notes and the export (`tests/notes.ts`), the store with saves at the same time (`tests/store.ts`), every kind of failure with a made-up Sully (`tests/sully.ts`), every sample from start to export with the network switched off (`tests/samples.ts`), and every fault that a later test found (`tests/review.ts`). 260 checks in all.
 
 ```bash
 npx tsx scripts/eval.ts --set practice --name practice-8 --replay   # saved replies, $0

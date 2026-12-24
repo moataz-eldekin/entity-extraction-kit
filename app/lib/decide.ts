@@ -8,11 +8,12 @@
 import { randomUUID } from "node:crypto";
 import { MAX_NOTE } from "./config";
 import { badForm, Refusal } from "./http";
-import { FIELD_NAME, hasCodes, isOpen, isUnsure, itemWords, KIND_NAME, LABEL_NAME, lineAt, questions, sameItem, suggestedCode } from "./items";
+import { labCode } from "./extract";
+import { asksSample, FIELD_NAME, fieldsOf, hasCodes, isOpen, isUnsure, itemWords, KIND_NAME, LABEL_NAME, lineAt, questions, sameItem, suggestedCode } from "./items";
 import { cleanText, linesFromText } from "./lines";
-import { distance, overlap, places, repeats, sameSpan, wordsAt } from "./place";
+import { distance, overlap, places, sameSpan, wordsAt } from "./place";
 import { remap } from "./remap";
-import { type By, type CodeAnswer, type CodeOption, type FieldName, FIELDS_OF, type Item, type Kind, KINDS, type Label, LABELS, type Line, type Note, type Span, type User } from "./types";
+import { type By, type CodeAnswer, type CodeOption, type FieldName, FIELDS_OF, type Item, type Kind, KINDS, type Label, LABELS, type Line, type Note, SAMPLES, type Span, type User } from "./types";
 
 type Body = Record<string, unknown>;
 export const refuse = (title: string, message: string, status = 409) => new Refusal(status, { title, message });
@@ -63,7 +64,7 @@ export function confirm(n: Note, id: string, body: Body, u: User) {
   } else if (body.label !== undefined && body.label !== label) throw badForm("Use \"Correct\" to change the label.");
   const code = pickedCode(i, body.code);
   const me = by(u);
-  change(i, { label, ...(isUnsure(i) ? { setBy: me } : {}), confirmed: { ...me, code } });
+  change(i, { label, ...(isUnsure(i) ? { setBy: me } : {}), confirmed: { ...me, code }, again: undefined, was: undefined });
   log(n, u, `Confirmed ${quote(n, i)} as ${LABEL_NAME[label].toLowerCase()}${hasCodes(i.kind) ? `, ${code ? `code ${code.code}` : "no code"}` : ""}`);
 }
 /** Only items with no open question. Unsure items are refused, also when somebody sends them on purpose. */
@@ -88,6 +89,29 @@ export function remove(n: Note, id: string, body: Body, u: User) {
   if (!isOpen(i)) throw refuse("Already decided", "This item is already confirmed or removed. Take that back first.");
   change(i, { removed: by(u) });
   log(n, u, `Removed ${quote(n, i)}`);
+}
+
+/** One answer for a block of lab lines: was it blood or urine? "each" means that every item is decided on its own. */
+export function setSample(n: Note, body: Body, u: User) {
+  sameText(n, body);
+  const is = SAMPLES.find((x) => x === body.is);
+  if (!is) throw badForm("Choose what was tested.");
+  const list = Array.isArray(body.items) ? (body.items as unknown[]).map((x) => (x && typeof x === "object" ? x : {}) as Body) : [];
+  if (!list.length) throw badForm("There is no lab item to answer for.");
+  const items = [...new Map(list.map((x) => [String(x.id), x])).values()].map((x) => seen(n, String(x.id), { ...x, textRev: body.textRev }));
+  for (const i of items) if (!asksSample(i)) throw refuse("This question is already answered", `${quote(n, i)} does not ask what was tested any more. Look at the newest list.`);
+  const me = by(u);
+  for (const i of items) change(i, { sample: { ...me, is }, code: labCode(n.text, i, is) });
+  log(n, u, `Said about ${items.map((i) => quote(n, i)).join(", ")}: ${is === "each" ? "not all the same test, each one is decided on its own" : `tested in ${is}`}`);
+}
+/** A person looked at a place that is not an item, or at words that have no place. The entry stays in the note, under "looked at". */
+export function looked(n: Note, body: Body, u: User) {
+  sameText(n, body);
+  const e = [...n.maybe, ...n.unplaced].find((x) => x.id === body.id);
+  if (!e) throw refuse("This entry is gone", "Somebody changed this note after you opened it. The page now shows the newest list.");
+  if (e.seen) return;
+  e.seen = by(u);
+  log(n, u, `Looked at "${"words" in e ? e.words : wordsAt(n.text, e.name)}" and did not add it`);
 }
 
 // ---------- Correct and add ----------
@@ -141,7 +165,7 @@ export function correct(n: Note, id: string, body: Body, code: CodeAnswer | unde
   const d = readDraft(n, body, i);
   notTwice(n, d, i);
   const was = quote(n, i);
-  change(i, { ...d, setBy: by(u), why: undefined, check: undefined, code: hasCodes(d.kind) ? code : undefined });
+  change(i, { ...d, setBy: by(u), why: undefined, check: undefined, again: undefined, was: undefined, sample: undefined, code: hasCodes(d.kind) ? code : undefined });
   log(n, u, `Corrected ${was} to ${KIND_NAME[d.kind].toLowerCase()} ${quote(n, i)}, ${LABEL_NAME[d.label].toLowerCase()}`);
 }
 export function add(n: Note, body: Body, code: CodeAnswer | undefined, u: User) {
@@ -165,19 +189,14 @@ export const sortItems = (n: Pick<Note, "items">) => n.items.sort((a, b) => a.na
 
 // ---------- A changed note ----------
 
-/** The nearest line above that ends with a colon. "Stopped:" above a list says what the list means. */
-const headingOf = (text: string, lines: Line[], line: Line): string => {
-  const l = lines.findLast((x) => x.n < line.n && text[x.to - 1] === ":");
-  return l ? wordsAt(text, l) : "";
-};
-
 /**
- * New words for the note. What happens to an item:
- *   its own words changed                    it leaves the list, confirmed or not. The log names it
- *   its line changed around it, or the       it stays with its words, its confirmation is gone and its label is unsure:
- *   the heading above it changed, or the
- *   changed words name it somewhere else     "takes" can be "does not take" now, and nobody has read that yet
- *   everything else                          nothing, only its place moves
+ * New words for the note. One rule, and it needs no language: every change can turn the meaning of every item ("Stopped:" above a
+ * list, "all of these belong to the father" at the end). So after any change
+ *
+ *   no item is confirmed any more. An earlier choice stays on the card, and one click confirms it again
+ *   no item is part of "confirm together", and every answer about blood or urine is asked again
+ *   the export is empty until M1 has read the changed note
+ *   an item whose own words changed goes to the list "the app could not place it"
  */
 export function changeText(n: Note, body: Body, u: User) {
   sameText(n, body);
@@ -192,9 +211,11 @@ export function changeText(n: Note, body: Body, u: User) {
   // A line is the same only when a whole line of the old note stands there now. Everything else counts as changed.
   const stayed = n.lines.map((l) => map.move({ from: l.from, to: l.to }));
   const touched = new Set(lines.filter((l) => !stayed.some((s) => sameSpan(s, l))).map((l) => l.n));
+  const me = by(u);
   const gone: string[] = [];
-  const back: string[] = [];
+  let back = 0;
   const items: Item[] = [];
+  const unplaced = n.unplaced.map((x) => ({ ...x, seen: undefined }));
   for (const i of n.items) {
     const name = map.move(i.name);
     const fields: Item["fields"] = {};
@@ -205,19 +226,19 @@ export function changeText(n: Note, body: Body, u: User) {
       else whole = false;
     }
     const line = name && lineAt(lines, name);
-    const was = lineAt(n.lines, i.name);
     if (!whole || !name || !line || Object.values(fields).some((s) => s!.from < line.from || s!.to > line.to)) {
-      if (!i.removed) gone.push(quote(n, i));
+      gone.push(quote(n, i));
+      const state = i.confirmed ? `confirmed as ${LABEL_NAME[i.label].toLowerCase()} by ${i.confirmed.by}` : i.removed ? `removed by ${i.removed.by}` : "not decided";
+      unplaced.push({ id: randomUUID(), words: [itemWords(n.text, i), ...fieldsOf(n.text, i).map(([f, w]) => `${FIELD_NAME[f].toLowerCase()}: ${w}`)].join(", "), why: `Its words in line ${lineAt(n.lines, i.name)?.n ?? "?"} were changed or taken out. Before that it was ${state}.`, seen: undefined });
       continue;
     }
-    const words = itemWords(n.text, i);
-    const named = words.length > 1 && repeats(map.words, words).length > 0;
-    const inLine = touched.has(line.n);
-    const heading = !was || headingOf(n.text, n.lines, was) !== headingOf(text, lines, line);
-    if (!i.removed && (inLine || heading || named)) {
-      if (i.confirmed) back.push(quote(n, i));
-      items.push({ ...i, name, fields, rev: i.rev + 1, confirmed: undefined, setBy: undefined, label: "unsure", why: inLine ? "The line around these words was changed. Read it again." : heading ? "The heading above these words was changed. Read it again." : "A changed line names this too. Read both." });
-    } else items.push({ ...i, name, fields });
+    if (i.confirmed) back++;
+    const moved: Item = { ...i, name, fields, rev: i.rev + 1 };
+    if (!i.removed) {
+      Object.assign(moved, { confirmed: undefined, sample: undefined, again: "The note was changed, and a change anywhere can turn what a line means. Read the note again.", was: i.confirmed ? { ...i.confirmed, label: i.label } : i.was });
+      if (i.kind === "lab") moved.code = labCode(text, moved);
+    }
+    items.push(moved);
   }
   // Lines that M1 has not read: every line with a changed character, and older ones that are still there.
   const unread = new Set(touched);
@@ -234,13 +255,18 @@ export function changeText(n: Note, body: Body, u: User) {
     unread: [...unread].sort((a, b) => a - b),
     maybe: n.maybe.flatMap((m) => {
       const name = map.move(m.name);
-      return name && lineAt(lines, name) ? [{ ...m, name }] : [];
+      if (name && lineAt(lines, name)) return [{ ...m, name, seen: undefined }];
+      unplaced.push({ id: m.id, words: wordsAt(n.text, m.name), why: "Sully pointed at these words, and they were changed or taken out.", seen: undefined });
+      return [];
     }),
+    unplaced,
+    // A note that M1 never read has only items of a person. There, confirming each one again is all that can be asked.
+    changed: n.readAt ? me : undefined,
     orders: n.orders.flatMap((o) => {
       const l = n.lines.find((x) => x.n === o);
       const at = l && map.move({ from: l.from, to: l.to });
       return at ? lines.filter((x) => overlap(x, at)).map((x) => x.n) : [];
     }),
   });
-  log(n, u, `Changed the words of the note.${back.length ? ` Confirmation taken away: ${back.join(", ")}.` : ""}${gone.length ? ` Not in the list any more, because their words changed: ${gone.join(", ")}.` : ""}`);
+  log(n, u, `Changed the words of the note.${back ? ` ${back} confirmed ${back === 1 ? "item has" : "items have"} to be confirmed again.` : ""}${gone.length ? ` No place any more, because their words changed: ${gone.join(", ")}.` : ""}`);
 }

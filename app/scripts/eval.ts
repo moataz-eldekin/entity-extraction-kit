@@ -3,6 +3,7 @@
  *
  *   npx tsx scripts/eval.ts --set practice --name practice-1            live, costs money
  *   npx tsx scripts/eval.ts --set practice --name practice-1 --replay   the saved replies again, free. For counting after a change of plain code
+ *     --fetch        with --replay: asks the free code list for what is not saved yet, and saves it
  *   --only p01,p02   some notes
  *
  * It saves eval/<name>.json (every reply) and eval/<name>.txt (the table). A person or an AI session then reads the table.
@@ -160,7 +161,7 @@ async function main() {
   }));
   results.sort((a, b) => a.note.localeCompare(b.note));
   codes(results);
-  if (!replay) writeFileSync(file, `${JSON.stringify(saved, null, 1)}\n`);
+  if (!replay || process.argv.includes("--fetch")) writeFileSync(file, `${JSON.stringify(saved, null, 1)}\n`);
   for (const r of results) {
     out.push(`## ${r.note}: ${r.reading.items.length} shown`);
     for (const n of r.reading.notChecked) {
@@ -170,11 +171,11 @@ async function main() {
     if (r.reading.orders.length || r.key.orders.length) out.push(`  orders    lines ${r.reading.orders.join(", ") || "none"}, key: ${r.key.orders.length ? "one order" : "none"}`);
     for (const m of r.reading.maybe) {
       add("maybe an item");
-      out.push(`  maybe     line ${m.line} ${m.kind} "${wordsAt(r.text, m.name)}"`);
+      out.push(`  maybe     line ${m.line} ${m.kind} "${wordsAt(r.text, m.name)}" <${m.why}>`);
     }
     for (const l of r.reading.lost) {
-      add("words that are not in the line");
-      out.push(`  lost      line ${l.line} "${l.words}"`);
+      add("no place in the line");
+      out.push(`  no place  line ${l.line} "${l.words}" <${l.why}>`);
     }
     compare(r.text, r.key, r.reading.items);
   }
@@ -190,7 +191,7 @@ async function main() {
     `Unsure                             ${pct("unsure", "shown")}   mark 12`,
     `Fields to read by hand, no sign    ${pct("field to read by hand", "items with a value, strength or unit")}   mark 1, and at most 2`,
     `Fields to read by hand, with sign  ${count["field to read by hand, with a sign"] ?? 0}`,
-    ...["field not shown", "items with \"please check\"", "unsure, and the note is unsure", "words that are not in the line", "not checked", "maybe an item", "code one", "code choose", "code similar", "code none", "code failed"].map((k) => `${k.padEnd(35)}${count[k] ?? 0}`),
+    ...["field not shown", "items with \"please check\"", "unsure, and the note is unsure", "no place in the line", "not checked", "maybe an item", "code one", "code choose", "code similar", "code none", "code failed"].map((k) => `${k.padEnd(35)}${count[k] ?? 0}`),
     "",
   ];
   writeFileSync(path.join("eval", `${name}.txt`), `${[...table, ...out].join("\n")}\n`);

@@ -38,7 +38,7 @@ export function EditText({ note, draftKey, onSave, onClose }: { note: NoteView; 
         The words of the note
       </label>
       <Textarea id="note-text" rows={18} value={v.text} autoFocus onChange={(e) => setDraft(JSON.stringify({ ...v, text: e.target.value }))} />
-      <p className="text-[13px] text-graphite">A confirmation stays only when its line, and what the note says about the same name, did not change. The changed lines are marked as not read until you ask M1 again.</p>
+      <p className="text-[13px] text-graphite">After any change, every item has to be confirmed again, and the export is empty until M1 has read the changed note. Your earlier choices stay on the cards.</p>
       {old ? (
         <ErrorNotice
           error={{ title: "Somebody changed the note after you started", message: "Your text is still here. Save it in place of the newest note, or start again from the newest one." }}

@@ -1,6 +1,7 @@
 {
  "system": "http://loinc.org",
  "version": "2.83",
+ "license": "See LOINC_short_license.txt in this folder.",
  "checkedOn": "2026-12-24",
  "checkedAt": "https://tx.fhir.org/r4",
  "tests": [
@@ -9,10 +10,13 @@
     "BP",
     "blood pressure"
    ],
+   "says": [],
    "codes": [
     {
      "code": "85354-9",
      "name": "Blood pressure panel with all children optional",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "mmHg"
@@ -25,10 +29,13 @@
     "systolic blood pressure",
     "SBP"
    ],
+   "says": [],
    "codes": [
     {
      "code": "8480-6",
      "name": "Systolic blood pressure",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "mmHg"
@@ -41,10 +48,13 @@
     "diastolic blood pressure",
     "DBP"
    ],
+   "says": [],
    "codes": [
     {
      "code": "8462-4",
      "name": "Diastolic blood pressure",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "mmHg"
@@ -59,10 +69,13 @@
     "pulse",
     "pulse rate"
    ],
+   "says": [],
    "codes": [
     {
      "code": "8867-4",
      "name": "Heart rate",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "bpm",
@@ -80,10 +93,13 @@
     "respirations",
     "resp"
    ],
+   "says": [],
    "codes": [
     {
      "code": "9279-1",
      "name": "Respiratory rate",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "/min",
@@ -99,10 +115,13 @@
     "temperature",
     "body temperature"
    ],
+   "says": [],
    "codes": [
     {
      "code": "8310-5",
      "name": "Body temperature",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "F",
@@ -121,10 +140,13 @@
     "pulse ox",
     "pulse oximetry"
    ],
+   "says": [],
    "codes": [
     {
      "code": "59408-5",
      "name": "Oxygen saturation in Arterial blood by Pulse oximetry",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "%"
@@ -141,10 +163,13 @@
     "oxygen saturation",
     "O2 saturation"
    ],
+   "says": [],
    "codes": [
     {
      "code": "59408-5",
      "name": "Oxygen saturation in Arterial blood by Pulse oximetry",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "%"
      ]
@@ -152,6 +177,8 @@
     {
      "code": "2708-6",
      "name": "Oxygen saturation in Arterial blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "%"
      ]
@@ -164,10 +191,13 @@
     "weight",
     "body weight"
    ],
+   "says": [],
    "codes": [
     {
      "code": "29463-7",
      "name": "Body weight",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "kg",
@@ -183,10 +213,13 @@
     "dry weight",
     "dry wt"
    ],
+   "says": [],
    "codes": [
     {
      "code": "8340-2",
      "name": "Dry body weight Estimated",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "kg",
       "lb",
@@ -201,10 +234,13 @@
     "height",
     "body height"
    ],
+   "says": [],
    "codes": [
     {
      "code": "8302-2",
      "name": "Body height",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "cm",
       "in",
@@ -219,10 +255,13 @@
     "BMI",
     "body mass index"
    ],
+   "says": [],
    "codes": [
     {
      "code": "39156-5",
      "name": "Body mass index (BMI) [Ratio]",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "-",
       "kg/m2",
@@ -236,10 +275,35 @@
     "Na",
     "sodium"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2951-2",
      "name": "Sodium [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    },
+    {
+     "code": "2955-3",
+     "name": "Sodium [Moles/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    },
+    {
+     "code": "2950-4",
+     "name": "Sodium [Moles/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -253,10 +317,35 @@
     "K",
     "potassium"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2823-3",
      "name": "Potassium [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    },
+    {
+     "code": "2828-2",
+     "name": "Potassium [Moles/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    },
+    {
+     "code": "2821-7",
+     "name": "Potassium [Moles/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -270,10 +359,24 @@
     "Cl",
     "chloride"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2075-0",
      "name": "Chloride [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "mmol/L",
+      "mEq/L",
+      "meq/L"
+     ]
+    },
+    {
+     "code": "2078-4",
+     "name": "Chloride [Moles/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -289,10 +392,13 @@
     "bicarb",
     "HCO3"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1963-8",
      "name": "Bicarbonate [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -302,6 +408,8 @@
     {
      "code": "2028-9",
      "name": "Carbon dioxide, total [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -316,10 +424,24 @@
     "blood urea nitrogen",
     "urea nitrogen"
    ],
+   "says": [
+    "blood urea nitrogen"
+   ],
    "codes": [
     {
      "code": "3094-0",
      "name": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "3095-7",
+     "name": "Urea nitrogen [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
      "units": [
       "mg/dL"
      ]
@@ -332,10 +454,13 @@
     "creatinine",
     "creat"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2160-0",
      "name": "Creatinine [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -343,9 +468,38 @@
     {
      "code": "14682-9",
      "name": "Creatinine [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "umol/L",
       "µmol/L"
+     ]
+    },
+    {
+     "code": "2161-8",
+     "name": "Creatinine [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "14683-7",
+     "name": "Creatinine [Moles/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mmol/L"
+     ]
+    },
+    {
+     "code": "12190-5",
+     "name": "Creatinine [Mass/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mg/dL"
      ]
     }
    ]
@@ -355,18 +509,13 @@
     "eGFR",
     "GFR"
    ],
+   "says": [],
    "codes": [
     {
      "code": "98979-8",
      "name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M",
-     "units": [
-      "mL/min/1.73m2",
-      "mL/min/1.73 m2"
-     ]
-    },
-    {
-     "code": "33914-3",
-     "name": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mL/min/1.73m2",
       "mL/min/1.73 m2"
@@ -375,6 +524,8 @@
     {
      "code": "62238-1",
      "name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mL/min/1.73m2",
       "mL/min/1.73 m2"
@@ -391,10 +542,16 @@
     "sugar",
     "blood glucose"
    ],
+   "says": [
+    "blood sugar",
+    "blood glucose"
+   ],
    "codes": [
     {
      "code": "2345-7",
      "name": "Glucose [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -402,6 +559,8 @@
     {
      "code": "2339-0",
      "name": "Glucose [Mass/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -409,6 +568,8 @@
     {
      "code": "41653-7",
      "name": "Glucose [Mass/volume] in Capillary blood by Glucometer",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -416,6 +577,8 @@
     {
      "code": "14749-6",
      "name": "Glucose [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L"
      ]
@@ -423,8 +586,46 @@
     {
      "code": "15074-8",
      "name": "Glucose [Moles/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L"
+     ]
+    },
+    {
+     "code": "2350-7",
+     "name": "Glucose [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "2342-4",
+     "name": "Glucose [Mass/volume] in Cerebrospinal Fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "14744-7",
+     "name": "Glucose [Moles/volume] in Cerebrospinal Fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mmol/L"
+     ]
+    },
+    {
+     "code": "2344-0",
+     "name": "Glucose [Mass/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mg/dL"
      ]
     }
    ]
@@ -435,10 +636,15 @@
     "fasting blood sugar",
     "FBS"
    ],
+   "says": [
+    "fasting blood sugar"
+   ],
    "codes": [
     {
      "code": "1558-6",
      "name": "Fasting glucose [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -446,6 +652,8 @@
     {
      "code": "14771-0",
      "name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L"
      ]
@@ -459,10 +667,13 @@
     "hemoglobin A1c",
     "Hgb A1c"
    ],
+   "says": [],
    "codes": [
     {
      "code": "4548-4",
      "name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "%"
      ]
@@ -470,6 +681,8 @@
     {
      "code": "59261-8",
      "name": "Hemoglobin A1c/Hemoglobin.total standardized per IFCC-RMP for CDT in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/mol"
      ]
@@ -481,10 +694,13 @@
     "Ca",
     "calcium"
    ],
+   "says": [],
    "codes": [
     {
      "code": "17861-6",
      "name": "Calcium [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -492,8 +708,19 @@
     {
      "code": "2000-8",
      "name": "Calcium [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L"
+     ]
+    },
+    {
+     "code": "17862-4",
+     "name": "Calcium [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mg/dL"
      ]
     }
    ]
@@ -503,10 +730,13 @@
     "ionized calcium",
     "iCa"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1995-0",
      "name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -520,10 +750,13 @@
     "Mg",
     "magnesium"
    ],
+   "says": [],
    "codes": [
     {
      "code": "19123-9",
      "name": "Magnesium [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -531,10 +764,21 @@
     {
      "code": "2601-3",
      "name": "Magnesium [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L",
       "mEq/L",
       "meq/L"
+     ]
+    },
+    {
+     "code": "19124-7",
+     "name": "Magnesium [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mg/dL"
      ]
     }
    ]
@@ -545,10 +789,13 @@
     "phosphorus",
     "phosphate"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2777-1",
      "name": "Phosphate [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -556,8 +803,19 @@
     {
      "code": "14879-1",
      "name": "Phosphate [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L"
+     ]
+    },
+    {
+     "code": "2778-9",
+     "name": "Phosphate [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mg/dL"
      ]
     }
    ]
@@ -567,10 +825,42 @@
     "alb",
     "albumin"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1751-7",
      "name": "Albumin [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "g/dL"
+     ]
+    },
+    {
+     "code": "1754-1",
+     "name": "Albumin [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "g/dL",
+      "mg/dL",
+      "mg/L"
+     ]
+    },
+    {
+     "code": "1746-7",
+     "name": "Albumin [Mass/volume] in Cerebrospinal Fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "1747-5",
+     "name": "Albumin [Mass/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "g/dL"
      ]
@@ -581,10 +871,41 @@
    "names": [
     "total protein"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2885-2",
      "name": "Protein [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "g/dL"
+     ]
+    },
+    {
+     "code": "2888-6",
+     "name": "Protein [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "g/dL",
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "2880-3",
+     "name": "Protein [Mass/volume] in Cerebrospinal Fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "2881-1",
+     "name": "Protein [Mass/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "g/dL"
      ]
@@ -599,10 +920,13 @@
     "bilirubin",
     "bili"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1975-2",
      "name": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -610,9 +934,20 @@
     {
      "code": "14631-6",
      "name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "umol/L",
       "µmol/L"
+     ]
+    },
+    {
+     "code": "1974-5",
+     "name": "Bilirubin.total [Mass/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mg/dL"
      ]
     }
    ]
@@ -622,10 +957,13 @@
     "direct bilirubin",
     "D bili"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1968-7",
      "name": "Bilirubin.direct [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -636,10 +974,13 @@
    "names": [
     "AST"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1920-8",
      "name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "U/L",
       "IU/L"
@@ -651,10 +992,13 @@
    "names": [
     "ALT"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1742-6",
      "name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "U/L",
       "IU/L"
@@ -668,10 +1012,13 @@
     "alk phos",
     "alkaline phosphatase"
    ],
+   "says": [],
    "codes": [
     {
      "code": "6768-6",
      "name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "U/L",
       "IU/L"
@@ -683,10 +1030,13 @@
    "names": [
     "GGT"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2324-2",
      "name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "U/L",
       "IU/L"
@@ -698,10 +1048,13 @@
    "names": [
     "lipase"
    ],
+   "says": [],
    "codes": [
     {
      "code": "3040-3",
      "name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "U/L",
       "IU/L"
@@ -713,10 +1066,33 @@
    "names": [
     "amylase"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1798-8",
      "name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    },
+    {
+     "code": "1799-6",
+     "name": "Amylase [Enzymatic activity/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "U/L",
+      "IU/L"
+     ]
+    },
+    {
+     "code": "1795-4",
+     "name": "Amylase [Enzymatic activity/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "U/L",
       "IU/L"
@@ -731,10 +1107,13 @@
     "liver function tests",
     "hepatic panel"
    ],
+   "says": [],
    "codes": [
     {
      "code": "24325-3",
      "name": "Hepatic function 2000 panel - Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -749,10 +1128,13 @@
     "white blood cell count",
     "leukocytes"
    ],
+   "says": [],
    "codes": [
     {
      "code": "6690-2",
      "name": "Leukocytes [#/volume] in Blood by Automated count",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "K/uL",
       "10^3/uL",
@@ -762,10 +1144,53 @@
     {
      "code": "26464-8",
      "name": "Leukocytes [#/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "K/uL",
       "10^3/uL",
       "x10^3/uL"
+     ]
+    },
+    {
+     "code": "30405-5",
+     "name": "Leukocytes [#/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "/uL"
+     ]
+    },
+    {
+     "code": "5821-4",
+     "name": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "/HPF",
+      "/hpf"
+     ]
+    },
+    {
+     "code": "26465-5",
+     "name": "Leukocytes [#/volume] in Cerebrospinal Fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "/uL",
+      "cells/uL"
+     ]
+    },
+    {
+     "code": "26466-3",
+     "name": "Leukocytes [#/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "/uL",
+      "cells/uL",
+      "K/uL",
+      "10^3/uL"
      ]
     }
    ]
@@ -775,10 +1200,13 @@
     "RBC",
     "red blood cells"
    ],
+   "says": [],
    "codes": [
     {
      "code": "789-8",
      "name": "Erythrocytes [#/volume] in Blood by Automated count",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "M/uL",
       "10^6/uL"
@@ -787,9 +1215,30 @@
     {
      "code": "26453-1",
      "name": "Erythrocytes [#/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "M/uL",
       "10^6/uL"
+     ]
+    },
+    {
+     "code": "798-9",
+     "name": "Erythrocytes [#/volume] in Urine by Automated count",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "/uL"
+     ]
+    },
+    {
+     "code": "13945-1",
+     "name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "/HPF",
+      "/hpf"
      ]
     }
    ]
@@ -800,10 +1249,13 @@
     "Hb",
     "hemoglobin"
    ],
+   "says": [],
    "codes": [
     {
      "code": "718-7",
      "name": "Hemoglobin [Mass/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "g/dL"
      ]
@@ -815,10 +1267,13 @@
     "Hct",
     "hematocrit"
    ],
+   "says": [],
    "codes": [
     {
      "code": "4544-3",
      "name": "Hematocrit [Volume Fraction] of Blood by Automated count",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "%"
      ]
@@ -826,6 +1281,17 @@
     {
      "code": "20570-8",
      "name": "Hematocrit [Volume Fraction] of Blood by calculation",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "%"
+     ]
+    },
+    {
+     "code": "11153-4",
+     "name": "Hematocrit [Volume Fraction] of Body fluid by calculation",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "%"
      ]
@@ -836,10 +1302,13 @@
    "names": [
     "MCV"
    ],
+   "says": [],
    "codes": [
     {
      "code": "787-2",
      "name": "MCV [Entitic mean volume] in Red Blood Cells by Automated count",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "fL"
      ]
@@ -853,10 +1322,13 @@
     "platelets",
     "platelet count"
    ],
+   "says": [],
    "codes": [
     {
      "code": "777-3",
      "name": "Platelets [#/volume] in Blood by Automated count",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "K/uL",
       "10^3/uL",
@@ -866,6 +1338,8 @@
     {
      "code": "26515-7",
      "name": "Platelets [#/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "K/uL",
       "10^3/uL",
@@ -880,10 +1354,13 @@
     "absolute neutrophil count",
     "neutrophils"
    ],
+   "says": [],
    "codes": [
     {
      "code": "751-8",
      "name": "Neutrophils [#/volume] in Blood by Automated count",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "K/uL",
       "10^3/uL",
@@ -893,6 +1370,8 @@
     {
      "code": "26499-4",
      "name": "Neutrophils [#/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "K/uL",
       "10^3/uL",
@@ -905,10 +1384,13 @@
    "names": [
     "INR"
    ],
+   "says": [],
    "codes": [
     {
      "code": "6301-6",
      "name": "INR in Platelet poor plasma by Coagulation assay",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -916,6 +1398,8 @@
     {
      "code": "34714-6",
      "name": "INR in Blood by Coagulation assay",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -927,10 +1411,13 @@
     "PT",
     "prothrombin time"
    ],
+   "says": [],
    "codes": [
     {
      "code": "5902-2",
      "name": "Prothrombin time (PT)",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "s",
       "sec",
@@ -944,10 +1431,13 @@
     "PTT",
     "aPTT"
    ],
+   "says": [],
    "codes": [
     {
      "code": "14979-9",
      "name": "aPTT in Platelet poor plasma by Coagulation assay",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "s",
       "sec",
@@ -957,6 +1447,8 @@
     {
      "code": "3173-2",
      "name": "aPTT in Blood by Coagulation assay",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "s",
       "sec",
@@ -969,20 +1461,27 @@
    "names": [
     "D-dimer"
    ],
+   "says": [],
    "codes": [
     {
      "code": "48065-7",
      "name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": []
     },
     {
      "code": "48066-5",
      "name": "Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": []
     },
     {
      "code": "48058-2",
      "name": "Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.DDU",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": []
     }
    ]
@@ -992,10 +1491,13 @@
     "lactate",
     "lactic acid"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2524-7",
      "name": "Lactate [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -1005,10 +1507,21 @@
     {
      "code": "32693-4",
      "name": "Lactate [Moles/volume] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L",
       "mEq/L",
       "meq/L"
+     ]
+    },
+    {
+     "code": "2520-5",
+     "name": "Lactate [Moles/volume] in Cerebrospinal Fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
+     "units": [
+      "mmol/L"
      ]
     }
    ]
@@ -1018,10 +1531,13 @@
     "trop",
     "troponin"
    ],
+   "says": [],
    "codes": [
     {
      "code": "10839-9",
      "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1029,6 +1545,8 @@
     {
      "code": "6598-7",
      "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1036,6 +1554,8 @@
     {
      "code": "89579-7",
      "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/L",
       "pg/mL"
@@ -1044,6 +1564,8 @@
     {
      "code": "67151-1",
      "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/L",
       "pg/mL"
@@ -1055,10 +1577,13 @@
    "names": [
     "troponin I"
    ],
+   "says": [],
    "codes": [
     {
      "code": "10839-9",
      "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1066,6 +1591,8 @@
     {
      "code": "89579-7",
      "name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/L",
       "pg/mL"
@@ -1077,10 +1604,13 @@
    "names": [
     "troponin T"
    ],
+   "says": [],
    "codes": [
     {
      "code": "6598-7",
      "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1088,6 +1618,8 @@
     {
      "code": "67151-1",
      "name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/L",
       "pg/mL"
@@ -1099,10 +1631,13 @@
    "names": [
     "BNP"
    ],
+   "says": [],
    "codes": [
     {
      "code": "30934-4",
      "name": "Natriuretic peptide B [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "pg/mL"
      ]
@@ -1114,10 +1649,13 @@
     "NT-proBNP",
     "proBNP"
    ],
+   "says": [],
    "codes": [
     {
      "code": "33762-6",
      "name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "pg/mL"
      ]
@@ -1129,10 +1667,13 @@
     "CK",
     "creatine kinase"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2157-6",
      "name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "U/L",
       "IU/L"
@@ -1145,10 +1686,13 @@
     "LDL",
     "LDL cholesterol"
    ],
+   "says": [],
    "codes": [
     {
      "code": "13457-7",
      "name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -1156,6 +1700,8 @@
     {
      "code": "18262-6",
      "name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -1163,6 +1709,8 @@
     {
      "code": "2089-1",
      "name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -1174,10 +1722,13 @@
     "HDL",
     "HDL cholesterol"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2085-9",
      "name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/dL"
      ]
@@ -1189,10 +1740,22 @@
     "total cholesterol",
     "cholesterol"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2093-3",
      "name": "Cholesterol [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "12183-0",
+     "name": "Cholesterol [Mass/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "mg/dL"
      ]
@@ -1205,10 +1768,22 @@
     "TG",
     "trigs"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2571-8",
      "name": "Triglyceride [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "12228-3",
+     "name": "Triglyceride [Mass/volume] in Body fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "mg/dL"
      ]
@@ -1220,10 +1795,13 @@
     "lipid panel",
     "lipids"
    ],
+   "says": [],
    "codes": [
     {
      "code": "57698-3",
      "name": "Lipid panel with direct LDL - Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1231,6 +1809,8 @@
     {
      "code": "24331-1",
      "name": "Lipid 1996 panel - Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1242,10 +1822,13 @@
     "TSH",
     "thyroid stimulating hormone"
    ],
+   "says": [],
    "codes": [
     {
      "code": "3016-3",
      "name": "Thyrotropin [Units/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mIU/L",
       "uIU/mL",
@@ -1260,10 +1843,13 @@
     "free T4",
     "FT4"
    ],
+   "says": [],
    "codes": [
     {
      "code": "3024-7",
      "name": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/dL"
      ]
@@ -1275,10 +1861,13 @@
     "free T3",
     "FT3"
    ],
+   "says": [],
    "codes": [
     {
      "code": "3051-0",
      "name": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "pg/mL"
      ]
@@ -1290,10 +1879,13 @@
     "CRP",
     "C-reactive protein"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1988-5",
      "name": "C reactive protein [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mg/L",
       "mg/dL"
@@ -1306,10 +1898,13 @@
     "ESR",
     "sed rate"
    ],
+   "says": [],
    "codes": [
     {
      "code": "4537-7",
      "name": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mm/h",
       "mm/hr"
@@ -1318,6 +1913,8 @@
     {
      "code": "30341-2",
      "name": "Erythrocyte [Sedimentation Rate] in Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mm/h",
       "mm/hr"
@@ -1329,10 +1926,31 @@
    "names": [
     "uric acid"
    ],
+   "says": [],
    "codes": [
     {
      "code": "3084-1",
      "name": "Urate [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "3086-6",
+     "name": "Urate [Mass/volume] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
+     "units": [
+      "mg/dL"
+     ]
+    },
+    {
+     "code": "3085-8",
+     "name": "Urate [Mass/volume] in Synovial fluid",
+     "status": "ACTIVE",
+     "sample": "fluid",
      "units": [
       "mg/dL"
      ]
@@ -1343,10 +1961,13 @@
    "names": [
     "ferritin"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2276-4",
      "name": "Ferritin [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL",
       "ug/L",
@@ -1360,10 +1981,13 @@
     "B12",
     "vitamin B12"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2132-9",
      "name": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "pg/mL"
      ]
@@ -1375,10 +1999,13 @@
     "folate",
     "folic acid"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2284-8",
      "name": "Folate [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1389,10 +2016,13 @@
    "names": [
     "iron"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2498-4",
      "name": "Iron [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ug/dL",
       "µg/dL"
@@ -1404,10 +2034,13 @@
    "names": [
     "TIBC"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2500-7",
      "name": "Iron binding capacity [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ug/dL",
       "µg/dL"
@@ -1421,10 +2054,13 @@
     "vit D",
     "25-OH vitamin D"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1989-3",
      "name": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1432,6 +2068,8 @@
     {
      "code": "62292-8",
      "name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1443,10 +2081,13 @@
     "PTH",
     "parathyroid hormone"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2731-8",
      "name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "pg/mL"
      ]
@@ -1457,10 +2098,13 @@
    "names": [
     "PSA"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2857-1",
      "name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1471,10 +2115,13 @@
    "names": [
     "CEA"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2039-6",
      "name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1486,10 +2133,13 @@
     "AFP",
     "alpha fetoprotein"
    ],
+   "says": [],
    "codes": [
     {
      "code": "1834-1",
      "name": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1500,10 +2150,13 @@
    "names": [
     "cortisol"
    ],
+   "says": [],
    "codes": [
     {
      "code": "2143-6",
      "name": "Cortisol [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ug/dL",
       "µg/dL"
@@ -1515,10 +2168,13 @@
    "names": [
     "digoxin level"
    ],
+   "says": [],
    "codes": [
     {
      "code": "10535-3",
      "name": "Digoxin [Mass/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "ng/mL"
      ]
@@ -1529,10 +2185,13 @@
    "names": [
     "lithium level"
    ],
+   "says": [],
    "codes": [
     {
      "code": "14334-7",
      "name": "Lithium [Moles/volume] in Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "mmol/L",
       "mEq/L",
@@ -1546,10 +2205,16 @@
     "urine culture",
     "UCx"
    ],
+   "says": [
+    "urine culture",
+    "UCx"
+   ],
    "codes": [
     {
      "code": "630-4",
      "name": "Bacteria identified in Urine by Culture",
+     "status": "ACTIVE",
+     "sample": "urine",
      "units": [
       "-"
      ]
@@ -1563,10 +2228,18 @@
     "blood cx",
     "BCx"
    ],
+   "says": [
+    "blood culture",
+    "blood cultures",
+    "blood cx",
+    "BCx"
+   ],
    "codes": [
     {
      "code": "600-7",
      "name": "Bacteria identified in Blood by Culture",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1577,10 +2250,15 @@
    "names": [
     "stool culture"
    ],
+   "says": [
+    "stool culture"
+   ],
    "codes": [
     {
      "code": "625-4",
      "name": "Bacteria identified in Stool by Culture",
+     "status": "ACTIVE",
+     "sample": "stool",
      "units": [
       "-"
      ]
@@ -1592,10 +2270,16 @@
     "UA",
     "urinalysis"
    ],
+   "says": [
+    "UA",
+    "urinalysis"
+   ],
    "codes": [
     {
      "code": "24356-8",
      "name": "Urinalysis complete panel - Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
      "units": [
       "-"
      ]
@@ -1603,6 +2287,8 @@
     {
      "code": "24357-6",
      "name": "Urinalysis macro (dipstick) panel - Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
      "units": [
       "-"
      ]
@@ -1615,10 +2301,17 @@
     "urine hCG",
     "UPT"
    ],
+   "says": [
+    "urine pregnancy test",
+    "urine hCG",
+    "UPT"
+   ],
    "codes": [
     {
      "code": "2106-3",
      "name": "Choriogonadotropin [Presence] in Urine",
+     "status": "ACTIVE",
+     "sample": "urine",
      "units": [
       "-"
      ]
@@ -1630,10 +2323,13 @@
     "CBC",
     "complete blood count"
    ],
+   "says": [],
    "codes": [
     {
      "code": "58410-2",
      "name": "CBC panel - Blood by Automated count",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1641,6 +2337,8 @@
     {
      "code": "57021-8",
      "name": "CBC W Auto Differential panel - Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1653,10 +2351,13 @@
     "basic metabolic panel",
     "chem 7"
    ],
+   "says": [],
    "codes": [
     {
      "code": "24321-2",
      "name": "Basic metabolic 2000 panel - Serum or Plasma",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1664,6 +2365,8 @@
     {
      "code": "51990-0",
      "name": "Basic metabolic panel - Blood",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1675,38 +2378,13 @@
     "CMP",
     "comprehensive metabolic panel"
    ],
+   "says": [],
    "codes": [
     {
      "code": "24323-8",
      "name": "Comprehensive metabolic 2000 panel - Serum or Plasma",
-     "units": [
-      "-"
-     ]
-    }
-   ]
-  },
-  {
-   "names": [
-    "PHQ-9"
-   ],
-   "codes": [
-    {
-     "code": "44261-6",
-     "name": "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]",
-     "units": [
-      "-"
-     ]
-    }
-   ]
-  },
-  {
-   "names": [
-    "GAD-7"
-   ],
-   "codes": [
-    {
-     "code": "70274-6",
-     "name": "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]",
+     "status": "ACTIVE",
+     "sample": "blood",
      "units": [
       "-"
      ]
@@ -1717,10 +2395,13 @@
    "names": [
     "peak flow"
    ],
+   "says": [],
    "codes": [
     {
      "code": "33452-4",
      "name": "Maximum expiratory gas flow Respiratory system airway",
+     "status": "ACTIVE",
+     "sample": "",
      "units": [
       "L/min"
      ]
@@ -1731,15 +2412,20 @@
    "names": [
     "urine output"
    ],
+   "says": [],
    "codes": [
     {
      "code": "9192-6",
      "name": "Urine output 24 hour",
+     "status": "ACTIVE",
+     "sample": "",
      "units": []
     },
     {
      "code": "9187-6",
      "name": "Urine output",
+     "status": "ACTIVE",
+     "sample": "",
      "units": []
     }
    ]

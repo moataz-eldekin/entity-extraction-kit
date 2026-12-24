@@ -9,13 +9,13 @@ Unsure                             22 of 260 (8.5 percent)   mark 12
 Fields to read by hand, no sign    0 of 98 (0.0 percent)   mark 1, and at most 2
 Fields to read by hand, with sign  0
 field not shown                    1
-items with "please check"          15
+items with "please check"          16
 unsure, and the note is unsure     7
-words that are not in the line     2
+no place in the line               9
 not checked                        0
-maybe an item                      4
-code one                           86
-code choose                        28
+maybe an item                      7
+code one                           75
+code choose                        39
 code similar                       11
 code none                          3
 code failed                        0
@@ -40,21 +40,31 @@ code failed                        0
   NOT REAL  line 9 allergy "alergic" [unsure] <One reading says that this is a problem, the other says allergy.>
 ## p05-nurse-shift: 20 shown
   orders    lines 14, key: one order
-  lost      line 15 "Hemoglobin 11.6 before surgery"
-  lost      line 17 "latex allergy"
+  no place  line 15 "Hemoglobin 11.6 before surgery" <These words do not stand in line 15.>
+  no place  line 17 "latex allergy" <These words do not stand in line 17.>
+  no place  line 15 "Hemoglobin 11.6 before surgery" <These words do not stand in line 15.>
+  no place  line 3 "Pain, value: 6/10" <One reading gave this value for line 3, and no item shows it.>
+  no place  line 3 "Pain, value: 3/10" <One reading gave this value for line 3, and no item shows it.>
 ## p06-child-fever: 22 shown
+  maybe     line 19 problem "fever" <It looks like a warning, a condition or a goal.>
+  no place  line 11 "12/09/2026, for Temperature (line 11), heart rate (line 11), weight (line 11), Rapid strep test (line 15)" <Sully gave this date or time, and it does not stand beside the name.>
   unsure    line 8 problem "nightmares" [unsure] <One reading says "stopped", the other says "in the past".>   key: past
   unsure    line 15 lab "Rapid strep test" [unsure] value=negative (check) <One reading says that this is not an item.>   key: present
 ## p07-heart-failure: 32 shown
-  maybe     line 4 problem "Wt up 3 kg"
+  maybe     line 4 problem "Wt up 3 kg" <One reading says that this is an item, the other says that it is not.>
+  no place  line 7 "9/3/26, for BP (line 7), HR (line 7), Wt (line 7), BNP (line 7), Na (line 7), K (line 7)" <Sully gave this date or time, and it does not stand beside the name.>
+  no place  line 10 "today, for BP (line 10), HR (line 10), Wt (line 10)" <Sully gave this date or time, and it does not stand beside the name.>
 ## p08-back-pain: 25 shown
-  maybe     line 4 problem "no help"
+  maybe     line 4 problem "no help" <One reading says that this is an item, the other says that it is not.>
+  maybe     line 12 problem "numbness in groin" <It looks like a warning, a condition or a goal.>
+  maybe     line 12 problem "cant pee" <It looks like a warning, a condition or a goal.>
   unsure    line 7 lab "urine preg test" [unsure] value=neg (check) <One reading says that this is not an item.>   key: present
   unsure    line 11 medicine "nsaids" [unsure] <One reading says that this is a medicine, the other says allergy.>   key: present
 ## p09-copd-telehealth: 24 shown
-  maybe     line 4 problem "Smoked"
+  maybe     line 4 problem "Smoked" <One reading says that this is an item, the other says that it is not.>
 ## p10-warfarin-inr: 22 shown
-  maybe     line 7 problem "Missed doses"
+  maybe     line 7 problem "Missed doses" <One reading says that this is an item, the other says that it is not.>
+  no place  line 16 "hold tonight, for warfarin (line 16)" <Sully gave this way, and it does not stand beside the name.>
   no field  line 16 medicine "warfarin" [planned]   key strength: 2.5 mg
   unsure    line 16 medicine "2.5 mg daily" [unsure] strength=2.5 mg (check) <One reading says that this is a problem, the other says medicine.>   key: -
   NOT REAL  line 16 medicine "2.5 mg daily" [unsure] strength=2.5 mg (check) <One reading says that this is a problem, the other says medicine.>

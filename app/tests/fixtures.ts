@@ -24,6 +24,6 @@ export function makeNote(over: Partial<Note> = {}): Note {
       item(text, "breast cancer", "problem", "family", { id: "cancer" }),
       item(text, "asthma", "problem", "unsure", { id: "asthma", why: "The note itself is not sure." }),
     ] : [],
-    maybe: [], orders: [], lost: 0, notChecked: [], unread: [], readAt: "2026-01-01T00:00:00Z", log: [], calls: [], ...over,
+    maybe: [], orders: [], unplaced: [], notChecked: [], unread: [], readAt: "2026-01-01T00:00:00Z", log: [], calls: [], ...over,
   };
 }

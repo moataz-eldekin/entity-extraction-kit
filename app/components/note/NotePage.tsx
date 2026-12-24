@@ -11,7 +11,7 @@ import { Button, buttonClass } from "@/components/ui/Button";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { api, asAppError, postJson, sendJson } from "@/lib/client";
 import { formKey, useDraft } from "@/lib/drafts";
-import { isOpen, isUnsure, KIND_NAME, KIND_TAG, lineAt, NOT_CHECKED, questions } from "@/lib/items";
+import { isOpen, isUnsure, KIND_TAG, lineAt, NOT_CHECKED, questions, sampleBlocks } from "@/lib/items";
 import { useFocusAfter, useLive } from "@/lib/live";
 import { wordsAt } from "@/lib/place";
 import { type AppError, type Item, type Kind, KINDS, type NoteView, type Span } from "@/lib/types";
@@ -21,6 +21,8 @@ import { ItemCard } from "./ItemCard";
 import { ItemForm, type Values } from "./ItemForm";
 import { TINT } from "./kinds";
 import { NoteText } from "./NoteText";
+import { Places } from "./Places";
+import { SampleQuestion } from "./SampleQuestion";
 
 const read = (a: unknown) => (a as { note: NoteView }).note;
 const newer = (next: NoteView, now: NoteView) => next.version >= now.version;
@@ -130,7 +132,9 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
   const blank: Values = { kind: form?.kind ?? "", label: "", line: at ? String(lineAt(note.lines, at)?.n ?? "") : "", words: at ? wordsAt(note.text, at) : "", fields: {} };
   const addKey = `${userId}:${note.id}:add:${at ? `${at.from}-${at.to}-${textRev}` : "typed"}`;
   const listed = items.filter((i) => partOf(i) === part);
-  const notChecked = [...note.notChecked, ...(note.unread.length ? [{ what: `changed ${note.unread.length === 1 ? "line" : "lines"} ${note.unread.join(", ")}`, why: "The words are newer than what M1 read." }] : [])];
+  const notChecked = [...note.notChecked, ...(note.unread.length ? [{ what: `changed ${note.unread.length === 1 ? "line" : "lines"} ${note.unread.join(", ")}`, why: "The words are newer than what M1 read." }] : note.changed ? [{ what: "the changed note", why: "Words were taken out, or a part was not read, after the last change." }] : [])];
+  const places = [...note.maybe, ...note.unplaced].filter((x) => !x.seen).length;
+  const again = items.filter((i) => isOpen(i) && i.again).length;
 
   return (
     <div className="flex flex-1 flex-col">
@@ -151,6 +155,8 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
           ) : null}
           <Badge>{count.open} to decide</Badge>
           {unsure ? <Badge tone="outline">{unsure} unsure</Badge> : null}
+          {again ? <Badge tone="outline">{again} to confirm again</Badge> : null}
+          {places ? <Badge tone="outline">{places} more {places === 1 ? "place" : "places"} to look at</Badge> : null}
           <Badge tone={checked && count.confirmed ? "sky" : "fog"}>{checked ? `${count.confirmed} confirmed` : "Checking..."}</Badge>
           <a href="#export" className="text-[14px] underline underline-offset-4">
             Go to the export
@@ -172,7 +178,7 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
                 <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => void act("ask", () => postJson(`${url}/ask`, { textRev }))}>
                   {busy === "ask" ? "Asking" : "Ask M1 to read the note again"}
                 </Button>
-                {note.demo ? null : <span className="ml-3 text-[13px] text-graphite">Costs about 2 cents. What you decided stays.</span>}
+                {note.demo ? null : <span className="ml-3 text-[13px] text-graphite">Costs about 2 cents. Your decisions stay on the cards.</span>}
               </div>
             ) : null}
           </div>
@@ -245,34 +251,17 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
                 </button>
               ))}
             </div>
-            {part === "open" && !note.running && (note.maybe.length || note.lost) ? (
-              <div className="flex flex-col gap-3 rounded-[16px] border-2 border-dashed border-ink bg-paper p-4 text-[14px]">
-                {note.maybe.length ? (
-                  <>
-                    <h3 className="font-medium">Maybe an item</h3>
-                    <p className="text-[13px] text-graphite">M1 pointed at these words, but not clearly enough for the list. They are not in it. Read each line and decide.</p>
-                    <ul className="flex flex-col gap-2">
-                      {note.maybe.map((m) => (
-                        <li key={`${m.kind}${m.name.from}`} className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="min-w-0 break-words">
-                            &quot;{wordsAt(note.text, m.name)}&quot;, line {lineAt(note.lines, m.name)?.n}. {KIND_NAME[m.kind]}?
-                          </span>
-                          {canEdit ? (
-                            <Button size="sm" variant="secondary" onClick={() => startAdding(m.name, m.kind)}>
-                              Add it
-                            </Button>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-                {note.lost ? <p className="text-[13px] text-graphite">{note.lost === 1 ? "One answer" : `${note.lost} answers`} of M1 had words that do not stand in this note. They were dropped, so something can be missing here. Read the note yourself.</p> : null}
-              </div>
+            {part === "open" && !note.running ? (
+              <>
+                {sampleBlocks(note).map((b) => (
+                  <SampleQuestion key={b[0].id} note={note} items={b} busy={Boolean(busy)} answer={(is) => void act("sample", () => postJson(`${url}/sample`, { textRev, is, items: b.map((i) => ({ id: i.id, rev: i.rev })) }))} />
+                ))}
+                <Places note={note} busy={Boolean(busy)} onAdd={startAdding} onSeen={(id) => void act("seen", () => postJson(`${url}/seen`, { textRev, id }))} />
+              </>
             ) : null}
             {part === "open" && canEdit && ready.length > 1 ? (
               <div className="flex flex-col gap-2 rounded-[16px] bg-paper p-4 text-[13px] text-graphite">
-                <p>Read the note first. Unsure items, items with something to check, and items where you choose a code are never part of this.</p>
+                <p>Read the note first. Never part of this: unsure items, items to confirm again, medicines and allergies that are not &quot;present&quot;, items with something to check, and items where you choose a code or say what was tested.</p>
                 <div>
                   <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => window.confirm(`Confirm ${ready.length} items as they are shown, with their suggested codes?`) && void act("all", () => postJson(`${url}/confirm`, { textRev, items: ready.map((i) => ({ id: i.id, rev: i.rev })) }))}>
                     {busy === "all" ? "Saving" : `Confirm the ${ready.length} items with no open question`}
@@ -301,9 +290,9 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
               Export
             </h2>
             <p className="text-[14px] text-graphite">
-              {checked ? `The file holds the ${count.confirmed} confirmed ${count.confirmed === 1 ? "item" : "items"}. ${count.open ? `The ${count.open} open ${count.open === 1 ? "one is" : "ones are"} counted in it, and not listed.` : "No item is open."}` : "Checking..."}
+              {!checked ? "Checking..." : note.changed ? "The note was changed after M1 read it, so the file is empty. Ask M1 to read the note again, and confirm each item again." : `The file holds the ${count.confirmed} confirmed ${count.confirmed === 1 ? "item" : "items"}. ${count.open ? `The ${count.open} open ${count.open === 1 ? "one is" : "ones are"} counted in it, and not listed.` : "No item is open."}`}
             </p>
-            {count.confirmed ? (
+            {note.changed ? note.demo ? <p className="text-[14px]">Without Sully keys M1 cannot read a changed note. Add the sample again for a note with an export.</p> : null : count.confirmed ? (
               <div className="flex flex-wrap gap-2">
                 <a className={buttonClass("primary", "sm")} href={`${url}/export?format=json`} download>
                   Download JSON
@@ -336,7 +325,7 @@ export function NotePage({ initial, userId }: { initial: NoteView; userId: strin
           {canEdit ? (
             <div className="flex flex-wrap gap-2">
               {notChecked.length || note.running ? null : (
-                <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => window.confirm("Ask M1 to read the whole note again? Items that nobody decided on are replaced. What you confirmed, corrected, added or removed stays.") && void act("ask", () => postJson(`${url}/ask`, { textRev }))}>
+                <Button size="sm" variant="secondary" disabled={Boolean(busy)} onClick={() => window.confirm("Ask M1 to read the whole note again? Items that nobody decided on are replaced. What you decided stays, unless M1 now says something new about it. Then that item is open again.") && void act("ask", () => postJson(`${url}/ask`, { textRev }))}>
                   {busy === "ask" ? "Asking" : "Ask M1 again"}
                 </Button>
               )}

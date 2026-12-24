@@ -27,10 +27,13 @@ function row(n: Note, i: Item) {
   };
 }
 export function exportJson(n: Note) {
-  const items = n.items.filter((i) => i.confirmed && !i.removed);
+  const confirmed = n.items.filter((i) => i.confirmed && !i.removed);
+  // A changed note that M1 has not read again exports nothing, also when a person has confirmed its items again.
+  const items = n.changed ? [] : confirmed;
   return {
     note: { id: n.id, title: n.title, textVersion: n.textRev, textSha256: createHash("sha256").update(n.text).digest("hex"), characters: n.text.length },
-    counts: { confirmed: items.length, notConfirmed: n.items.filter(isOpen).length, removed: n.items.filter((i) => i.removed).length },
+    changedAndNotReadAgain: Boolean(n.changed),
+    counts: { confirmed: items.length, heldBack: confirmed.length - items.length, notConfirmed: n.items.filter(isOpen).length, removed: n.items.filter((i) => i.removed).length, otherPlacesNotLookedAt: [...n.maybe, ...n.unplaced].filter((x) => !x.seen).length },
     notCheckedByM1: [...n.notChecked.map((c) => c.what), ...(n.unread.length ? [`changed lines ${n.unread.join(", ")}`] : [])],
     positions: POSITIONS,
     items: items.map((i) => row(n, i)),
@@ -38,14 +41,15 @@ export function exportJson(n: Note) {
 }
 
 const COLUMNS = ["quote", "kind", "label", "line", "from", "to", "strength", "dose", "way", "value", "unit", "when", "reaction", "code", "code_name", "code_system", "code_list_version", "found_by", "confirmed_by", "confirmed_at", "note_id", "note_text_version", "not_confirmed_in_note"];
-/** A cell that a spreadsheet would run as a formula gets a ' in front. */
+/** A cell that starts with = + - @ or a tab could run as a formula in a spreadsheet, so it gets a ' in front. A plain negative number ("-2", "-2.5") cannot, and stays as it is. */
 const cell = (v: unknown): string => {
   const s = v === null || v === undefined ? "" : String(v);
-  const safe = /^[=+@\t\r]|^-(?![\d.])/.test(s) ? `'${s}` : s;
+  const safe = /^[=+\-@\t\r\n]/.test(s) && !/^-\d+(\.\d+)?$/.test(s) ? `'${s}` : s;
   return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
 export function exportCsv(n: Note): string {
   const j = exportJson(n);
+  if (n.changed) throw badForm("The note was changed after M1 read it. The export is empty until M1 has read the changed note.", 409);
   if (!j.items.length) throw badForm(`No item is confirmed yet, so there is nothing for a CSV file. ${j.counts.notConfirmed} items are open.`, 409);
   const lines = j.items.map((i) => {
     const d = (f: FieldName) => i.details[f]?.quote ?? "";

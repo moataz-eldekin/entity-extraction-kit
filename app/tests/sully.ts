@@ -57,10 +57,10 @@ async function main() {
   }
   let n = await start(() => undefined);
   const words = n.items.map((i) => TEXT.slice(i.name.from, i.name.to));
-  same("three items, and a word that is not in the note is dropped", [words, n.lost > 0], [["metformin", "chest pain", "A1c"], true]);
+  same("three items, and a word that is not in the note is no item but is listed", [words, n.unplaced.map((x) => x.words)], [["metformin", "chest pain", "A1c"], ["insulin"]]);
   check("nothing is confirmed, and the export is empty", n.items.every((i) => !i.confirmed) && exportJson(n).items.length === 0 && exportJson(n).counts.notConfirmed === 3);
   check("the second reading gave nothing: every item is unsure, never certain", n.items.every((i) => i.label === "unsure" && i.why));
-  same("codes from the lists", n.items.map((i) => i.code?.state), ["one", undefined, "one"]);
+  same("codes from the lists", n.items.map((i) => i.code?.state), ["one", undefined, "choose"]);
   check("every call is recorded, and no key is in the note", n.calls.filter((c: ApiCall) => c.method === "POST").length === sent.length && !JSON.stringify(n).includes("test-key") && !JSON.stringify(n).includes("test-account"));
   check("the browser does not get the run", !("run" in viewOf(n, moreau)));
 

@@ -70,7 +70,7 @@ export function build(src: string): { text: string; key: Key } {
 }
 
 if (process.argv[1]?.endsWith("make-keys.ts")) {
-  for (const set of readdirSync("test-data")) {
+  for (const set of readdirSync("test-data", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
     const dir = path.join("test-data", set);
     const n: Record<string, number> = {};
     const add = (k: string, by = 1) => (n[k] = (n[k] ?? 0) + by);

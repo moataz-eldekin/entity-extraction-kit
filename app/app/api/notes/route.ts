@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       items: [],
       maybe: [],
       orders: [],
-      lost: 0,
+      unplaced: [],
       notChecked: [],
       unread: [],
       log: [{ at: now, by: user.name, byId: user.id, what: "Added the note" }],

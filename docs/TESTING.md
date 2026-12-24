@@ -185,7 +185,7 @@ The 10 practice notes ran live once more, for the saved replies of the demo mode
 | An export with an unconfirmed item | 0 | 0, in all 10 samples and in 2,000 random changes of a note |
 | A confirmation that stays after its words changed | 0 | 0 in 2,000 random changes, **after a fix** |
 
-**The fix.** The first version of the app kept a confirmation when a line was cut in two: "No chest pain" became "N" and "o chest pain", and "denied" stayed confirmed. A test with random changes found this 49 times. The rule is now strict: the whole line and the heading above it must be the same as before.
+**The fix.** The first version of the app kept a confirmation when a line was cut in two: "No chest pain" became "N" and "o chest pain", and "denied" stayed confirmed. A test with random changes found this 49 times. The rule after that fix looked at the whole line and at the heading above it. **That was still wrong:** it knew a heading only by a colon at its end, so "Current meds" could become "Stopped meds" and two medicines stayed confirmed as "present". The rule now needs no language: any change, anywhere, takes every confirmation back. See the next part.
 
 **A live check of the app** ($0.03 for two notes and two repeats, December 24, 2026). One short made-up note of 10 items was added through the page: all 10 were found, with the right labels. Then one line was changed, one was added, and M1 read the note again.
 
@@ -196,9 +196,48 @@ The 10 practice notes ran live once more, for the saved replies of the demo mode
 
 **One plain request** (`app/examples/extract.mjs`, $0.01) on three samples missed 3 of 92 items. The app missed none of them.
 
-**The browser pass** ran on the production build: 80 checks, all met in the last run ([browser-pass.txt](../app/eval/browser-pass.txt)). Earlier runs found two faults that were corrected: "Show in line" did nothing when the item was already selected, and the message of a save that hung was lost when its card was out of sight.
+**The browser pass** ran on the production build: 106 checks, all met in the last run ([browser-pass.txt](../app/eval/browser-pass.txt)). 22 of them use a made-up Sully that gives bad replies. Earlier runs found two faults that were corrected: "Show in line" did nothing when the item was already selected, and the message of a save that hung was lost when its card was out of sight.
 
 All live runs together cost about $2.75.
+
+## A test by a separate AI session
+
+After the build, a separate AI session tested commit `9bfd092` with 12 new notes of its own and with a made-up Sully that gives bad replies. It is the same kind of AI that built the kit, so this is not a review by a clinician or by another company.
+
+| What is measured | Mark | Its count, one live run, after reading |
+|---|---|---|
+| Key items, items shown | | 391, 407 |
+| Missed: medicines and allergies | 2 percent | 1.4 percent |
+| Missed: the rest | 6 percent | about 4.9 percent |
+| Shown and not a real item | 5 percent | about 2.9 percent |
+| Wrong label shown as certain | 3 percent | 1.2 percent |
+| Unsure | 12 percent | **14.0 percent, missed** |
+
+**What it found, and what the app does now.** No prompt was changed. Each fix has a check in `app/tests/review.ts`. On the old code 35 of its 36 checks fail.
+
+| Found | Now |
+|---|---|
+| After "Current meds" became "Stopped meds", two medicines were still exported as "present" | Any change of the note takes every confirmation back, and the export is empty until the note was read again and confirmed again. A new reading with another label opens the item |
+| "Urine: Na 64 mmol/L" got a blood code as the only suggestion, and the button for all exported it. The same with ascites, pleural fluid, a drain and "24h urine:" | A lab name alone never gives a single code. A person says for each block of lab lines if it was blood, urine or something else |
+| Items went away with no sign: a medicine found only by the look for names when the second reading failed, an allergy that M1 called a "warning", one of two values, "BP 152 over 94" | Everything that a reading pointed at is an item, a "Maybe an item", or in the list "Sully pointed at this and the app could not place it" |
+| "haloperidol 0,5 mg" was offered the 5 MG tablet | A number with a comma can be read in two ways: no product is offered, and it is a question |
+| Half a list was taken as a full one when the reply was stopped by a filter | Every end of a reply other than the normal one is "Not checked, a person must read it" |
+| Wrong labels shown as certain: an allergy "past", enoxaparin "planned", cetirizine "stopped" | On an allergy, past, planned and stopped are always a question. A medicine with any label other than "present" needs its own confirm |
+| PHQ-9 and GAD-7 were in the LOINC list, and other owners hold rights to them. 33914-3 is discouraged in LOINC | All three are out. The list says the status of each code |
+| `make-keys.ts` crashed at its end. A CSV cell could start like a formula | Both fixed |
+| **Missed with no sign:** a condition to hold metoprolol, an aspirin challenge, a lymphoma, "no fever" | The first two are now under "Maybe an item". **The other two are still invisible:** no reading pointed at them |
+
+**The saved replies counted again with the new code** ($0, before reading, so these are not new runs):
+
+| Saved run | Missed, medicines and allergies | Missed, the rest | Not a real item | Wrong label, certain | Unsure |
+|---|---|---|---|---|---|
+| practice-8 | 0 of 72 | 0 of 176 | 6 of 260 | 0 | 22 of 260 |
+| held-back-2 | 0 of 229 | 8 of 552 | 24 of 822 | 11 of 822 | 71 of 822 (8.6 percent) |
+| the 12 new notes | 2 of 143 | 15 of 248 | 26 of 408 | 3 of 408 | **60 of 408 (14.7 percent)** |
+
+The three wrong labels that are left in the 12 new notes are on medicines and are not "present", so each needs its own confirm. The unsure share went up a little, because more is a question now. It still misses the mark on these notes.
+
+**The price is more questions.** On the 10 samples there were 71 open questions, about 7 for each note. There are now 122, about 12 for each note, between 8 and 17: 13 times "what was tested", 95 on single items (29 medicines or allergies that are not "present", 39 codes, 22 labels, 17 words, and one item can have two), and 14 places to look at.
 
 ## Sully M1 or Text to JSON for the first reading
 

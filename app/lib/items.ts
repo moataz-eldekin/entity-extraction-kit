@@ -26,9 +26,29 @@ export const isUnsure = (i: Item): boolean => i.label === "unsure" && !i.setBy;
 /** Does a person have to pick between codes? */
 export const mustPick = (i: Item): boolean => hasCodes(i.kind) && (i.code?.state === "choose" || i.code?.state === "similar");
 
+/** A medicine or an allergy that is not "present": taking a wrong one for certain does the most harm, so each one is looked at on its own. */
+export const ownLook = (i: Item): boolean => (i.kind === "medicine" || i.kind === "allergy") && i.label !== "present" && !isUnsure(i) && !i.setBy;
+/** The app can ask once for a block of neighbouring lab lines what was tested. */
+export const asksSample = (i: Item): boolean => isOpen(i) && i.kind === "lab" && i.code?.ask === "sample";
+/** Lab items that ask what was tested, in blocks of lines that follow each other. */
+export function sampleBlocks(n: { items: Item[]; lines: Line[] }): Item[][] {
+  const out: { last: number; items: Item[] }[] = [];
+  for (const i of n.items.filter(asksSample).sort((a, b) => a.name.from - b.name.from)) {
+    const line = lineAt(n.lines, i.name)?.n ?? 0;
+    const block = out[out.length - 1];
+    if (block && line - block.last <= 1) {
+      block.items.push(i);
+      block.last = line;
+    } else out.push({ last: line, items: [i] });
+  }
+  return out.map((b) => b.items);
+}
+
 /** What a person has to look at before this item can be confirmed. Empty for an item that "Confirm all without a question" takes. */
 export function questions(i: Item): string[] {
   const out: string[] = [];
+  if (i.again) out.push("confirm again");
+  if (ownLook(i)) out.push("not present");
   if (isUnsure(i)) out.push("label");
   if (Object.keys(i.check ?? {}).length) out.push("words");
   if (mustPick(i)) out.push("code");

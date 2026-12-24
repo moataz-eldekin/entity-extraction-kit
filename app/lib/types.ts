@@ -52,14 +52,24 @@ export type Found = {
   readings: string[];
   /** Why the label is "unsure", in words for the reader. */
   why?: string;
-  /** Fields that a person should check, with the reason. */
+  /** Details that a person should check, with the reason. Also for a detail that M1 gave and that the app could not place. */
   check?: Partial<Record<FieldName, string>>;
 };
 
 /** One code of a public list. */
 export type CodeOption = { system: string; code: string; name: string; version: string; note?: string; similar?: true };
 /** `suggested` is set only when the written words themselves are the name in the list and one code has it. */
-export type CodeAnswer = { state: "one" | "choose" | "similar" | "none" | "failed"; options: CodeOption[]; suggested?: string; why?: string };
+export type CodeAnswer = {
+  state: "one" | "choose" | "similar" | "none" | "failed";
+  options: CodeOption[];
+  suggested?: string;
+  why?: string;
+  /** The code depends on what was tested, and the note does not say it in the name. The app can ask once for a block of lab lines. */
+  ask?: "sample";
+};
+/** What a person said was tested. "each" = not the same for the whole block, so every item is decided on its own. */
+export const SAMPLES = ["blood", "urine", "each"] as const;
+export type Sample = (typeof SAMPLES)[number];
 
 // ---------- The app ----------
 
@@ -85,7 +95,19 @@ export type Item = {
   code?: CodeAnswer;
   confirmed?: By & { code: CodeOption | null };
   removed?: By;
+  /** An earlier confirmation that does not count any more. The page shows it, and one click confirms it again. */
+  was?: By & { label: Label; code: CodeOption | null };
+  /** Why a person has to look at this item on its own: the note changed, or a newer reading says something else. */
+  again?: string;
+  /** The label that M1 gave in its last reading. */
+  m1?: Label;
+  sample?: By & { is: Sample };
 };
+
+/** Words that M1 pointed at and that are not an item. They stay on the page until a person says that they looked at them. */
+export type Maybe = { id: string; kind: Kind; name: Span; why?: string; seen?: By };
+/** Something that M1 gave and that has no place in the note. `words` are the words of M1 and not of the note. */
+export type Unplaced = { id: string; words: string; why: string; seen?: By };
 
 export type NotChecked = { what: string; why: string };
 export type Note = {
@@ -106,12 +128,14 @@ export type Note = {
   textRev: number;
   lines: Line[];
   items: Item[];
-  maybe: { kind: Kind; name: Span }[];
+  maybe: Maybe[];
+  unplaced: Unplaced[];
   orders: number[];
-  lost: number;
   notChecked: NotChecked[];
   /** Lines that were changed or added after M1 read the note. */
   unread: number[];
+  /** The words were changed after M1 read the note, and M1 has not read all of it again. Until then the export is empty. */
+  changed?: By;
   /** Set when M1 has read the note at least once and at least one part of its answers could be used. */
   readAt?: string;
   run?: { id: string; startedAt: string; server: string };

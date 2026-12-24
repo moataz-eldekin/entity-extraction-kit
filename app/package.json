@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "eval": "tsx scripts/eval.ts",
-    "test": "tsx tests/lines.ts && tsx tests/place.ts && tsx tests/read.ts && tsx tests/codes.ts && tsx tests/notes.ts && tsx tests/store.ts && tsx tests/sully.ts && tsx tests/samples.ts"
+    "test": "tsx tests/lines.ts && tsx tests/place.ts && tsx tests/read.ts && tsx tests/codes.ts && tsx tests/notes.ts && tsx tests/store.ts && tsx tests/sully.ts && tsx tests/samples.ts && tsx tests/review.ts"
   },
   "dependencies": {
     "lucide-react": "1.71.0",

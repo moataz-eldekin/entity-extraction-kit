@@ -65,9 +65,10 @@ export async function askM1(body: M1Request, label: string): Promise<{ text: str
     calls[0].cost = ((u.prompt_tokens ?? 0) - cached) * PRICES.m1In + cached * PRICES.m1CachedIn + (u.completion_tokens ?? 0) * PRICES.m1Out;
     calls[0].note = `${u.prompt_tokens ?? 0} tokens in, ${u.completion_tokens ?? 0} out.`;
   }
-  // A reply that was cut off is not an answer: a list that stops in the middle looks like a complete one.
-  if (res.choices?.[0]?.finish_reason === "length") {
-    calls[0].error = "The reply was cut off.";
+  // Only a reply that ended by itself is an answer. A list that was cut off or stopped by a filter looks like a complete one.
+  const end = res.choices?.[0]?.finish_reason;
+  if (end !== "stop") {
+    calls[0].error = `The reply did not end normally (${end ?? "no reason given"}).`;
     return { text: "", call: calls[0] };
   }
   return { text: res.choices?.[0]?.message?.content ?? "", call: calls[0] };
