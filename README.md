@@ -2,7 +2,7 @@
 
 An open-source app that marks the medicines, problems, labs, vitals, procedures and allergies in a clinical note, in place, and exports what a person confirmed. Built on the [Sully API](https://sully.ai/api). [Sully M1](https://docs.sully.ai/sully-m1.md) points at the words. Plain code checks that they stand in the note, character for character, and looks up RxNorm and LOINC codes. **A person confirms every item.**
 
-**Try it:** live demo coming soon. Video walkthrough coming soon. To run it on your computer with 10 made-up notes and no keys: `cd app && npm install && npm run dev`.
+**Try it:** [live demo](https://sullybuild.vercel.app/entity-extraction) (one click to log in; made-up notes; do not add a real note; at most 100 live runs a day, 10 for each visitor; after that the samples still work). A video walkthrough is coming soon. To run it on your computer with 10 made-up notes and no keys: `cd app && npm install && npm run dev`.
 
 **Not for real patients** without your own review and a signed BAA with Sully. AI sessions wrote the notes, the code and the answer keys. No clinician and no outside person has reviewed this kit.
 
