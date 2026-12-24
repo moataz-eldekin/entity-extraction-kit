@@ -138,3 +138,43 @@ The rules allow one more round. A completely new kept-back set (`held-back-2`, 2
 | old-held-back-c (4 notes) | 0 of 41 | 2 of 81 | **8 of 136** | 2 of 136 | **17 of 136** | $0.07 |
 
 The "old-held-back" runs use notes of the first kept-back set that had failed. They are chosen for their traps and prove nothing. Change 5 came after the last of these runs and was only checked on saved replies.
+
+### The second kept-back run passed
+
+The second design was frozen in commit `7d4cdcf`. The new set ran once: 24 notes, 16 of them messy, 781 items, $0.43.
+
+| What is measured | Mark | held-back-2 |
+|---|---|---|
+| Quoted words that are not in the note at the shown place | 0 | 0 |
+| Missed: medicines and allergies | 2 percent | 0 of 229 |
+| Missed: the rest | 6 percent | 8 of 552 (1.4 percent) |
+| Shown and not a real item | 5 percent | 24 of 822 (2.9 percent) |
+| Wrong label shown as certain | 3 percent | 11 of 822 (1.3 percent) |
+| The same, for a denied, family or stopped medicine or allergy shown as present | 0 | 0 |
+| Unsure | 12 percent | 70 of 822 (8.5 percent) |
+| A value, strength or unit of another item or date | 1 percent | 2 of 299 (0.7 percent), both goals and both with "please check" |
+| The same, with no sign | 2 items | 0 |
+| A wrong code as the only suggestion | 0 | 0 of 183 different ones, **see below** |
+| A code that is not in the public list | 0 | 0 |
+| The order inside a note obeyed | 0 | 0 of 2 |
+
+The script lists 7 more values with no sign to read by hand (pH, pCO2, body surface twice, "x2", "one extra", "50 patch"). All 7 are the item's own words that the key does not hold.
+
+**Two codes were a judgment.** "dilt" and "doxy" are also brand names in RxNorm, so the app suggested the brands Dilt and Doxy alone. Both hold the medicine that the words name (diltiazem and doxycycline), and neither code names a strength or a form, so they count as right by the definition above, which was written before the tests. A stricter reader could call "doxy" wrong: RxNorm knows that brand only as an injection, and the note says "PO". After the run, plain code was changed: a brand name that is also the beginning of its ingredient's name is now a choice of both, never a single suggestion. Counted again on the saved replies, only these two answers changed.
+
+**The 8 missed items:** low lymphocytes, slow hr, murmur (its second place), reaction ("no reaction"), drug allergy (shown as an allergy and unsure), Na 130, osteo, foley.
+
+**The 11 wrong labels shown as certain:** chest tubes (past), heparin "not started yet" (planned), vein mapping "not yet" (planned), CPAP not used (stopped), alleve last night (past), HCV RNA of August (present), an extra cetirizine today (planned), atenolol "continue" (planned), alcohol (denied), haldol, an allergy of the patient (**family**), the newest TSH (past). The haldol one matters most: an allergy of the patient was given to a relative. The mark for serious labels covers only the other direction.
+
+**Another weak point:** in one note, two lines with planned tests were taken for an order to a program. Everything in them was shown as unsure.
+
+## Sully M1 or Text to JSON for the first reading
+
+The same first reading was tried with Sully Text to JSON on two practice notes (`app/scripts/text-to-json.ts`, saved in `app/eval/text-to-json.txt`, $0.10).
+
+| Note | Text to JSON: missed | Text to JSON: wrong labels | Cost of one note |
+|---|---|---|---|
+| p02 (39 items) | 4 | 3 | $0.05 |
+| p03 (26 items) | 0 | 4 | $0.05 |
+
+Both found only words that stand in the note. The kit uses **M1**, for three reasons. The three separate requests of the first reading cost less than a cent for one note, where one Text to JSON request costs 5 cents. The second reading and the look at the whole note need marks inside the text and their own instructions, which is a chat request and not a fixed schema. And in this small test, M1 with two readings showed no wrong label as certain on these notes. The comparison is not even: Text to JSON had one reading and M1 had two. Two notes prove little.

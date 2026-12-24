@@ -48,6 +48,10 @@ export async function rxnorm(words: string, strength: string, get: Fetcher): Pro
     const exact = (await Promise.all(ids.slice(0, 10).map(option))).filter((o) => o !== null);
     if (exact.length) {
       const same = exact.length === 1 && plain(exact[0].name) === plain(words);
+      // "doxy" is a brand name in RxNorm, and also how people shorten doxycycline. The brand alone is then no safe suggestion.
+      const full = same ? await fullName(exact[0], get) : undefined;
+      const long = full && (await option(full));
+      if (long) return { state: "choose", options: [long, { ...exact[0], note: "A brand name. In a note it can also be short for the name above." }], why: "These words are a brand name and can also be a short form." };
       const options = exact.map((o) => (plain(o.name) === plain(words) ? o : { ...o, note: `RxNorm has "${words}" as another name for this.` }));
       const products = exact.length === 1 ? await withStrength(exact[0], strength, version, get) : [];
       return { state: same ? "one" : "choose", options: [...options, ...products], ...(same ? { suggested: options[0].code } : {}) };
@@ -60,6 +64,14 @@ export async function rxnorm(words: string, strength: string, get: Fetcher): Pro
   } catch {
     return { state: "failed", options: [] };
   }
+}
+
+/** The ingredient that a brand name could be short for: its name begins with the brand name. */
+async function fullName(brand: CodeOption, get: Fetcher): Promise<string | undefined> {
+  if (((await get(`/rxcui/${brand.code}/properties.json`)) as Props).properties?.tty !== "BN") return undefined;
+  const g = ((await get(`/rxcui/${brand.code}/related.json?tty=IN`)) as { relatedGroup?: { conceptGroup?: { conceptProperties?: { rxcui: string; name: string }[] }[] } }).relatedGroup?.conceptGroup ?? [];
+  const all = g.flatMap((x) => x.conceptProperties ?? []);
+  return all.length === 1 && plain(all[0].name).startsWith(plain(brand.name)) ? all[0].rxcui : undefined;
 }
 
 /** Products of this medicine with exactly the written strength. More exact than the name alone, and always a choice of the reader. */
