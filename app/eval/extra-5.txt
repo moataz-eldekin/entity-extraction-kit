@@ -1,0 +1,72 @@
+# extra-5: 6 notes of extra, live cost $0.1074
+Words not in the note              0
+Missed, medicines and allergies    0 of 56 (0.0 percent)   mark 2
+Missed, the rest                   2 of 123 (1.6 percent)   mark 6
+Not a real item (before reading)   9 of 192 (4.7 percent)   mark 5
+Wrong label, certain               1 of 192 (0.5 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             25 of 192 (13.0 percent)   mark 12
+Fields to read by hand, no sign    1 of 72 (1.4 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    0
+items with "please check"          2
+unsure, and the note is unsure     4
+words that are not in the line     3
+not checked                        0
+maybe an item                      6
+code one                           57
+code choose                        20
+code similar                       11
+code none                          20
+code failed                        0
+
+## x01-syncope-ed: 44 shown
+  maybe     line 8 problem "SEM 3/6 RUSB"
+  lost      line 7 "brady"
+  unsure    line 4 medicine "terazosin" [unsure] strength=5 mg; way=qhs <One reading says "present", the other says "stopped".>   key: present
+  unsure    line 11 problem "orthostatic hypotension" [unsure] <The note itself is not sure.>   key: present
+  unsure    line 11 medicine "terazosin" [unsure] <One reading says "present", the other says "stopped".>   key: stopped
+  NOT REAL  line 12 procedure "tele" [planned]
+  MISSED    problem "SEM" present {}  ...7 RA Temp 36.4 FSBG 132. SEM 3/6 RUSB, no focal ...
+## x02-transplant-clinic: 33 shown
+  NOT REAL  line 3 problem "resolved" [past]
+  unsure    line 4 medicine "Valganciclovir" [unsure] <One reading says "in the past", the other says "stopped".>   key: stopped/past
+  NOT REAL  line 16 problem "graft function stable" [present]
+  unsure    line 18 problem "diarrhea" [unsure] <One reading says "present", the other says "only a warning".>   key: present
+  unsure    line 18 medicine "mycophenolate" [unsure] <One reading says "only a warning", the other says "planned".>   key: present
+## x03-post-stroke-rehab-nurse: 24 shown
+  orders    lines 13, key: one order
+  lost      line 4 "bp 142/78"
+  unsure    line 3 medicine "tylenol" [unsure] strength=650; way=po at 0115 <Read with the whole note, this medicine may be over. See line 3.>   key: present
+  NOT REAL  line 9 procedure "straight cath" [present]
+  unsure    line 17 problem "snorring" [unsure] <One reading says "present", the other says "in the family".>   key: present
+  unsure    line 18 medicine "CPAP" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: -
+  NOT REAL  line 18 medicine "CPAP" [unsure] <One reading says that this is a medicine, the other says procedure.>
+  NOT REAL  line 20 allergy "wife says no" [denied]
+## x04-oncology-phone: 26 shown
+  unsure    line 1 medicine "Taxotere" [unsure] <Read with the whole note, this medicine may be over. See line 1.>   key: past/present
+  unsure    line 1 medicine "docetaxel" [unsure] <Read with the whole note, this medicine may be over. See line 1.>   key: past/present
+  unsure    line 2 lab "temp" [unsure] value=100.2; when=this am (check) <One reading says "present", the other says "in the past".>   key: present
+  unsure    line 4 medicine "Neulasta" [unsure] <Read with the whole note, this medicine may be over. See line 4.>   key: past/present
+  LABEL     line 5 medicine "ibuprofen" [denied]   key: present
+  unsure    line 14 lab "BRCA" [unsure] value=neg <One reading says "in the family", the other says "present".>   key: present
+## x05-hospital-daily: 35 shown
+  maybe     line 1 lab "HD4"
+  maybe     line 4 problem "events"
+  maybe     line 17 problem "vapes"
+  lost      line 1 "DKA"
+  unsure    line 11 medicine "repleted" [unsure] <One reading says that this is a procedure, the other says medicine.>   key: -
+  NOT REAL  line 11 medicine "repleted" [unsure] <One reading says that this is a procedure, the other says medicine.>
+  unsure    line 18 medicine "metformin" [unsure] strength=1000 mg; way=BID <Read with the whole note, it is not clear that the patient takes it. See line 18.>   key: present
+  unsure    line 19 problem "DKA" [unsure] <Only one of the two readings found this place.>   key: past/present
+  unsure    line 21 lab "C-peptide" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  unsure    line 21 lab "GAD Ab" [unsure] <One reading says "planned", the other says "present".>   key: planned
+## x06-pain-telehealth: 30 shown
+  maybe     line 2 problem "Pain"
+  maybe     line 2 problem "was 8/10 in July"
+  NOT REAL  line 1 problem "Pain" [present]
+  unsure    line 9 lab "UDS" [unsure] value=neg; when=4/11 <One reading says "in the past", the other says "present".>   key: past
+  FIELD     line 9 lab "UDS" [unsure] value=neg; when=4/11 <One reading says "in the past", the other says "present".>   value, key: -
+  unsure    line 16 medicine "SCS" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: -
+  NOT REAL  line 16 medicine "SCS" [unsure] <One reading says that this is a medicine, the other says procedure.>
+  MISSED    procedure "SCS" planned/unsure {}  ...G if no better. Consider SCS. Naloxone kit at ho...

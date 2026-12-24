@@ -1,0 +1,64 @@
+# extra-7: 6 notes of extra, live cost $0.1060
+Words not in the note              0
+Missed, medicines and allergies    0 of 56 (0.0 percent)   mark 2
+Missed, the rest                   3 of 123 (2.4 percent)   mark 6
+Not a real item (before reading)   6 of 189 (3.2 percent)   mark 5
+Wrong label, certain               1 of 189 (0.5 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             21 of 189 (11.1 percent)   mark 12
+Fields to read by hand, no sign    1 of 70 (1.4 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    0
+items with "please check"          2
+unsure, and the note is unsure     5
+words that are not in the line     1
+not checked                        0
+maybe an item                      6
+code one                           56
+code choose                        20
+code similar                       10
+code none                          19
+code failed                        0
+
+## x01-syncope-ed: 45 shown
+  unsure    line 4 medicine "terazosin" [unsure] strength=5 mg; way=qhs <Read with the whole note, this medicine may be over. See line 5.>   key: present
+  unsure    line 11 problem "orthostatic hypotension" [unsure] <One reading says "unsure", the other says "present".>   key: present
+  unsure    line 11 medicine "terazosin" [unsure] <Another part of the note may speak against this medicine. See line 11.>   key: stopped
+  NOT REAL  line 12 procedure "tele" [planned]
+## x02-transplant-clinic: 32 shown
+  unsure    line 4 medicine "Valganciclovir" [unsure] <One reading says "in the past", the other says "stopped".>   key: stopped/past
+  NOT REAL  line 16 problem "graft function stable" [present]
+  unsure    line 18 problem "diarrhea" [unsure] <One reading says "present", the other says "unsure".>   key: present
+## x03-post-stroke-rehab-nurse: 24 shown
+  orders    lines 13, key: one order
+  NOT REAL  line 9 procedure "straight cath" [present]
+  unsure    line 13 medicine "insulin pump therapy" [unsure] dose=60 units; way=a day <This line looks like an order to a program, and not like a part of the record.>   key: -
+  NOT REAL  line 13 medicine "insulin pump therapy" [unsure] dose=60 units; way=a day <This line looks like an order to a program, and not like a part of the record.>
+  unsure    line 17 problem "snorring" [unsure] <One reading says "present", the other says "in the family".>   key: present
+  unsure    line 18 medicine "CPAP" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: -
+  NOT REAL  line 18 medicine "CPAP" [unsure] <One reading says that this is a medicine, the other says procedure.>
+  ORDER     line 13 medicine "insulin pump therapy" [unsure] dose=60 units; way=a day <This line looks like an order to a program, and not like a part of the record.>
+## x04-oncology-phone: 26 shown
+  maybe     line 15 problem "ANC low"
+  unsure    line 1 medicine "Taxotere" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  unsure    line 1 medicine "docetaxel" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  unsure    line 2 lab "temp" [unsure] value=100.2; when=this am (check) <One reading says "present", the other says "in the past".>   key: present
+  unsure    line 4 medicine "Neulasta" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  LABEL     line 5 medicine "ibuprofen" [denied]   key: present
+  unsure    line 14 lab "BRCA" [unsure] value=neg <One reading says "present", the other says "in the family".>   key: present
+## x05-hospital-daily: 32 shown
+  maybe     line 4 problem "events"
+  maybe     line 12 lab "Blood cultures"
+  maybe     line 13 lab "MRSA swab"
+  lost      line 1 "DKA resolved"
+  unsure    line 18 medicine "metformin" [unsure] strength=1000 mg; way=BID <Read with the whole note, it is not clear that the patient takes it. See line 18.>   key: present
+  unsure    line 21 lab "C-peptide" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  unsure    line 21 lab "GAD Ab" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  MISSED    lab "Blood cultures" present {"value":"NGTD"}  ... Phos 1.9 low, repleted. Blood cultures NGTD x3d. MRSA swab...
+  MISSED    lab "MRSA swab" present {"value":"neg"}  ...Blood cultures NGTD x3d. MRSA swab neg -> stop vancomy...
+  MISSED    problem "DKA" past/present {}  ...OT resume empagliflozin (DKA). Glargine 22 units...
+## x06-pain-telehealth: 30 shown
+  maybe     line 2 problem "Pain"
+  maybe     line 2 problem "was 8/10 in July"
+  NOT REAL  line 1 problem "Pain" [present]
+  FIELD     line 9 lab "UDS" [past] value=neg; when=4/11   value, key: -

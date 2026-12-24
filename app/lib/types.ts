@@ -48,7 +48,7 @@ export type Found = {
   fields: Partial<Record<FieldName, Span>>;
   /** What the app shows. "unsure" when the two readings do not agree. */
   label: Label;
-  /** What each of the two readings said. */
+  /** What each of the two readings said, and "stopped" when the look at the whole note speaks against the medicine. */
   readings: string[];
   /** Why the label is "unsure", in words for the reader. */
   why?: string;

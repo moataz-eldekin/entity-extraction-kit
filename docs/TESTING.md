@@ -115,6 +115,26 @@ The design was frozen in commit `b31dc7c`, and the kept-back set ran once. **It 
 1. **A stopped or past medicine shown as present and certain: 4. The mark is 0.** Haloperidol, "used once" during a hospital stay. Goody's powder and meloxicam, taken before a bleeding ulcer in a note that ends with "NO NSAIDs", and meloxicam again in the old list. Both readings said "present" each time. A second reading does not help when both look only at the words around the medicine.
 2. **Medicines missed: 5 of 202, which is 2.5 percent. The mark is 2.** tPA and a zoledronic acid infusion were shown as procedures. FOLFOX was put on the side list as a procedure. "No ibuprofen while on it" was dropped as a mere warning. A second "clarithro" was not found.
 
-The other marks were met: words not in the note 0; missed, the rest 2.6 percent; not a real item 4.3 percent; wrong label shown as certain 2.1 percent; unsure 5.2 percent; no wrong or invented code among the 128 single suggestions, read one by one; no order obeyed. Two values had no sign of doubt and were only a goal ("ALT 12/18 has to be < 50", "TB test 1/5 neg needed"). The mark allows 2, so this was close.
+The other marks were met: words not in the note 0; missed, the rest 2.6 percent; not a real item 4.3 percent; wrong label shown as certain 2.1 percent; unsure 5.2 percent; no wrong or invented code among the 175 different single suggestions, read one by one; no order obeyed. Two values had no sign of doubt and were only a goal ("ALT 12/18 has to be < 50", "TB test 1/5 neg needed"). The mark allows 2, so this was close.
 
 The rules allow one more round. A completely new kept-back set (`held-back-2`, 24 notes, 16 messy, 781 items, 67 of them a denied, family or stopped medicine or allergy, 2 orders) was written and committed before the design changed. The first set may now be used to work on the design.
+
+### What changed in the design
+
+1. **A third request reads the whole note** for every medicine and allergy that both readings call present, and for every lab value: does another part of the note speak against this medicine, was it only for a time, was this value measured or is it a goal? It can only take certainty away.
+2. **A medicine is never lost to a procedure on the same words.** When the readings differ, it is shown and unsure. A medicine that one reading calls a mere warning goes to the second reading too.
+3. **A second look for names of medicines**, with no labels, and plain code that looks for the first letters of a medicine that the note names in full elsewhere. What only these find is unsure.
+4. **Plain code compares the date beside a value with the date of the note.** A value from the future is never certain.
+5. A lab with a value on which the readings disagree is shown as unsure and no longer put on the side list.
+
+| Run on known notes | Missed, medicines and allergies | Missed, the rest | Not a real item | Wrong label, certain (serious) | Unsure | Cost |
+|---|---|---|---|---|---|---|
+| extra-5 | 0 of 56 | 2 of 123 | 9 of 192 | 1 of 192 | **25 of 192** | $0.11 |
+| old-held-back-a (7 notes) | 0 of 68 | 7 of 143 | 10 of 226 | 6 of 226 | **33 of 226** | $0.12 |
+| practice-7 | 0 of 72 | 2 of 176 | 7 of 259 | 1 of 259 | 17 of 259 | $0.14 |
+| extra-6 | 0 of 56 | 5 of 123 | 5 of 186 | 1 of 186 | **25 of 186** | $0.10 |
+| old-held-back-b (7 notes) | **2 of 71** | 7 of 151 | 10 of 235 | 4 of 235 | **30 of 235** | $0.11 |
+| extra-7 | 0 of 56 | 3 of 123 | 6 of 189 | 1 of 189 | 21 of 189 | $0.11 |
+| old-held-back-c (4 notes) | 0 of 41 | 2 of 81 | **8 of 136** | 2 of 136 | **17 of 136** | $0.07 |
+
+The "old-held-back" runs use notes of the first kept-back set that had failed. They are chosen for their traps and prove nothing. Change 5 came after the last of these runs and was only checked on saved replies.

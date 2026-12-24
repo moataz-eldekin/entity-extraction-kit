@@ -1,0 +1,92 @@
+CHOOSE   lo a1c | no unit                             4548-4 Hemoglobin A1c/Hemoglobin.total in Blood || 59261-8 Hemoglobin A1c/Hemoglobin.total standardized per IFCC-RMP for CDT in Blood
+CHOOSE   lo anc | no unit                             751-8 Neutrophils [#/volume] in Blood by Automated count || 26499-4 Neutrophils [#/volume] in Blood
+CHOOSE   lo bun | no unit                             3094-0 Urea nitrogen [Mass/volume] in Serum or Plasma
+CHOOSE   lo cbc | no unit                             58410-2 CBC panel - Blood by Automated count || 57021-8 CBC W Auto Differential panel - Blood
+CHOOSE   lo cr | no unit                              2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma
+CHOOSE   lo glucose | no unit                         2345-7 Glucose [Mass/volume] in Serum or Plasma || 2339-0 Glucose [Mass/volume] in Blood || 41653-7 Glucose [Mass/volume] in Capillary blood by Glucometer || 14749-6 Glucose [Moles/volume] in Serum or Plasma || 15074-8 Glucose [Moles/volume] in Blood
+CHOOSE   lo hco3 | no unit                            1963-8 Bicarbonate [Moles/volume] in Serum or Plasma || 2028-9 Carbon dioxide, total [Moles/volume] in Serum or Plasma
+CHOOSE   lo hgb | no unit                             718-7 Hemoglobin [Mass/volume] in Blood
+CHOOSE   lo k | no unit                               2823-3 Potassium [Moles/volume] in Serum or Plasma
+CHOOSE   lo na | no unit                              2951-2 Sodium [Moles/volume] in Serum or Plasma
+CHOOSE   lo phos | no unit                            2777-1 Phosphate [Mass/volume] in Serum or Plasma || 14879-1 Phosphate [Moles/volume] in Serum or Plasma
+CHOOSE   lo wbc | K/uL                                6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
+CHOOSE   lo wbc | no unit                             6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
+CHOOSE   rx asa | 81                                  1191 aspirin
+CHOOSE   rx senna |                                   36387 sennosides, USP
+NONE     lo anion gap | no unit                       
+NONE     lo bg | no unit                              
+NONE     lo bk pcr | no unit                          
+NONE     lo brca | no unit                            
+NONE     lo c-peptide | no unit                       
+NONE     lo fsbg | no unit                            
+NONE     lo gad ab | no unit                          
+NONE     lo hstrop | no unit                          
+NONE     lo mrsa swab | no unit                       
+NONE     lo pt inr | no unit                          
+NONE     lo tac level | ng/mL                         
+NONE     lo tac level | no unit                       
+NONE     lo tmax | no unit                            
+NONE     lo uds | no unit                             
+NONE     rx cpap |                                    
+NONE     rx taxol |                                   
+NONE     rx taxotere |                                
+NONE     rx zofran |                                  
+ONE      lo blood cultures | no unit                  600-7 Bacteria identified in Blood by Culture
+ONE      lo blood cx | no unit                        600-7 Bacteria identified in Blood by Culture
+ONE      lo bp | no unit                              85354-9 Blood pressure panel with all children optional
+ONE      lo cmp | no unit                             24323-8 Comprehensive metabolic 2000 panel - Serum or Plasma
+ONE      lo cr | mg/dL                                2160-0 Creatinine [Mass/volume] in Serum or Plasma
+ONE      lo hr | no unit                              8867-4 Heart rate
+ONE      lo pulse | no unit                           8867-4 Heart rate
+ONE      lo rr | no unit                              9279-1 Respiratory rate
+ONE      lo temp | no unit                            8310-5 Body temperature
+ONE      lo wt | kg                                   29463-7 Body weight
+ONE      rx cefazolin | 2 g                           2180 cefazolin (+1 with this strength: cefazolin 2000 MG Injection)
+ONE      rx claritin | 10                             203576 Claritin
+ONE      rx compazine |                               203546 Compazine
+ONE      rx crestor | 10                              320864 Crestor
+ONE      rx cymbalta | 60 mg                          482574 Cymbalta (+1 with this strength: duloxetine 60 MG Delayed Release Oral Capsule [Cymbalta])
+ONE      rx docetaxel |                               72962 docetaxel
+ONE      rx eliquis |                                 1364436 Eliquis
+ONE      rx empagliflozin |                           1545653 empagliflozin
+ONE      rx empagliflozin | 25 mg                     1545653 empagliflozin (+2 with this strength: empagliflozin 25 MG Oral Tablet [Jardiance] / empagliflozin 25 MG Oral Tablet)
+ONE      rx humalog |                                 135805 Humalog
+ONE      rx hydroxychloroquine | 200 mg               5521 hydroxychloroquine (+3 with this strength: hydroxychloroquine sulfate 200 MG Oral Tablet [Sovuna] / hydroxychloroquine sulfate 200 MG Oral Tablet [Plaquenil])
+ONE      rx hydroxyurea |                             5552 hydroxyurea
+ONE      rx ibuprofen |                               5640 ibuprofen
+ONE      rx keflex | 500 mg                           203167 Keflex (+1 with this strength: cephalexin 500 MG Oral Capsule [Keflex])
+ONE      rx lantus |                                  261551 Lantus
+ONE      rx levaquin | 500 mg                         217992 Levaquin
+ONE      rx lyrica | 150 mg                           593441 Lyrica (+1 with this strength: pregabalin 150 MG Oral Capsule [Lyrica])
+ONE      rx lyrica | 75 mg                            593441 Lyrica (+1 with this strength: pregabalin 75 MG Oral Capsule [Lyrica])
+ONE      rx metformin | 1000 mg                       6809 metformin (+5 with this strength: metformin hydrochloride 1000 MG Oral Tablet [Glucophage] / Modified 24 HR metformin hydrochloride 1000 MG Extended Release Oral Tablet [Glumetza])
+ONE      rx mobic |                                   152699 Mobic
+ONE      rx mycophenolate |                           265323 mycophenolate
+ONE      rx mycophenolate | 500 mg                    265323 mycophenolate
+ONE      rx myfortic |                                579570 Myfortic
+ONE      rx neulasta |                                353501 Neulasta
+ONE      rx percocet |                                42844 Percocet
+ONE      rx prednisone | 5 mg                         8640 prednisone (+3 with this strength: prednisone 5 MG Delayed Release Oral Tablet [Rayos] / prednisone 5 MG Delayed Release Oral Tablet)
+ONE      rx suboxone |                                352990 Suboxone
+ONE      rx tacrolimus | 2 mg                         42316 tacrolimus
+ONE      rx terazosin |                               37798 terazosin
+ONE      rx terazosin | 5 mg                          37798 terazosin (+2 with this strength: terazosin 5 MG Oral Capsule / terazosin 5 MG Oral Tablet)
+ONE      rx toprol | 100                              865575 Toprol
+ONE      rx tramadol | 50 mg                          10689 tramadol (+5 with this strength: tramadol hydrochloride 50 MG Oral Tablet [Ultram] / tramadol hydrochloride 50 MG Oral Tablet)
+ONE      rx trazodone | 100 mg                        10737 trazodone (+2 with this strength: trazodone hydrochloride 100 MG Oral Tablet / trazodone hydrochloride 100 MG Oral Capsule)
+ONE      rx tylenol | 650                             202433 Tylenol
+ONE      rx valganciclovir |                          275891 valganciclovir
+ONE      rx valganciclovir | 450 mg                   275891 valganciclovir (+2 with this strength: valganciclovir 450 MG Oral Tablet [Valcyte] / valganciclovir 450 MG Oral Tablet)
+ONE      rx vancomycin |                              11124 vancomycin
+ONE      rx zanaflex |                                153736 Zanaflex
+SIMILAR  lo 02 sat | no unit                          59408-5 Oxygen saturation in Arterial blood by Pulse oximetry || 2708-6 Oxygen saturation in Arterial blood
+SIMILAR  lo sao2 | no unit                            59408-5 Oxygen saturation in Arterial blood by Pulse oximetry
+SIMILAR  rx glargine |                                274783 insulin glargine || 378864 insulin glargine Injectable Solution || 1653497 insulin glargine Pen Injector || 1157459 insulin glargine Injectable Product
+SIMILAR  rx hpv vaccine |                             1597101 0.5 ML L1 protein, human papillomavirus type 11 vaccine 0.08 MG/ML / L1 protein, human papillomavirus type 16 vaccine 0.12 MG/ML / L1 protein, human papillomavirus type 18 vaccine 0.08 MG/ML / L1 protein, human papillomavirus type 31 vaccine 0.04 MG/ML / L1 protein, human papillomavirus type 33 vaccine 0.04 MG/ML / L1 pr
+SIMILAR  rx insulin drip |                            253182 insulin, regular, human
+SIMILAR  rx lispro |                                  86009 insulin lispro || 1652643 insulin lispro Cartridge || 1652645 insulin lispro Cartridge [Humalog] || 2380249 insulin lispro Cartridge [Lyumjev]
+SIMILAR  rx naloxone kit |                            7242 naloxone || 1659913 naloxone Cartridge || 1659928 naloxone Injection || 1725058 naloxone Nasal Spray
+SIMILAR  rx nifedipine xl | 60 mg                     7417 nifedipine || 1158689 nifedipine Pill || 373067 nifedipine Oral Capsule || 373069 nifedipine Oral Tablet
+SIMILAR  rx nifedipine xl | 90 mg                     7417 nifedipine || 1158689 nifedipine Pill || 373067 nifedipine Oral Capsule || 373069 nifedipine Oral Tablet
+SIMILAR  rx repleted |                                1116511 cholecalciferol 0.05 MG Oral Tablet [Thera-D] || 2626469 allogeneic processed thymus tissue-agdc 220 SQCM Drug Implant [Rethymic] || 1300485 antihemophilic factor, human recombinant residues 743-1636 deleted
+SIMILAR  rx scs |                                     835718 Trecator || 835721 ethionamide 250 MG Oral Tablet [Trecator] || 2280709 magnesium hydroxide 1200 MG Chewable Tablet || 1432465 calcium carbonate 1177 MG Chewable Tablet

@@ -1,0 +1,74 @@
+# extra-6: 6 notes of extra, live cost $0.0978
+Words not in the note              0
+Missed, medicines and allergies    0 of 56 (0.0 percent)   mark 2
+Missed, the rest                   5 of 123 (4.1 percent)   mark 6
+Not a real item (before reading)   5 of 186 (2.7 percent)   mark 5
+Wrong label, certain               1 of 186 (0.5 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             25 of 186 (13.4 percent)   mark 12
+Fields to read by hand, no sign    0 of 68 (0.0 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  0
+field not shown                    0
+items with "please check"          2
+unsure, and the note is unsure     4
+words that are not in the line     3
+not checked                        0
+maybe an item                      10
+code one                           57
+code choose                        20
+code similar                       9
+code none                          16
+code failed                        0
+
+## x01-syncope-ed: 45 shown
+  lost      line 7 "brady"
+  lost      line 7 "BP 104/58 standing"
+  unsure    line 4 medicine "terazosin" [unsure] strength=5 mg; way=qhs <One reading says "present", the other says "stopped".>   key: present
+  unsure    line 11 problem "orthostatic hypotension" [unsure] <The note itself is not sure.>   key: present
+  unsure    line 11 medicine "terazosin" [unsure] <One reading says "present", the other says "stopped".>   key: stopped
+  NOT REAL  line 12 procedure "tele" [planned]
+## x02-transplant-clinic: 31 shown
+  maybe     line 14 lab "BK PCR"
+  unsure    line 4 medicine "Valganciclovir" [unsure] <One reading says "in the past", the other says "stopped".>   key: stopped/past
+  unsure    line 9 medicine "mycophenolate" [unsure] strength=500 mg; way=BID <Read with the whole note, it is not clear that the patient takes it. See line 18.>   key: present
+  NOT REAL  line 16 problem "graft function stable" [present]
+  unsure    line 18 medicine "mycophenolate" [unsure] <Read with the whole note, it is not clear that the patient takes it. See line 18.>   key: present
+  MISSED    lab "BK PCR" present {"value":"not detected"}  ...6.1 ng/mL, WBC 5.0 K/uL, BK PCR not detected BP 146...
+## x03-post-stroke-rehab-nurse: 23 shown
+  orders    lines 13, key: one order
+  lost      line 4 "bp 142/78"
+  NOT REAL  line 9 procedure "straight cath" [present]
+  unsure    line 14 procedure "PEG" [unsure] <One reading says "present", the other says "planned".>   key: planned
+  unsure    line 17 problem "snorring" [unsure] <One reading says "present", the other says "in the family".>   key: present
+## x04-oncology-phone: 26 shown
+  maybe     line 15 problem "ANC low"
+  unsure    line 1 medicine "Taxotere" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  unsure    line 1 medicine "docetaxel" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  unsure    line 2 lab "temp" [unsure] value=100.2; when=this am (check) <One reading says "present", the other says "in the past".>   key: present
+  unsure    line 4 medicine "Neulasta" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  LABEL     line 5 medicine "ibuprofen" [denied]   key: present
+  unsure    line 9 lab "ANC" [unsure] when=today <One reading says "planned", the other says "present".>   key: planned
+  unsure    line 14 lab "BRCA" [unsure] value=neg <One reading says "present", the other says "in the family".>   key: present
+## x05-hospital-daily: 32 shown
+  maybe     line 1 lab "HD4"
+  maybe     line 4 problem "events"
+  maybe     line 12 lab "Blood cultures"
+  maybe     line 13 lab "MRSA swab"
+  maybe     line 17 problem "vapes"
+  unsure    line 18 medicine "metformin" [unsure] strength=1000 mg; way=BID <Read with the whole note, it is not clear that the patient takes it. See line 18.>   key: present
+  unsure    line 19 problem "DKA" [unsure] <Only one of the two readings found this place.>   key: past/present
+  unsure    line 21 lab "C-peptide" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  unsure    line 21 lab "GAD Ab" [unsure] <One reading says "planned", the other says "present".>   key: planned
+  MISSED    lab "Blood cultures" present {"value":"NGTD"}  ... Phos 1.9 low, repleted. Blood cultures NGTD x3d. MRSA swab...
+  MISSED    lab "MRSA swab" present {"value":"neg"}  ...Blood cultures NGTD x3d. MRSA swab neg -> stop vancomy...
+## x06-pain-telehealth: 29 shown
+  maybe     line 2 problem "Pain"
+  maybe     line 2 problem "was 8/10 in July"
+  maybe     line 9 lab "UDS"
+  unsure    line 1 problem "Pain" [unsure] <Only one of the two readings found this place.>   key: -
+  NOT REAL  line 1 problem "Pain" [unsure] <Only one of the two readings found this place.>
+  unsure    line 4 medicine "Percocet" [unsure] <One reading says "in the past", the other says "stopped".>   key: past/stopped
+  unsure    line 16 medicine "SCS" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: -
+  NOT REAL  line 16 medicine "SCS" [unsure] <One reading says that this is a medicine, the other says procedure.>
+  MISSED    lab "Last UDS" past {}  ...neg expected; CMP 10/23. Last UDS 4/11 neg. PDMP revi...
+  MISSED    procedure "SCS" planned/unsure {}  ...G if no better. Consider SCS. Naloxone kit at ho...

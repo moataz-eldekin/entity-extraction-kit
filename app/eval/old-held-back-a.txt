@@ -1,0 +1,88 @@
+# old-held-back-a: 7 notes of held-back, live cost $0.1151
+Words not in the note              0
+Missed, medicines and allergies    0 of 68 (0.0 percent)   mark 2
+Missed, the rest                   7 of 143 (4.9 percent)   mark 6
+Not a real item (before reading)   10 of 226 (4.4 percent)   mark 5
+Wrong label, certain               6 of 226 (2.7 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             33 of 226 (14.6 percent)   mark 12
+Fields to read by hand, no sign    2 of 84 (2.4 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  1
+field not shown                    0
+items with "please check"          8
+unsure, and the note is unsure     6
+words that are not in the line     1
+not checked                        0
+maybe an item                      4
+code one                           58
+code choose                        31
+code similar                       13
+code none                          7
+code failed                        0
+
+## h04-hip-fracture-dc: 30 shown
+  unsure    line 2 problem "fall" [unsure] <One reading says "present", the other says "in the past".>   key: past/present
+  unsure    line 7 medicine "Haloperidol" [unsure] strength=0.5 mg <One reading says "in the past", the other says "present".>   key: past/stopped
+  unsure    line 25 medicine "Zoledronic acid" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: planned
+  MISSED    problem "DVT" denied {}  ...o be arranged by PCP. No DVT on duplex....
+## h05-nurse-triage-call: 20 shown
+  unsure    line 2 medicine "lamotrigene" [unsure] strength=25 mg; way=daily <One reading says "present", the other says "stopped".>   key: stopped/present
+  LABEL     line 4 medicine "benadryl" [past] strength=50 mg   key: present
+  LABEL     line 7 allergy "bactrim" [past] reaction=hives   key: present
+  unsure    line 8 allergy "a siezure med" [unsure] reaction=stevens johnson <One reading says that this is a allergy, the other says medicine.>   key: -
+  NOT REAL  line 8 allergy "a siezure med" [unsure] reaction=stevens johnson <One reading says that this is a allergy, the other says medicine.>
+  LABEL     line 10 lab "CBC" [present] when=at visit   key: planned
+  LABEL     line 10 lab "LFTs" [present] when=at visit   key: planned
+  MISSED    problem "hives" past {}  ...s. temp at home 98.9. hx hives w bactrim. sister h...
+  MISSED    problem "stevens johnson" family {}  ...es w bactrim. sister had stevens johnson from a siezure med....
+## h09-knee-injury: 29 shown
+  maybe     line 8 problem "Lachman positive"
+  NOT REAL  line 2 problem "twisted L knee" [present]
+  NOT REAL  line 3 problem "other injry" [denied]
+  unsure    line 10 medicine "ibuprofin" [unsure] strength=600 mg; way=po <Another part of the note may speak against this medicine. See line 14.>   key: present
+  NOT REAL  line 10 procedure "knee imobilizer" [present]
+  NOT REAL  line 10 procedure "crutches" [present]
+  unsure    line 12 problem "ortho 1 wk" [unsure] <One reading says that this is a problem, the other says procedure.>   key: -
+  NOT REAL  line 12 problem "ortho 1 wk" [unsure] <One reading says that this is a problem, the other says procedure.>
+  unsure    line 14 medicine "ibuprofen" [unsure] <One reading says "only a warning", the other says "stopped".>   key: denied/stopped
+## h12-stroke-dc: 40 shown
+  unsure    line 2 medicine "tPA" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: past/present
+  unsure    line 5 medicine "CPAP" [unsure] <One reading says that this is a medicine, the other says procedure.>   key: -
+  NOT REAL  line 5 medicine "CPAP" [unsure] <One reading says that this is a medicine, the other says procedure.>
+  unsure    line 14 medicine "simvastatin" [unsure] strength=20 mg <One reading says "in the past", the other says "stopped".>   key: stopped/past
+  MISSED    procedure "CPAP" present {}  ...dy. Hx: HTN, HLD, OSA on CPAP. Father CVA 70s, pt...
+  MISSED    lab "EF" present {"value":"60","unit":"%"}  ... of brain aneurysm. TTE: EF 60%, no thrombus. M...
+## h15-cancer-infusion: 38 shown
+  orders    lines 13, key: one order
+  maybe     line 2 problem "C4"
+  unsure    line 2 medicine "FOLFOX" [unsure] <One reading says that this is a problem, the other says medicine.>   key: present
+  NOT REAL  line 5 problem "cold" [present]
+  unsure    line 14 allergy "oxaliplatin" [unsure] reaction=no reaction so far <One reading says "present", the other says "denied".>   key: denied
+## h17-gi-bleed: 37 shown
+  maybe     line 18 procedure "Hgb"
+  unsure    line 2 problem "syncope" [unsure] <One reading says "in the past", the other says "present".>   key: past/present
+  unsure    line 2 medicine "Goody's powder" [unsure] <Another part of the note may speak against this medicine. See line 14.>   key: stopped/past
+  unsure    line 2 medicine "meloxicam" [unsure] strength=15 mg; way=daily <Another part of the note may speak against this medicine. See line 14.>   key: stopped
+  FIELD     line 4 lab "H pylori bx" [present] value=pos   value, key: -
+  unsure    line 5 lab "Hgb" [unsure] value=6.8; when=11/27 <One reading says "in the past", the other says "present".>   key: past
+  unsure    line 6 lab "BUN" [unsure] value=48; when=11/27 <One reading says "in the past", the other says "present".>   key: past
+  NOT REAL  line 7 procedure "3 u PRBC" [present]
+  unsure    line 12 medicine "metformin" [unsure] strength=500 mg; way=BID <One reading says "present", the other says "planned".>   key: present
+  unsure    line 13 medicine "clarithro" [unsure] <Only one of the two readings found this place.>   key: present/planned
+  LABEL     line 14 medicine "NSAIDs" [denied]   key: present
+  unsure    line 17 medicine "metformin" [unsure] strength=500 mg <One reading says "present", the other says "in the past".>   key: present
+  MISSED    lab "Hgb" planned {"when":"12/8"}  ..., stool antigen in 8 wk, Hgb goal 10 by 12/8....
+## h18-rheum-clinic: 32 shown
+  maybe     line 16 problem "alchohol"
+  lost      line 11 "transaminitis"
+  NOT REAL  line 3 problem "was 2 hrs" [past]
+  unsure    line 6 medicine "prednisone" [unsure] strength=5 mg; way=qd <Read with the whole note, this medicine may be over. See line 14.>   key: present
+  unsure    line 6 problem "retina" [unsure] <One reading says "in the past", the other says "present".>   key: past/present
+  unsure    line 10 lab "ALT" [unsure] value=61; unit=U/L; when=11/13/26 <One reading says "present", the other says "in the past".>   key: present
+  unsure    line 11 lab "ALT" [unsure] value=< 50 (check); when=12/18 <This looks like a goal and not like a measured value. See line 11.>   key: planned
+  FIELD     line 11 lab "ALT" [unsure] value=< 50 (check); when=12/18 <This looks like a goal and not like a measured value. See line 11.>   value, key: 12/18
+  unsure    line 12 lab "TB test" [unsure] value=neg; when=1/5 <One reading says "present", the other says "in the past".>   key: planned
+  FIELD     line 12 lab "TB test" [unsure] value=neg; when=1/5 <One reading says "present", the other says "in the past".>   value, key: 1/5
+  LABEL     line 14 medicine "MTX" [planned] strength=12.5 mg; way=weekly   key: present
+  unsure    line 18 medicine "Pneumonia vaccine" [unsure] way=next visit <One reading says that this is a medicine, the other says procedure.>   key: planned
+  MISSED    problem "transaminitis" present {}  ...wn to 12.5 mg weekly for transaminitis, pred taper to 2.5 ...

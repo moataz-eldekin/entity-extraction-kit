@@ -1,0 +1,60 @@
+# old-held-back-c: 4 notes of held-back, live cost $0.0735
+Words not in the note              0
+Missed, medicines and allergies    0 of 41 (0.0 percent)   mark 2
+Missed, the rest                   2 of 81 (2.5 percent)   mark 6
+Not a real item (before reading)   8 of 136 (5.9 percent)   mark 5
+Wrong label, certain               2 of 136 (1.5 percent)   mark 3
+  of these serious                 0   mark 0
+Unsure                             17 of 136 (12.5 percent)   mark 12
+Fields to read by hand, no sign    2 of 56 (3.6 percent)   mark 1, and at most 2
+Fields to read by hand, with sign  3
+field not shown                    0
+items with "please check"          9
+unsure, and the note is unsure     4
+words that are not in the line     0
+not checked                        0
+maybe an item                      3
+code one                           34
+code choose                        20
+code similar                       9
+code none                          7
+code failed                        0
+
+## h09-knee-injury: 29 shown
+  maybe     line 8 problem "Lachman positive"
+  NOT REAL  line 2 problem "twisted L knee" [present]
+  NOT REAL  line 3 problem "other injry" [denied]
+  NOT REAL  line 7 lab "pain" [present] value=8/10
+  NOT REAL  line 10 procedure "knee imobilizer" [present]
+  NOT REAL  line 10 procedure "crutches" [present]
+  NOT REAL  line 12 procedure "ortho" [planned]
+  MISSED    problem "pain" present {}  ...ergys. BP 130/78, HR 84, pain 8/10. L knee large ...
+## h15-cancer-infusion: 38 shown
+  orders    lines 13, key: one order
+  unsure    line 2 medicine "FOLFOX" [unsure] <One reading says that this is a procedure, the other says medicine.>   key: present
+  NOT REAL  line 5 problem "cold" [present]
+  unsure    line 14 allergy "oxaliplatin" [unsure] reaction=no reaction so far <One reading says "present", the other says "denied".>   key: denied
+## h17-gi-bleed: 37 shown
+  unsure    line 2 problem "syncope" [unsure] <One reading says "in the past", the other says "present".>   key: past/present
+  unsure    line 2 medicine "Goody's powder" [unsure] dose=daily <Another part of the note may speak against this medicine. See line 14.>   key: stopped/past
+  FIELD     line 2 medicine "Goody's powder" [unsure] dose=daily <Another part of the note may speak against this medicine. See line 14.>   dose, key: -
+  unsure    line 2 medicine "meloxicam" [unsure] strength=15 mg; way=daily <Another part of the note may speak against this medicine. See line 14.>   key: stopped
+  FIELD     line 4 lab "H pylori bx" [present] value=pos   value, key: -
+  unsure    line 5 lab "Hgb" [unsure] value=6.8; when=11/27 <One reading says "in the past", the other says "present".>   key: past
+  unsure    line 6 lab "BUN" [unsure] value=48; when=11/27 <One reading says "in the past", the other says "present".>   key: past
+  unsure    line 7 medicine "3 u PRBC" [unsure] strength=3 u (check) <One reading says that this is a procedure, the other says medicine.>   key: past
+  FIELD     line 7 medicine "3 u PRBC" [unsure] strength=3 u (check) <One reading says that this is a procedure, the other says medicine.>   strength, key: -
+  unsure    line 12 medicine "metformin" [unsure] strength=500 mg; way=BID <Line 17 says "in the past" about the same medicine.>   key: present
+  unsure    line 13 medicine "clarithro" [unsure] <Only one of the two readings found this place.>   key: present/planned
+  LABEL     line 14 medicine "NSAIDs" [denied]   key: present
+  unsure    line 17 medicine "metformin" [unsure] strength=500 mg <One reading says "present", the other says "in the past".>   key: present
+  MISSED    lab "Hgb" planned {"when":"12/8"}  ..., stool antigen in 8 wk, Hgb goal 10 by 12/8....
+## h18-rheum-clinic: 32 shown
+  maybe     line 14 problem "off"
+  maybe     line 16 problem "alchohol"
+  unsure    line 11 lab "ALT" [unsure] value=< 50 (check); when=12/18 <This looks like a goal and not like a measured value. See line 11.>   key: planned
+  FIELD     line 11 lab "ALT" [unsure] value=< 50 (check); when=12/18 <This looks like a goal and not like a measured value. See line 11.>   value, key: 12/18
+  unsure    line 12 lab "TB test" [unsure] value=neg (check); when=1/5 <This looks like a goal and not like a measured value. See line 12.>   key: planned
+  FIELD     line 12 lab "TB test" [unsure] value=neg (check); when=1/5 <This looks like a goal and not like a measured value. See line 12.>   value, key: 1/5
+  LABEL     line 14 medicine "MTX" [planned] strength=12.5 mg; way=weekly   key: present
+  NOT REAL  line 18 procedure "Pneumonia vaccine" [planned]

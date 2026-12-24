@@ -1,0 +1,55 @@
+CHOOSE   lo alt | no unit                             1742-6 Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+CHOOSE   lo anc | no unit                             751-8 Neutrophils [#/volume] in Blood by Automated count || 26499-4 Neutrophils [#/volume] in Blood
+CHOOSE   lo bun | no unit                             3094-0 Urea nitrogen [Mass/volume] in Serum or Plasma
+CHOOSE   lo cbc | no unit                             58410-2 CBC panel - Blood by Automated count || 57021-8 CBC W Auto Differential panel - Blood
+CHOOSE   lo cr | no unit                              2160-0 Creatinine [Mass/volume] in Serum or Plasma || 14682-9 Creatinine [Moles/volume] in Serum or Plasma
+CHOOSE   lo esr | no unit                             4537-7 Erythrocyte [Sedimentation Rate] in Blood by Westergren method || 30341-2 Erythrocyte [Sedimentation Rate] in Blood
+CHOOSE   lo hgb | no unit                             718-7 Hemoglobin [Mass/volume] in Blood
+CHOOSE   lo k | no unit                               2823-3 Potassium [Moles/volume] in Serum or Plasma
+CHOOSE   lo plt | no unit                             777-3 Platelets [#/volume] in Blood by Automated count || 26515-7 Platelets [#/volume] in Blood
+CHOOSE   lo wbc | no unit                             6690-2 Leukocytes [#/volume] in Blood by Automated count || 26464-8 Leukocytes [#/volume] in Blood
+CHOOSE   rx 5-fu |                                    4492 fluorouracil
+CHOOSE   rx clarithro |                               21212 clarithromycin
+CHOOSE   rx kcl | 20 mEq                              8591 potassium chloride || 1801295 Microencapsulated potassium chloride 20 MEQ Extended Release Oral Tablet [Klor-Con] || 1867547 potassium chloride 20 MEQ Powder for Oral Solution [Klor-Con] || 1801294 Microencapsulated potassium chloride 20 MEQ Extended Release Oral Tablet || 1867544 potassium chloride 20 MEQ Powder for Oral S
+CHOOSE   rx mtx | 12.5 mg                             6851 methotrexate
+NONE     lo h pylori bx | no unit                     
+NONE     lo pain | no unit                            
+NONE     lo stool antigen | no unit                   
+NONE     lo tb test | no unit                         
+NONE     rx 3 u prbc | 3 u                            
+NONE     rx folfox |                                  
+NONE     rx zofran | 8 mg                             
+ONE      lo alt | U/L                                 1742-6 Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+ONE      lo bp | no unit                              85354-9 Blood pressure panel with all children optional
+ONE      lo cea | ng/mL                               2039-6 Carcinoembryonic Ag [Mass/volume] in Serum or Plasma
+ONE      lo crp | mg/dL                               1988-5 C reactive protein [Mass/volume] in Serum or Plasma
+ONE      lo hr | no unit                              8867-4 Heart rate
+ONE      lo t | no unit                               8310-5 Body temperature
+ONE      lo wt | kg                                   29463-7 Body weight
+ONE      rx amoxicillin | 1 g                         723 amoxicillin
+ONE      rx aspirin | 81 mg                           1191 aspirin (+12 with this strength: aspirin 81 MG Delayed Release Oral Tablet [Miniprin] / aspirin 81 MG Delayed Release Oral Tablet [Ecotrin])
+ONE      rx atorvastatin | 80 mg                      83367 atorvastatin (+2 with this strength: atorvastatin 80 MG Oral Tablet [Lipitor] / atorvastatin 80 MG Oral Tablet)
+ONE      rx clarithromycin | 500 mg                   21212 clarithromycin (+3 with this strength: clarithromycin 500 MG Oral Tablet [Biaxin] / clarithromycin 500 MG Oral Tablet)
+ONE      rx dexamethasone | 10 mg                     3264 dexamethasone
+ONE      rx enbrel |                                  216891 Enbrel
+ONE      rx folic acid | 1 mg                         4511 folic acid (+1 with this strength: folic acid 1 MG Oral Tablet)
+ONE      rx humira | 40 mg                            353484 Humira
+ONE      rx ibuprofen |                               5640 ibuprofen
+ONE      rx leucovorin |                              6313 leucovorin
+ONE      rx meloxicam | 15 mg                         41493 meloxicam (+5 with this strength: meloxicam 15 MG Oral Tablet [Mobic] / meloxicam 15 MG Disintegrating Oral Tablet [Qmiiz])
+ONE      rx metformin | 500 mg                        6809 metformin (+6 with this strength: 24 HR metformin hydrochloride 500 MG Extended Release Oral Tablet [Glucophage] / Modified 24 HR metformin hydrochloride 500 MG Extended Release Oral Tablet [Glumetza])
+ONE      rx methotrexate | 15 mg                      6851 methotrexate (+2 with this strength: methotrexate 15 MG Oral Tablet [Trexall] / methotrexate 15 MG Oral Tablet)
+ONE      rx neulasta |                                353501 Neulasta
+ONE      rx oxaliplatin | 65 mg/m2                    32592 oxaliplatin
+ONE      rx pantoprazole | 40 mg                      40790 pantoprazole (+6 with this strength: pantoprazole 40 MG Delayed Release Oral Tablet [Protonix] / pantoprazole 40 MG Oral Granules [Protonix])
+ONE      rx plavix |                                  174742 Plavix
+ONE      rx prednisone | 5 mg                         8640 prednisone (+3 with this strength: prednisone 5 MG Delayed Release Oral Tablet [Rayos] / prednisone 5 MG Delayed Release Oral Tablet)
+SIMILAR  rx aderall | 20 mg                           84815 Adderall || 1170620 Adderall Pill || 1170619 Adderall Oral Product || 577959 amphetamine / dextroamphetamine Oral Tablet [Adderall]
+SIMILAR  rx aloxi | 0.25 mg                           17393 aloxiprin || 897049 Amoxi Drop || 1358969 Amoxi-tabs || 1358973 Amoxi-tabs Pill
+SIMILAR  rx birth control |                           2675583 birch triterpenes || 2675585 birch triterpenes Topical Product || 2675586 birch triterpenes Topical Gel || 2675591 birch triterpenes Topical Gel [Filsuvez]
+SIMILAR  rx goody's powder |                          1297947 acetaminophen 500 MG / diphenhydramine citrate 38 MG Oral Powder || 763111 acetaminophen 325 MG / aspirin 500 MG Oral Powder || 763116 acetaminophen 260 MG / aspirin 520 MG / caffeine 32.5 MG Oral Powder || 308297 acetaminophen 250 MG / aspirin 250 MG / caffeine 65 MG Oral Tablet
+SIMILAR  rx hydroxychloraquine |                      5521 hydroxychloroquine || 1164628 hydroxychloroquine Pill || 370656 hydroxychloroquine Oral Tablet || 1164627 hydroxychloroquine Oral Product
+SIMILAR  rx ibuprofin | 600 mg                        5640 ibuprofen || 1747293 ibuprofen Injection || 1156278 ibuprofen Pill || 1156277 ibuprofen Oral Product
+SIMILAR  rx naproxin | 500 mg                         7258 naproxen || 1157518 naproxen Pill || 373002 naproxen Oral Capsule || 373003 naproxen Rectal Suppository
+SIMILAR  rx nsaids |                                  212033 aspirin 325 MG Oral Tablet || 2387532 acetaminophen 250 MG / ibuprofen 125 MG Oral Tablet
+SIMILAR  rx pred | 2.5 mg                             202844 Pred Forte || 202845 Pred Mild || 1185239 Pred Forte Ophthalmic Product || 1185240 Pred Mild Ophthalmic Product
